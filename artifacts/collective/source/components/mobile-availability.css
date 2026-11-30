@@ -1,0 +1,14 @@
+#collective-mobile-notice{display:none}
+@media(max-width:700px),(max-height:500px) and (pointer:coarse){
+  html[data-mobile-restricted],html[data-mobile-restricted] body{height:100%;overflow:hidden}
+  html[data-mobile-restricted] body>:not(#collective-mobile-notice){display:none!important}
+  html[data-mobile-restricted] #collective-mobile-notice{position:fixed;inset:0;z-index:2147483647;display:flex;overflow:auto;box-sizing:border-box;max-width:none;padding:40px 26px;background:#f5f2e9;color:#253b30;text-align:center;font-family:'DM Sans',Arial,sans-serif}
+  #collective-mobile-notice .collective-mobile-notice-content{width:100%;max-width:420px;margin:auto}
+  #collective-mobile-notice .collective-mobile-notice-brand{margin:0 0 56px;font-size:28px;line-height:1;letter-spacing:-1px;font-weight:600}
+  #collective-mobile-notice .collective-mobile-notice-brand span{display:block;font-size:17px;font-weight:400;letter-spacing:4px;margin-top:8px}
+  #collective-mobile-notice .collective-mobile-notice-label{font-size:10px;letter-spacing:2px;margin:0 0 20px;color:#8f7460}
+  #collective-mobile-notice h1{max-width:none;margin:0 0 26px;font-size:clamp(28px,8vw,38px);line-height:1.15;letter-spacing:-1px;font-weight:400}
+  #collective-mobile-notice p{max-width:none;font-size:16px;line-height:1.7;margin:0}
+  #collective-mobile-notice time{font-weight:600}
+  #collective-mobile-notice .collective-mobile-notice-help{margin-top:24px;font-size:14px;color:#5f695f}
+}

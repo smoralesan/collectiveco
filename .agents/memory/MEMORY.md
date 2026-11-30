@@ -1,1 +1,2 @@
 - [App Storage SDK compatibility](app-storage-sdk.md) — preserve the working sidecar authentication when upgrading the storage SDK.
+- [Bosque positioning](bosque-positioning.md) — the user reiterated that Bosque must be presented as Wellness Club.

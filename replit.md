@@ -40,9 +40,12 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 ## Product
 
 - Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
+- Bosque: áreas desde 23 m² y precios desde $315.000.000 para pago de contado, confirmados por el usuario.
 - Amenities confirmados de Pinares: Coworking, Spa, Hi-Fi Room, Sauna, Turco y Skybar con jacuzzis panorámicos.
 
 ## User preferences
+
+- Aviso móvil temporal: no mostrar el sitio en celulares antes del 5 de diciembre de 2026 a las 00:00, hora de Colombia (UTC−5). En computador debe seguir disponible; el aviso se retira automáticamente al llegar esa fecha.
 
 - Las URLs públicas de los proyectos deben seguir el formato nombre-ciudad-tipo, sin tildes y con guiones; conservar las rutas anteriores con redirecciones permanentes.
 - El carrusel del hero debe mostrar Pinares primero y cambiar de proyecto automáticamente cada 10 segundos.

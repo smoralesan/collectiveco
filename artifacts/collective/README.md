@@ -39,6 +39,8 @@ Las tres imágenes complementarias de Pinares se guardan sin transformar en App 
 
 La imagen exterior original de Tuliv Quinta Paredes también se conserva en App Storage y se sirve en `/media/tuliv-quinta-paredes.png`, tanto en la página como en las miniaturas y las vistas previas al compartir. Las imágenes principales en App Storage se registran en `source/components/project-images.json`; sus archivos originales no deben añadirse al historial de Git.
 
+La galería de la interna de Bosque Wellness Club utiliza los cinco PNG originales almacenados en App Storage: piscina, bar, exterior, loft y habitación. Sus dimensiones y versiones se registran en el mismo catálogo de imágenes; las imágenes se muestran completas, sin recortes ni recomprimir los archivos. La portada de Bosque y los demás proyectos no cambian al actualizar esta galería.
+
 - Cuatro slides: Bosque, Pinares, MAUA y SAVVY, en ese orden. Preventas primero.
 - Bosque: Tenjo | Club residencial. Pinares: Pereira | Vivienda Turística. Ambos en PREVENTAS con hero de landing.
 - Ocho fichas de trayectoria y sus créditos: Equanime¹, Mutum² y Movec³.

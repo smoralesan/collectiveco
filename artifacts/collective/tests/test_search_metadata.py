@@ -272,6 +272,80 @@ assert.equal(cancelled,scheduled);
         self.assertEqual(amenities.count('<svg '), 6)
         self.assertEqual([item['name'] for item in PINARES['amenities']['items']], expected)
 
+    def test_pinares_home_card_includes_the_confirmed_area_range(self):
+        import re
+        embedded = self.docs[''].embedded
+        card = re.search(r'<button[^>]+aria-label="Conocer Pinares,[^"]*"[^>]*>(.*?)</button>', embedded, re.S)[1]
+        self.assertIn('<p class="cf-project-area">' + PINARES['hero_areas'] + '</p>', card)
+        self.assertIn('Lofts desde 23 m² hasta 120 m²', card)
+        self.assertIn('data-project-price="pinares">Desde $322.000.000', card)
+        self.assertNotIn('__PINARES_AREAS__', embedded)
+        icons = re.search(r'<p class="cf-project-meta cf-project-meta-icons">(.*?)</p>', card, re.S)[1]
+        self.assertEqual(icons.count('<svg '), 2)
+        self.assertEqual(icons.count('aria-hidden="true"'), 2)
+        self.assertIn('</svg>Pereira</span>', icons)
+        self.assertIn('</svg>Vivienda Turística</span>', icons)
+        self.assertNotIn('__PROJECT_CITY_PINARES__', embedded)
+        self.assertNotIn('__PROJECT_TYPE_PINARES__', embedded)
+
+    def test_bosque_area_price_and_cash_payment_condition(self):
+        import re
+        price = 'Precios desde $315.000.000 para pago de contado'
+        area = 'Desde 23 m²'
+        route = public_route('proyectos/bosque')
+        document = (DIST / route / 'index.html').read_text()
+        self.assertIn('<p class="project-starting-area">' + area + '</p>', document)
+        self.assertIn('<p class="project-starting-price">' + price + '</p>', document)
+        self.assertIn('<dt>Área</dt><dd>' + area + '</dd>', document)
+        self.assertIn('<dt>Precio</dt><dd>' + price + '</dd>', document)
+        embedded = self.docs[''].embedded
+        self.assertIn('data-project-price="bosque">' + price, embedded)
+        prices = json.loads(re.search(r'const projectPrices=(\{[^;]+\});', embedded)[1])
+        areas = json.loads(re.search(r'const projectAreas=(\{[^;]+\});', embedded)[1])
+        self.assertEqual(prices['bosque'], price)
+        self.assertEqual(areas['bosque'], area)
+        self.assertEqual(prices['pinares'], 'Desde $322.000.000')
+        self.assertIn("name:'Bosque',status:'PREVENTAS',price:projectPrices.bosque", embedded)
+        self.assertIn("area.textContent=projectAreas[projectRoutes[selected]]||'';area.hidden=!area.textContent", embedded)
+
+    def test_bosque_is_wellness_club_with_a_permanent_redirect(self):
+        old = '/proyectos/bosque-tenjo-club-residencial/'
+        new = '/proyectos/bosque-tenjo-wellness-club/'
+        self.assertEqual(public_route('proyectos/bosque'), new.strip('/'))
+        doc = self.docs[new.strip('/')]
+        self.assertIn('Wellness Club', doc.meta['description'])
+        document = (DIST / new.strip('/') / 'index.html').read_text()
+        self.assertIn('Tenjo | Wellness Club', document)
+        self.assertNotIn('Club residencial', document)
+        self.assertIn('Tenjo | Wellness Club', self.docs[''].embedded)
+        self.assertNotIn('Club residencial', self.docs[''].embedded)
+        redirects = json.loads((DIST / 'redirects.json').read_text())
+        for suffix in ['', '/', '/index.html']:
+            self.assertEqual(redirects[old.rstrip('/') + suffix], new)
+        self.assertIn(new, (DIST / 'sitemap.xml').read_text())
+        self.assertNotIn(old, (DIST / 'sitemap.xml').read_text())
+
+    def test_bosque_has_all_five_original_gallery_images(self):
+        keys = ['bosque-piscina', 'bosque-bar', 'bosque-exterior', 'bosque-loft', 'bosque-habitacion']
+        route = public_route('proyectos/bosque')
+        doc = self.docs[route]
+        gallery = [image for image in doc.images if '/media/bosque-' in image.get('src', '')]
+        self.assertEqual(len(gallery), 5)
+        self.assertIn('bosque.jpg?', doc.images[0]['src'])
+        for key, rendered in zip(keys, gallery):
+            image = PROJECT_IMAGES[key]
+            self.assertEqual(rendered['src'], '../../' + cloud_image_url(key))
+            self.assertEqual(rendered['alt'], image['alt'])
+            self.assertEqual(rendered['width'], str(image['width']))
+            self.assertEqual(rendered['height'], str(image['height']))
+            self.assertEqual(rendered['loading'], 'lazy')
+            self.assertEqual(rendered['decoding'], 'async')
+        page = (DIST / route / 'index.html').read_text()
+        self.assertIn('href="#espacios"', page)
+        self.assertIn('Imágenes conceptuales de los espacios de Bosque Wellness Club.', page)
+        self.assertIn('bosque.css?v=', page)
+        self.assertNotIn('__BOSQUE_GALLERY__', page)
+
     def test_quinta_paredes_uses_original_png(self):
         route = public_route('proyectos/tuliv-quinta-paredes')
         doc = self.docs[route]
@@ -283,6 +357,40 @@ assert.equal(cancelled,scheduled);
         self.assertTrue(any(image['src'] == '../../' + image_path for image in doc.images[1:]))
         listing = (DIST / 'proyectos/index.html').read_text()
         self.assertIn('../' + image_path, listing)
+
+    def test_mobile_notice_is_on_every_page_and_expires_in_colombia(self):
+        for route in self.routes:
+            document = (DIST / route / 'index.html').read_text()
+            with self.subTest(route=route):
+                self.assertIn('<html data-mobile-restricted ', document)
+                self.assertEqual(document.count('id="collective-mobile-notice"'), 1)
+                self.assertIn('mobile-availability.css?v=', document)
+                self.assertIn('mobile-availability.js?v=', document)
+                self.assertIn('5 de diciembre de 2026', document)
+                self.assertIn("script-src 'self'", document)
+                self.assertIn("style-src 'self'", document)
+        css = (DIST / 'assets/mobile-availability.css').read_text()
+        self.assertIn('@media(max-width:700px),(max-height:500px) and (pointer:coarse)', css)
+        self.assertIn('body>:not(#collective-mobile-notice){display:none!important}', css)
+        script = """
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const release=Date.parse('2026-12-05T05:00:00Z');
+let now=release-1,blocked,callback,delay,scheduled=0;
+const events={};
+vm.runInNewContext(fs.readFileSync('dist/assets/mobile-availability.js','utf8'),{
+ Date:{parse:Date.parse,now:()=>now},
+ document:{documentElement:{toggleAttribute:(name,value)=>{assert.equal(name,'data-mobile-restricted');blocked=value;}},
+   addEventListener:(event,fn)=>events[event]=fn},
+ window:{addEventListener:(event,fn)=>events[event]=fn},
+ clearTimeout:()=>{},
+ setTimeout:(fn,ms)=>{callback=fn;delay=ms;scheduled++;return scheduled;}
+});
+assert.equal(blocked,true);assert.equal(delay,1);
+now=release;callback();assert.equal(blocked,false);assert.equal(scheduled,1);
+now=release+86400000;events.pageshow();assert.equal(blocked,false);
+now=release-86400000;events.visibilitychange();assert.equal(blocked,true);assert.equal(delay,86400000);
+"""
+        subprocess.run(['node', '-e', script], cwd=ROOT, check=True, capture_output=True, text=True)
 
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')

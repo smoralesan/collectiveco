@@ -14,6 +14,8 @@ from project_metadata import metadata_html,project_info
 from search_metadata import metadata_head,breadcrumb_head,canonical_url,write_discovery
 from project_routes import public_route,write_redirects,legacy_project_routes
 from image_assets import cloud_image_url
+from mobile_availability import add_mobile_notice
+from bosque_content import render_bosque_gallery
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -26,9 +28,9 @@ def copy_asset(source,destination):
     shutil.copy2(source,destination)
 for p in (home/'recursos').iterdir():
     if p.is_file():copy_asset(p,assets/p.name)
-for name in ['internal.css','internal.js','pinares.css']:copy_asset(base/name,assets/name)
-for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg']:copy_asset(base.parent/'components'/name,assets/name)
-asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css']}
+for name in ['internal.css','internal.js','pinares.css','bosque.css']:copy_asset(base/name,assets/name)
+for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg','mobile-availability.css','mobile-availability.js']:copy_asset(base.parent/'components'/name,assets/name)
+asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css','bosque.css']}
 image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
 E=lambda value:html.escape(str(value),quote=True)
 def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
@@ -113,11 +115,15 @@ for slug,name,status,year,era,note,image in projects:
         sections=pinares_sections()
     elif status=='PREVENTAS':
         city=project_info('proyectos/'+slug)['city']
-        sections=[section('propuesta','Una nueva forma de habitar.',para(f'{name} es un proyecto en preventas en {city}.','lead')+f'<dl class="project-meta"><div><dt>Ciudad</dt><dd>{E(city)}</dd></div><div><dt>Estado</dt><dd>PREVENTAS</dd></div></dl>'+para('El arquitecto, las características, las áreas, los precios, las fechas y las condiciones comerciales se incorporarán con la información confirmada del proyecto.')),
+        commercial=project_info('proyectos/'+slug)
+        commercial_details=''.join(f'<div><dt>{label}</dt><dd>{E(commercial[key])}</dd></div>' for key,label in [('area_label','Área'),('price_label','Precio')] if commercial.get(key))
+        sections=[section('propuesta','Una nueva forma de habitar.',para(f'{name} es un proyecto en preventas en {city}.','lead')+f'<dl class="project-meta"><div><dt>Ciudad</dt><dd>{E(city)}</dd></div><div><dt>Estado</dt><dd>PREVENTAS</dd></div>{commercial_details}</dl>'+para('El arquitecto, las características, las tipologías, las fechas y los demás detalles comerciales se incorporarán con la información confirmada del proyecto.')),
                   section('informacion','Información antes de decidir.',para('La ficha comercial deberá reunir la descripción confirmada, la ubicación, el equipo, los planos, las tipologías, las condiciones y los documentos aplicables. La disponibilidad y las condiciones de adquisición se publicarán cuando estén confirmadas. Esta versión del sitio no recibe reservas.'))]
     else:
         sections=[section('propuesta','Un proyecto en construcción.',para('Pinares es un proyecto en construcción en Pereira.','lead')+para('Pinares se presenta en Pereira como Vivienda Turística. El arquitecto, las áreas, los precios, el avance y la fecha de entrega se incorporarán con información confirmada.')),
                   section('unidades-disponibles','Unidades disponibles.','<div class="availability">'+para('El inventario real del proyecto aún no se ha incorporado.','lead')+para('Aquí se consultarán tipologías, áreas, estado de cada unidad, planos y condiciones comerciales cuando se disponga de información confirmada. La disponibilidad y los precios se publicarán cuando estén confirmados.')+'</div>')]
+    if slug=='bosque':
+        sections.insert(1,section('espacios','Espacios de Bosque Wellness Club.','__BOSQUE_GALLERY__'))
     add('proyectos/'+slug,name,status,sections,group='Proyectos',image=image,project={'slug':slug,'name':name,'status':status,'note':note,'era':era},related=['proyectos',*['proyectos/'+p[0] for p in projects if p[0]!=slug][:2]])
     info=project_info('proyectos/'+slug)
     facts=[name]
@@ -161,11 +167,17 @@ def build(page):
     hero_copy=f'<div class="hero-copy"><span class="eyebrow">{E(intro if project else "COLLECTIVE / "+page["group"])}{note}</span><h1'+(' class="project-name'+(' project-name-long' if len(page['title'])>8 else ' project-name-medium' if len(page['title'])>7 else '')+'"' if project else '')+'>'+title+'</h1>'+(metadata_html(route) if project else '')+(para(intro,'hero-intro') if not project else '')+(para(credits,'image-credit') if not credits.startswith('Imagen conceptual') else '')+'</div>'
     if route=='proyectos/pinares':
         hero_copy=hero_copy.removesuffix('</div>')+pinares_hero()+'</div>'
+    elif project and project_info(route).get('price_label'):
+        commercial=project_info(route)
+        details=(para(commercial['area_label'],'project-starting-area') if commercial.get('area_label') else '')+para(commercial['price_label'],'project-starting-price')
+        hero_copy=hero_copy.removesuffix('</div>')+'<div class="project-commercial">'+details+'</div></div>'
     if presale:
         form=render_lead_form(project_name=project['name'],link=link)
         hero_copy='<div class="hero-layout">'+hero_copy+form+'</div>'
     toc=''.join(f'<a href="#{s["id"]}">{E(s["title"].rstrip("."))}</a>' for s in page['sections'])
     body=''.join('<section id="'+s['id']+'"><h2>'+E(s['title'])+'</h2>'+s['body']+'</section>' for s in page['sections'])
+    if route=='proyectos/bosque':
+        body=body.replace('__BOSQUE_GALLERY__',render_bosque_gallery(lambda key:rel(cloud_image_url(key))))
     for other in pages:body=body.replace('__LINK:'+other['route']+'__',link(other['route']))
     def thumbnail(dest):
         other=by_route[dest]
@@ -182,6 +194,7 @@ def build(page):
     if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],{key:rel('media/'+image['name']+'.png')+'?v='+image['version'][:12] for key,image in PINARES_IMAGES.items()})
     description=page.get('search_description',intro)
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
+    if route=='proyectos/bosque':project_styles=f'<link rel="stylesheet" href="{E(asset_url("bosque.css"))}">'
     form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''
     doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script></head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
     trail=[('', 'Inicio')]
@@ -190,6 +203,7 @@ def build(page):
     search_head=metadata_head(route,plain(page['title'])+' | COLLECTIVE Developers',
                               description,image=page['image'],image_alt=credits if page['image'] else None)
     doc=doc.replace('</head>',search_head+breadcrumb_head(trail)+'</head>',1)
+    doc=add_mobile_notice(doc,rel('assets')+'/')
     assert '__LINK:' not in doc
     out.write_text(doc,encoding='utf-8')
 for page in pages:build(page)

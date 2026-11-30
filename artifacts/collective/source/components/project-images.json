@@ -1,4 +1,44 @@
 {
+  "bosque-bar": {
+    "name": "bosque-bar",
+    "collection": "bosque",
+    "version": "78e0405556b99c2a97f41d006cffdec0edb192f5b1ed334b3b51e63f7a0e8c9e",
+    "width": 1754,
+    "height": 896,
+    "alt": "Zona social y bar de Bosque con sala, chimenea y vista hacia la piscina"
+  },
+  "bosque-piscina": {
+    "name": "bosque-piscina",
+    "collection": "bosque",
+    "version": "ca4a4dd9969300af31f8e2f7e985f0c42ee125ab097d407583bf5e9eef2dffdb",
+    "width": 1755,
+    "height": 896,
+    "alt": "Piscina y jacuzzis de Bosque bajo una cubierta de vidrio entre árboles"
+  },
+  "bosque-exterior": {
+    "name": "bosque-exterior",
+    "collection": "bosque",
+    "version": "b52149a08af970b64cbbc80d808dce0758574cdf7338ec441dfda3c531ab650c",
+    "width": 1753,
+    "height": 897,
+    "alt": "Arquitectura de Bosque entre árboles, con balcones y cubiertas inclinadas"
+  },
+  "bosque-loft": {
+    "name": "bosque-loft",
+    "collection": "bosque",
+    "version": "d21d456422e1ac7bb4b8384dd678710026682000182f5f7542c1af67ef528c8f",
+    "width": 1753,
+    "height": 897,
+    "alt": "Interior de un loft de doble altura en Bosque con cocina, sala y habitación en el nivel superior"
+  },
+  "bosque-habitacion": {
+    "name": "bosque-habitacion",
+    "collection": "bosque",
+    "version": "7297bd55443d0a77c160d5ea80228da8782bc815b12518d9cf6e23935711b5fe",
+    "width": 1754,
+    "height": 897,
+    "alt": "Habitación de Bosque con balcón y vista hacia los árboles"
+  },
   "tuliv-quinta-paredes": {
     "name": "tuliv-quinta-paredes",
     "collection": "projects",

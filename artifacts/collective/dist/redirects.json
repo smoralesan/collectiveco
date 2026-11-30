@@ -1,7 +1,7 @@
 {
-  "/proyectos/bosque": "/proyectos/bosque-tenjo-club-residencial/",
-  "/proyectos/bosque/": "/proyectos/bosque-tenjo-club-residencial/",
-  "/proyectos/bosque/index.html": "/proyectos/bosque-tenjo-club-residencial/",
+  "/proyectos/bosque": "/proyectos/bosque-tenjo-wellness-club/",
+  "/proyectos/bosque/": "/proyectos/bosque-tenjo-wellness-club/",
+  "/proyectos/bosque/index.html": "/proyectos/bosque-tenjo-wellness-club/",
   "/proyectos/pinares": "/proyectos/pinares-pereira-vivienda-turistica/",
   "/proyectos/pinares/": "/proyectos/pinares-pereira-vivienda-turistica/",
   "/proyectos/pinares/index.html": "/proyectos/pinares-pereira-vivienda-turistica/",
@@ -32,6 +32,9 @@
   "/proyectos/patio": "/proyectos/pinares-pereira-vivienda-turistica/",
   "/proyectos/patio/": "/proyectos/pinares-pereira-vivienda-turistica/",
   "/proyectos/patio/index.html": "/proyectos/pinares-pereira-vivienda-turistica/",
+  "/proyectos/bosque-tenjo-club-residencial": "/proyectos/bosque-tenjo-wellness-club/",
+  "/proyectos/bosque-tenjo-club-residencial/": "/proyectos/bosque-tenjo-wellness-club/",
+  "/proyectos/bosque-tenjo-club-residencial/index.html": "/proyectos/bosque-tenjo-wellness-club/",
   "/proyectos/magnolio-bogota-vivienda-turistica": "/proyectos/magnolio-bogota-residencial/",
   "/proyectos/magnolio-bogota-vivienda-turistica/": "/proyectos/magnolio-bogota-residencial/",
   "/proyectos/magnolio-bogota-vivienda-turistica/index.html": "/proyectos/magnolio-bogota-residencial/"

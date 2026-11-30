@@ -96,10 +96,11 @@
     ]
   },
   {
-    "ruta": "proyectos/bosque-tenjo-club-residencial/index.html",
+    "ruta": "proyectos/bosque-tenjo-wellness-club/index.html",
     "titulo": "Bosque",
     "secciones": [
       "propuesta",
+      "espacios",
       "informacion"
     ]
   },

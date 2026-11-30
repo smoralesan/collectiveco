@@ -1,0 +1,7 @@
+#espacios .bosque-gallery-intro{margin-bottom:28px;color:var(--muted)}
+.bosque-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.bosque-gallery figure{margin:0;min-width:0}
+.bosque-gallery .bosque-gallery-featured{grid-column:1/-1}
+.bosque-gallery img{display:block;width:100%;height:auto}
+.bosque-gallery figcaption{margin-top:12px;font:400 14px/1.6 'DM Sans',Arial,sans-serif;color:var(--muted)}
+@media(max-width:700px){.bosque-gallery{grid-template-columns:minmax(0,1fr);gap:28px}.bosque-gallery figcaption{font-size:13px}}
