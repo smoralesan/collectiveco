@@ -1,0 +1,48 @@
+# COLLECTIVE Developers — Replit
+
+Versión del 29 de noviembre de 2026. Incluye la última versión del home y 22 páginas internas, listas para ejecutar. No requiere claves, base de datos ni paquetes npm externos.
+
+## Importar y ejecutar
+
+1. En https://replit.com/import selecciona ZIP y carga collective-replit.zip.
+2. Importa el proyecto conservando esta carpeta como raíz (package.json, .replit y server.mjs deben quedar juntos).
+3. Pulsa Run. El comando es `npm start` (equivale a `node server.mjs`).
+4. Abre Preview. El servidor escucha en `0.0.0.0:5000` y respeta `PORT` si la plataforma lo define.
+
+El sitio ya viene generado dentro de dist/. Para publicar desde Replit, usa el mismo comando `npm start`. Si la plataforma solicita carpeta estática, es `dist`.
+
+## Editar y regenerar
+
+- Home: `source/home-actual/plantilla.html`.
+- Header y catálogo: `source/components/collective_header.py` y `navigation.json`.
+- Ciudades y tipos: `navigation.json` y `project_metadata.py`.
+- Footer, eras y redes: `source/components/collective_footer.py`, `footer.json`, `footer.css` y `footer.js`.
+- Formulario compartido: `source/components/lead_form.py` y `lead-form.css`.
+- Internas y fichas: `source/editorial/build-pages.py`.
+- Filosofía: `source/editorial/content.json`.
+- Legales: `source/editorial/legal-profile.json` y `legal-content.json`.
+- Imágenes y fuente de proyectos: `source/home-actual/recursos/`.
+
+Después de cambiar las fuentes ejecuta `npm run build` (requiere Python 3); luego recarga Preview. Edita las fuentes, porque regenerar reemplaza los HTML y assets de dist/.
+
+## Contenido incluido
+
+- Cuatro slides: Bosque, Pinares, MAUA y SAVVY, en ese orden. Preventas primero.
+- Bosque: Tenjo | Club residencial. Pinares: Pereira | Vivienda Turística. Ambos en PREVENTAS con hero de landing.
+- Ocho fichas de trayectoria y sus créditos: Equanime¹, Mutum² y Movec³.
+- Footer con EN VENTAS para Bosque/Pinares, superíndices históricos, cuatro eras en acordeón, LinkedIn, Instagram y Powered by. MMS Capital.
+- Elevator pitch, Nuevas formas de habitar, filosofía, método, cinco dimensiones de experiencia, legado y páginas legales.
+- DM Sans e Instrument Serif desde Google Fonts; fuente de nombres de proyectos e imágenes incluidas.
+- URL anterior de Patio redirige a Pinares.
+
+Los formularios mantienen la validación y confirmación local de demostración: no envían ni guardan datos. El canal comercial/CRM está pendiente de conexión. Los datos comerciales no confirmados siguen indicados como pendientes.
+
+El iframe del home y su CSP se conservan. El servidor solo publica dist/; las fuentes editables no quedan expuestas por HTTP. Este paquete no incluye credenciales, historial Git ni la configuración del proyecto de Sites.
+
+Documentación de Replit:
+- https://docs.replit.com/build/import-from-providers
+- https://docs.replit.com/features/project-setup/configuration
+
+Pinares: interna ampliada con operación hotelera, vista, jacuzzis, skybar y agua purificada. Su contenido editable está en `source/editorial/pinares.json`, el renderer en `pinares_content.py` y los estilos en `pinares.css`.
+
+Últimos ajustes incluidos: Pinares muestra «Lofts desde 23m² hasta 120m²» y «Desde $322.000.000» en el hero de su interna; el home conserva el precio y todo el bloque de texto de cada slide enlaza a su proyecto.

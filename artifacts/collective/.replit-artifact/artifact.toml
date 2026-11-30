@@ -1,0 +1,24 @@
+kind = "web"
+previewPath = "/"
+title = "COLLECTIVE Developers"
+description = "Sitio original de COLLECTIVE Developers importado sin modificaciones de diseño, servido por su servidor Node.js."
+version = "1.0.0"
+id = "artifacts/collective"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21131
+
+[services.development]
+run = "pnpm --filter @workspace/collective run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/collective", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/collective/dist"
+
+[services.env]
+PORT = "21131"
+BASE_PATH = "/"

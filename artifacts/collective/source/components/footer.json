@@ -1,0 +1,120 @@
+{
+  "columns": [
+    {
+      "label": "COLLECTIVE",
+      "links": [
+        [
+          "filosofia",
+          "Nuestra filosofía"
+        ],
+        [
+          "metodo",
+          "El método"
+        ],
+        [
+          "experiencia",
+          "La experiencia"
+        ],
+        [
+          "legado",
+          "Cuidado y legado"
+        ]
+      ]
+    },
+    {
+      "label": "PROYECTOS",
+      "links": [
+        [
+          "proyectos/bosque",
+          "Bosque"
+        ],
+        [
+          "proyectos/pinares",
+          "Pinares"
+        ],
+        [
+          "proyectos/maua",
+          "Maua"
+        ],
+        [
+          "proyectos/savvy",
+          "SAVVY"
+        ],
+        [
+          "proyectos/acento",
+          "Acento"
+        ],
+        [
+          "proyectos/tuliv-el-polo",
+          "Tuliv el Polo"
+        ],
+        [
+          "proyectos/magnolio",
+          "Magnolio"
+        ],
+        [
+          "proyectos/tuliv-quinta-paredes",
+          "Tuliv Quinta Paredes"
+        ],
+        [
+          "proyectos/tuliv-historico",
+          "Tuliv Histórico"
+        ],
+        [
+          "proyectos/tuliv-castellana",
+          "Tuliv Castellana"
+        ],
+        [
+          "proyectos",
+          "Explorar portafolio"
+        ]
+      ]
+    }
+  ],
+  "eras": [
+    {
+      "number": 1,
+      "moment": "EL ORIGEN",
+      "name": "Equanime",
+      "text": "Identifica los proyectos desarrollados durante la era Equanime. SAVVY fue entregado en 2017; MAUA y Acento, en 2019."
+    },
+    {
+      "number": 2,
+      "moment": "LA EVOLUCIÓN",
+      "name": "Mutum",
+      "text": "Identifica los proyectos desarrollados durante la era Mutum, como parte de esta trayectoria de experiencia: Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana."
+    },
+    {
+      "number": 3,
+      "moment": "LA EXPERIENCIA",
+      "name": "Movec",
+      "text": "El proyecto identificado con esta nota fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable."
+    },
+    {
+      "number": 4,
+      "moment": "EL PRESENTE",
+      "name": "Collective",
+      "text": "Identifica los proyectos desarrollados durante la era Collective, la visión que seguimos construyendo."
+    }
+  ],
+  "evolution_note": "* La secuencia presenta la trayectoria de nuestra experiencia. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito.",
+  "copyright": "© 2026 COLLECTIVE CONSTRUCCIONES SAS",
+  "disclaimer": "",
+  "powered_by": {
+    "label": "Powered by.",
+    "name": "MMS Capital",
+    "url": "https://mmscapital.co"
+  },
+  "social_links": [
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/collective"
+    },
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": "https://instagram.com/collectivecol"
+    }
+  ]
+}

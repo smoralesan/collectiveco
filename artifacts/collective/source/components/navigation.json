@@ -1,0 +1,152 @@
+{
+  "items": [
+    {
+      "label": "Inicio",
+      "route": "",
+      "anchor": "cf-home"
+    },
+    {
+      "label": "Proyectos",
+      "route": "proyectos",
+      "type": "projects"
+    },
+    {
+      "label": "Filosofía",
+      "route": "filosofia"
+    },
+    {
+      "label": "Método",
+      "route": "metodo"
+    },
+    {
+      "label": "Experiencia",
+      "route": "experiencia"
+    },
+    {
+      "label": "Legado",
+      "route": "legado"
+    },
+    {
+      "label": "Hablemos",
+      "route": "",
+      "anchor": "cf-conversation",
+      "type": "contact"
+    }
+  ],
+  "project_count": "08 desarrollados · 02 en desarrollo",
+  "projects": [
+    {
+      "name": "Bosque",
+      "image": "bosque",
+      "route": "proyectos/bosque",
+      "status": "PREVENTAS",
+      "city": "Tenjo",
+      "project_type": "Club residencial",
+      "mobile_priority": 0,
+      "group": "development",
+      "menu_status": "Preventas",
+      "era_number": 4
+    },
+    {
+      "name": "Pinares",
+      "image": "patio",
+      "route": "proyectos/pinares",
+      "status": "PREVENTAS",
+      "city": "Pereira",
+      "project_type": "Vivienda Turística",
+      "mobile_priority": 1,
+      "group": "development",
+      "menu_status": "Preventas",
+      "era_number": 4,
+      "price_label": "Desde $322.000.000"
+    },
+    {
+      "name": "Maua",
+      "image": "maua",
+      "route": "proyectos/maua",
+      "status": "Entregado · 2019 · Equanime¹",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Entregado · 2019",
+      "era_number": 1
+    },
+    {
+      "name": "SAVVY",
+      "image": "savvy",
+      "route": "proyectos/savvy",
+      "status": "Entregado · 2017 · Equanime¹",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Entregado · 2017",
+      "era_number": 1
+    },
+    {
+      "name": "Acento",
+      "image": "acento",
+      "route": "proyectos/acento",
+      "status": "Entregado · 2019 · Equanime¹",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Entregado · 2019",
+      "era_number": 1
+    },
+    {
+      "name": "Tuliv el Polo",
+      "image": "tuliv-el-polo",
+      "route": "proyectos/tuliv-el-polo",
+      "status": "Era Movec³",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Trayectoria",
+      "era_number": 3
+    },
+    {
+      "name": "Magnolio",
+      "image": "magnolio",
+      "route": "proyectos/magnolio",
+      "status": "Era Movec³",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Trayectoria",
+      "era_number": 3
+    },
+    {
+      "name": "Tuliv Quinta Paredes",
+      "image": "tuliv-quinta-paredes",
+      "route": "proyectos/tuliv-quinta-paredes",
+      "status": "Era Mutum²",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Trayectoria",
+      "era_number": 2
+    },
+    {
+      "name": "Tuliv Histórico",
+      "image": "tuliv-historico",
+      "route": "proyectos/tuliv-historico",
+      "status": "Era Mutum²",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Trayectoria",
+      "era_number": 2
+    },
+    {
+      "name": "Tuliv Castellana",
+      "image": "tuliv-castellana",
+      "route": "proyectos/tuliv-castellana",
+      "status": "Era Mutum²",
+      "city": "Bogotá",
+      "project_type": "Vivienda Turística",
+      "group": "history",
+      "menu_status": "Trayectoria",
+      "era_number": 2
+    }
+  ]
+}

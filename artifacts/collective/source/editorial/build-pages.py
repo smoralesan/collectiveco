@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Build real, independently addressable pages from the public editorial model."""
+from pathlib import Path
+import html,json,re,shutil,sys,posixpath,hashlib
+
+base=Path(__file__).resolve().parent
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(base.parent/'components'))
+from collective_header import render_header
+from collective_footer import render_footer
+from lead_form import render_lead_form
+from pinares_content import MODEL as PINARES, pinares_sections, pinares_hero, render_pinares_story
+from project_metadata import metadata_html,project_info
+target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
+home=base.parent/'home-actual'
+if not home.exists():home=base.parent
+model=json.loads((base/'content.json').read_text())
+assets=target/'assets';assets.mkdir(parents=True,exist_ok=True)
+def copy_asset(source,destination):
+    if destination.exists():
+        a,b=source.stat(),destination.stat()
+        if a.st_size==b.st_size and a.st_mtime_ns==b.st_mtime_ns:return
+    shutil.copy2(source,destination)
+for p in (home/'recursos').iterdir():
+    if p.is_file():copy_asset(p,assets/p.name)
+for name in ['internal.css','internal.js','pinares.css']:copy_asset(base/name,assets/name)
+for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg']:copy_asset(base.parent/'components'/name,assets/name)
+asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css']}
+image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
+E=lambda value:html.escape(str(value),quote=True)
+def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
+def para(text,cls=''):return f'<p class="{cls}">{E(text)}</p>'
+def parts(items):return ''.join('<h3>'+E(title)+'</h3>'+para(text) for title,text in items)
+def section(key,title,body):return {'id':key,'title':title,'body':body}
+def href(route):return route.rstrip('/')+'/index.html' if route else 'index.html'
+sense_routes={'light':'luz-y-materia','sound':'sonido-y-silencio','water':'agua-y-clima','nature':'paisaje-y-ecologia','art':'arte-y-orientacion'}
+sense_titles={'light':'Luz y materia','sound':'Sonido y silencio','water':'Agua y clima','nature':'Paisaje y ecología','art':'Arte y orientación'}
+pages=[]
+def add(route,title,intro,sections,*,group='Filosofía',image='maua',related=(),project=None):
+    pages.append(dict(route=route,title=title,intro=intro,sections=sections,group=group,image=image,related=list(related),project=project))
+def ditems(key):return parts(model['depth'][key]['items'])
+def q(key):return para(model['depth'][key]['question'],'question')
+
+add('filosofia','Filosofía para<br>construir <em>vida.</em>',
+    'Desarrollar es descubrir un lugar, reunir voluntades y construir el soporte para vidas que todavía no conocemos.',[
+ section('proposito','El edificio es el soporte. La vida le da sentido.',para('Ayudamos a propietarios de tierras, inversionistas y empresarios a transformar el potencial de sus activos y oportunidades inmobiliarias. Integramos estrategia, arquitectura y creatividad para buscar valor económico, humano, urbano y temporal.','lead')+para('La rentabilidad hace posible sostener el desarrollo. La calidad de la experiencia, la pertinencia del producto y el cuidado del lugar orientan aquello que vale la pena construir.')),
+ section('ciudad','Primero, habitar la ciudad.',parts(model['depth']['discover']['items'][:2])+para('La observación directa permite distinguir lo que ocurre de lo que interpretamos. Una caminata puede revelar dónde la gente permanece, qué recorridos elige y cómo conviven actividades distintas. Esas observaciones abren preguntas que deben contrastarse.')),
+ section('valor','Valor para quien aporta, invierte y habita.',parts(model['depth']['align']['items'][:1])+para('Para quien aporta tierra, la transformación puede preservar identidad y abrir posibilidades de legado. Para quien invierte, requiere una propuesta pertinente, riesgos comprendidos y operación viable. Para quien habita, importa la autonomía y la calidad de cada día. La búsqueda es que esas condiciones se refuercen.')),
+ section('habitar','Diseñar posibilidades de vida.',para(model['chapters']['inhabit']['description'],'lead')+ditems('inhabit')+q('inhabit')),
+ section('identidad','Una manera de mirar. Muchas expresiones.',para('La identidad de Collective está en cómo descubre, reúne y decide. Cada territorio, programa y equipo de arquitectura puede darle una expresión particular. La coherencia se busca en la intención y en las decisiones, manteniendo la diversidad de autores y proyectos.')),
+ ],related=['metodo','experiencia','legado'])
+
+criteria=[('Relación con el barrio','¿El proyecto se integra y aporta al barrio?'),('Regreso y refugio','¿La llegada y el interior invitan a volver y sentirse a gusto?'),('Distribución y vida cotidiana','¿Los espacios permiten vivir cómodamente, sin desperdiciar área?'),('Luz','¿La iluminación acompaña bien las actividades y el descanso?'),('Silencio y privacidad acústica','¿El espacio protege del ruido no deseado?'),('Naturaleza','¿Existe una relación cotidiana y útil con la naturaleza?'),('Encuentro y elección','¿Se puede compartir con otros sin sacrificar privacidad?'),('Producto y demanda','¿La propuesta responde a un usuario y una necesidad identificados?'),('Solidez económica','¿La factibilidad ofrece un resultado atractivo con supuestos prudentes?'),('Operación y mantenimiento','¿Será razonable operar y mantener lo que estamos proponiendo?'),('Gestión del riesgo','¿Los riesgos relevantes están identificados y bien tratados?'),('Aprendizaje aplicado','¿Estamos utilizando lo aprendido y registrando lo que cambia?')]
+fundamentals=[('Luz natural','Acompañar los ritmos del día y las actividades.'),('Vista significativa','Una relación con cielo, patio, vegetación o paisaje.'),('Escala humana y proporción','Dimensiones relacionadas con el cuerpo y el uso.'),('Funcionalidad cotidiana','Distribuciones, mobiliario y recorridos que funcionan.'),('Relación con la ciudad','Aportar también a quien nunca entrará al edificio.')]
+add('metodo','Una visión.<br>Muchas decisiones<br>de <em>cuidado.</em>',
+    'Un método para relacionar lugar, personas, mercado, diseño y operación, y conservar la intención durante el desarrollo.',[
+ section('descubrir','Antes de diseñar, descubrir.',para(model['chapters']['discover']['description'],'lead')+ditems('discover')+q('discover')),
+ section('reunir','Construir una voluntad colectiva.',para(model['chapters']['align']['description'],'lead')+ditems('align')+q('align')),
+ section('habitar','De la función al ritual.',parts(model['depth']['inhabit']['items'][:2])+para('El programa se contrasta con escenas de uso y con una operación posible. Contemplar, conversar, cocinar, jugar y trabajar con concentración requieren condiciones distintas y libertad de elección.')),
+ section('fundamentos','Cinco fundamentos espaciales.',parts(fundamentals)+para('Esta brújula espacial orienta decisiones de calidad en distintos presupuestos. Sus cinco fundamentos son distintos de los doce criterios de evaluación del método.')),
+ section('cuidar','La calidad también está en lo invisible.',para(model['chapters']['care']['description'],'lead')+ditems('care')+q('care')),
+ section('evaluar','Doce preguntas para revisar la propuesta.','<div class="criteria">'+''.join('<div><h3>'+E(a)+'</h3>'+para(b)+'</div>' for a,b in criteria)+'</div>'+para('La matriz v0.1 propone estas preguntas con igual peso y criterios aún no validados empíricamente. La lectura considera la etapa, el alcance, las preguntas pendientes y las exclusiones justificadas. Su promedio es orientativo y no aprueba una inversión.')),
+ section('controles','Tres condiciones independientes.',parts([model['depth']['align']['items'][2]])+para('Un estado verificado requiere soporte y responsable. La revisión técnica y normativa, las condiciones jurídicas y contractuales y la factibilidad con recursos se examinan para el alcance de la siguiente etapa.')),
+ ],group='Método',image='savvy',related=['filosofia','experiencia','legado'])
+
+add('experiencia','Hacer perceptible<br><em>el mundo.</em>',
+    'Luz, lluvia, viento, sonido y materia ocurren en el tiempo. La arquitectura puede recibirlos, revelarlos, filtrarlos y convertirlos en posibilidades de habitar.',[
+ section('presencia','Estar presentes.',parts(model['depth']['perceive']['items'][:1])+para('El diseño puede reducir interferencias y permitir que una persona note lo que sucede a su alrededor. La experiencia pertenece a cada habitante; el método propone condiciones espaciales y no resultados emocionales o terapéuticos.')),
+ section('fenomenos','Relaciones que se sienten juntas.',parts(model['depth']['perceive']['items'][1:2])+para('Estas relaciones se coordinan con confort, seguridad y operación. Las posibilidades se seleccionan según el lugar y el programa; el método no prescribe una misma amenidad para todos los proyectos.')),
+ section('hallazgo','El hallazgo habitable.',parts(model['depth']['perceive']['items'][2:])+q('perceive')),
+ section('profundidad','Una experiencia que se descubre con el tiempo.',parts(model['depth']['inhabit']['items'][2:])+para('El cambio de hora, distancia, estación y uso puede revelar nuevas cualidades. La atención encuentra profundidad en una sombra, una proporción amable o un material que envejece con dignidad.')),
+ section('dimensiones','Cinco dimensiones de la experiencia.',''.join('<h3>'+E(sense_titles[k])+'</h3>'+para(model['senses'][k]['description'])+f'<a class="read-link" href="__LINK:experiencia/{sense_routes[k]}__">Explorar {E(sense_titles[k].lower())}</a>' for k in sense_routes)),
+ ],group='Experiencia',image='maua',related=['experiencia/sonido-y-silencio','experiencia/agua-y-clima','legado'])
+
+add('legado','El edificio no se termina.<br><em>Empieza.</em>',
+    'La arquitectura construye las condiciones iniciales. Quienes habitan el lugar y el paso del tiempo continúan la obra.',[
+ section('edificio-vivo','Dar lugar a la apropiación.',para(model['chapters']['evolve']['description'],'lead')+para('Objetos, afectos, rutinas, vegetación y cambios de uso construyen significado. La propuesta considera materiales que acepten la pátina, espacios que puedan adaptarse y naturaleza que crezca. La identidad se conserva mientras responde al cambio.')),
+ section('entregar','Entregar con intención.',para('Las pruebas, la puesta en funcionamiento y los manuales buscan transferir un lugar técnicamente resuelto y fiel a su intención. La coordinación incluye el acceso para mantener, reparar y reemplazar sistemas a lo largo del tiempo.')),
+ section('libro-de-vida','El Libro de Vida.',parts(model['depth']['evolve']['items'][:1])+para('El método propone reunir origen, principios, decisiones, momentos habitables y criterios de cuidado. La existencia y el alcance de un Libro de Vida deben acreditarse en cada proyecto.')),
+ section('cuidado','Cuidar la experiencia cotidiana.',para('Operación, mantenimiento y hospitalidad sostienen el uso del lugar. Los responsables, costos, reglas y recorridos de servicio se consideran desde el diseño para acompañar la vida íntima y compartida.')),
+ section('aprendizaje','Cada proyecto enseña al siguiente.',parts(model['depth']['evolve']['items'][1:])+para('Aprender localmente y evolucionar de forma colectiva exige conservar el origen de cada idea y revisar cuándo puede aplicarse en otro contexto. Las nuevas versiones del método deben mostrar qué cambió y por qué.')+q('evolve')),
+ ],group='Legado',image='savvy',related=['filosofia','metodo','experiencia'])
+
+extensions={
+ 'light':[('Luz para cada momento','La luz natural, las tareas, la orientación, la contemplación y la noche plantean necesidades distintas. La iluminación se coordina con la arquitectura para revelar la materia y acompañar las actividades y el descanso.'),('Fachada e interiores','La fachada filtra sol, lluvia, vistas, ruido y aire. El interior relaciona proporción, tacto, temperatura, mobiliario y rutinas. Cada decisión se contrasta con clima, uso y mantenimiento.')],
+ 'sound':[('Transiciones que protegen','Los cambios entre calle, acceso, espacios compartidos e intimidad permiten graduar la experiencia acústica. El mapa de fuentes sonoras orienta dónde aislar, dónde conversar y dónde permitir una escucha elegida.'),('Comprobar la experiencia','La propuesta acústica requiere medición, simulación, prototipos y comprobación en obra. La coordinación con estructura e instalaciones atiende vibraciones y ruido de equipos; la operación cuida las condiciones durante el uso.')],
+ 'water':[('Agua, clima y refugio','Lluvia, vapor, duchas, espejos de agua o jardines húmedos son posibilidades que se estudian con arquitectura, paisaje y acústica. Cada una necesita una razón de uso y una respuesta técnica y operativa propia.'),('Probar antes de entregar','El desempeño hidráulico se contrasta con su operación: captación, almacenamiento, limpieza, seguridad y consumo. El edificio puede recibir cambios del clima conservando su condición de refugio.')],
+ 'nature':[('Conservar lo valioso','Antes de intervenir se estudian vegetación existente, forma del suelo, agua, clima y memoria humana. Reconocer esas relaciones ayuda a decidir dónde construir, dónde conservar y qué condiciones pueden regenerarse.'),('Naturaleza y mantenimiento','El paisaje cambia con estaciones, crecimiento y uso. Sombra, viento, biodiversidad y aromas naturales requieren decisiones de especies, acceso, agua y cuidado compatibles con la operación.')],
+ 'art':[('Descubrimiento e identidad','El arte puede participar de la identidad de un lugar y de cómo se descubre. La expresión particular de cada autor convive con una intención compartida y con recorridos claros.'),('Orientarse con autonomía','La señalización se coordina con iluminación, accesibilidad y seguridad. Los recorridos legibles buscan que las personas comprendan cómo llegar, compartir y retirarse con dignidad.')]
+}
+for key,slug in sense_routes.items():
+    data=model['senses'][key]
+    add('experiencia/'+slug,data['title'],data['description'],[
+      section('intencion',sense_titles[key],para(data['description'],'lead')+parts(model['senseDepth'][key])),
+      section('relaciones','Del fenómeno a la experiencia.',parts(extensions[key])),
+      section('criterios','Criterios que trabajan juntos.','<ul>'+''.join('<li>'+E(t)+'</li>' for t in data['notes'])+'</ul>'+para(data['note'])),
+      section('hallazgo','Una posibilidad abierta.',parts(model['depth']['perceive']['items'][2:])+para('La pertinencia de estas ideas se estudia para cada proyecto. Su presencia y desempeño requieren información específica y comprobación.')),
+      ],group='Experiencia',image='maua' if key in ['light','water','nature'] else 'savvy',related=['experiencia',*['experiencia/'+s for s in sense_routes.values() if s!=slug][:2]])
+
+projects=[('maua','Maua','Entregado en 2019 · Era Equanime','2019','Equanime',1,'maua'),('savvy','SAVVY','Entregado en 2017 · Era Equanime','2017','Equanime',1,'savvy'),('acento','Acento','Entregado en 2019 · Era Equanime','2019','Equanime',1,'acento'),('tuliv-el-polo', 'Tuliv el Polo', 'Trayectoria · Era Movec', None, 'Movec', 3, None),('magnolio', 'Magnolio', 'Trayectoria · Era Movec', None, 'Movec', 3, None),('tuliv-quinta-paredes', 'Tuliv Quinta Paredes', 'Trayectoria · Era Mutum', None, 'Mutum', 2, None),('tuliv-historico', 'Tuliv Histórico', 'Trayectoria · Era Mutum', None, 'Mutum', 2, None),('tuliv-castellana', 'Tuliv Castellana', 'Trayectoria · Era Mutum', None, 'Mutum', 2, None),('bosque','Bosque','PREVENTAS',None,None,None,'bosque'),('pinares','Pinares','PREVENTAS',None,None,None,'patio')]
+projects.sort(key=lambda project:project[2]!='PREVENTAS')
+for slug,name,status,year,era,note,image in projects:
+    image=project_info('proyectos/'+slug).get('image')
+    if note:
+        origin=f'{name} fue entregado en {year} y corresponde a la era {era}.' if year else f'{name} corresponde a la era {era}.'
+        credit=f'El proyecto {name} fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable.' if note==3 else f'Este proyecto corresponde a la era {era}. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito de trayectoria.'
+        sections=[section('proyecto','Un proyecto de nuestra trayectoria.',para(origin+' La atribución se conserva en su crédito de trayectoria.','lead')+f'<dl class="project-meta"><div><dt>Proyecto</dt><dd>{E(name)}</dd></div><div><dt>Entrega</dt><dd>{year or "Por confirmar"}</dd></div><div><dt>Era</dt><dd>{era}<sup>{note}</sup></dd></div></dl>'+para('El equipo de arquitectura, las áreas y los demás datos se incorporarán con la ficha confirmada del proyecto.')),
+                  section('credito','La experiencia conserva su origen.',para(credit)+f'<a class="read-link" href="#era-{note}">Leer crédito {era}<sup>{note}</sup></a>')]
+    elif slug=='pinares':
+        sections=pinares_sections()
+    elif status=='PREVENTAS':
+        city=project_info('proyectos/'+slug)['city']
+        sections=[section('propuesta','Una nueva forma de habitar.',para(f'{name} es un proyecto en preventas en {city}.','lead')+f'<dl class="project-meta"><div><dt>Ciudad</dt><dd>{E(city)}</dd></div><div><dt>Estado</dt><dd>PREVENTAS</dd></div></dl>'+para('El arquitecto, las características, las áreas, los precios, las fechas y las condiciones comerciales se incorporarán con la información confirmada del proyecto.')),
+                  section('informacion','Información antes de decidir.',para('La ficha comercial deberá reunir la descripción confirmada, la ubicación, el equipo, los planos, las tipologías, las condiciones y los documentos aplicables. La disponibilidad y las condiciones de adquisición se publicarán cuando estén confirmadas. Esta versión del sitio no recibe reservas.'))]
+    else:
+        sections=[section('propuesta','Un proyecto en construcción.',para('Pinares es un proyecto en construcción en Pereira.','lead')+para('Pinares se presenta en Pereira como Vivienda Turística. El arquitecto, las áreas, los precios, el avance y la fecha de entrega se incorporarán con información confirmada.')),
+                  section('unidades-disponibles','Unidades disponibles.','<div class="availability">'+para('El inventario real del proyecto aún no se ha incorporado.','lead')+para('Aquí se consultarán tipologías, áreas, estado de cada unidad, planos y condiciones comerciales cuando se disponga de información confirmada. La disponibilidad y los precios se publicarán cuando estén confirmados.')+'</div>')]
+    add('proyectos/'+slug,name,status,sections,group='Proyectos',image=image,project={'slug':slug,'name':name,'status':status,'note':note,'era':era},related=['proyectos',*['proyectos/'+p[0] for p in projects if p[0]!=slug][:2]])
+add('proyectos','Distintas formas<br>de <em>habitar.</em>',
+    'Ocho proyectos desarrollados y dos en desarrollo. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.',[
+ section('seleccion','Una selección del portafolio.',para('Explora los ocho proyectos de trayectoria: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana, con sus respectivos créditos de era. Bosque se encuentra en preventas en Tenjo. Pinares se encuentra en preventas en Pereira.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
+ section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Mutum², Movec³ y Collective⁴ presentan una evolución de experiencia. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestra evolución</a>')
+ ],group='Proyectos',image='maua',related=['proyectos/'+p[0] for p in projects])
+
+from legal_documents import legal_documents
+pages.extend(legal_documents())
+by_route={p['route']:p for p in pages}
+def build(page):
+    legal=page.get('legal',False)
+    route=page['route'];out=target/route/'index.html';out.parent.mkdir(parents=True,exist_ok=True)
+    rel=lambda path:posixpath.relpath(path,route)
+    link=lambda dest:rel(href(dest))
+    image_url=lambda key:rel('assets/'+key+'.jpg')+'?v='+image_versions[key]
+    asset_url=lambda name:rel('assets/'+name)+'?v='+asset_versions[name]
+    a=lambda dest,label,cls='':f'<a class="{cls}" href="{E(link(dest))}">{E(label)}</a>'
+    site_header=render_header(page=route,link=link,logo=rel('assets/logo-collective.svg'),images={p['image']:image_url(p['image']+'-menu' if p['image']+'-menu' in image_versions else p['image']) for p in json.loads((base.parent/'components/navigation.json').read_text())['projects'] if p['image']})
+    image_credits={'maua':'MAUA · Equanime¹ · 2019','savvy':'SAVVY · Equanime¹ · 2017','acento':'Acento · Equanime¹ · 2019'}
+    credits='Imagen de portafolio · '+image_credits[page['image']] if page['image'] in image_credits else 'Imagen del proyecto por incorporar' if page['image'] is None else 'Imagen conceptual · Bosque · Tenjo' if page['image']=='bosque' else 'Imagen conceptual · Pinares · Pereira'
+    if page['image'] in ['tuliv-el-polo','tuliv-historico','tuliv-castellana','magnolio']:credits='Render de portafolio · '+plain(page['title'])
+    elif page['image']=='tuliv-quinta-paredes':credits='Fotografía interior · Tuliv Quinta Paredes'
+    project=page['project'];presale=project and project['status']=='PREVENTAS'
+    hero_cls='hero'+(' project-hero' if project else '')+(' presale' if presale else '')+(' project-hero-pending' if page['image'] is None else '')
+    if route=='proyectos/pinares':hero_cls+=' pinares-hero'
+    if legal:
+        hero_cls='hero legal-hero'
+        credits='Versión 1.0 · 29 de noviembre de 2026'
+    intro=page['intro'];title=page['title'] if not project else E(page['title'])
+    note=f'<a href="#era-{project["note"]}" aria-label="Crédito era {project["era"]}"><sup>{project["note"]}</sup></a>' if project and project['note'] else ''
+    hero_copy=f'<div class="hero-copy"><span class="eyebrow">{E(intro if project else "COLLECTIVE / "+page["group"])}{note}</span><h1'+(' class="project-name'+(' project-name-long' if len(page['title'])>8 else '')+'"' if project else '')+'>'+title+'</h1>'+(metadata_html(route) if project else '')+(para(intro,'hero-intro') if not project else '')+(para(credits,'image-credit') if not credits.startswith('Imagen conceptual') else '')+'</div>'
+    if route=='proyectos/pinares':
+        hero_copy=hero_copy.removesuffix('</div>')+pinares_hero()+'</div>'
+    if presale:
+        form=render_lead_form(project_name=project['name'],link=link)
+        hero_copy='<div class="hero-layout">'+hero_copy+form+'</div>'
+    toc=''.join(f'<a href="#{s["id"]}">{E(s["title"].rstrip("."))}</a>' for s in page['sections'])
+    body=''.join('<section id="'+s['id']+'"><h2>'+E(s['title'])+'</h2>'+s['body']+'</section>' for s in page['sections'])
+    for other in pages:body=body.replace('__LINK:'+other['route']+'__',link(other['route']))
+    def thumbnail(dest):
+        other=by_route[dest]
+        if not dest.startswith('proyectos/'):return ''
+        if other['image'] is None:return '<div class="project-card-pending" aria-label="Imagen del proyecto por incorporar"></div>'
+        return f'<img src="{E(image_url(other["image"]))}" alt="{E(plain(other["title"]))}" loading="lazy">'
+    related=''.join(f'<a href="{E(link(dest))}">'+thumbnail(dest)+f'<strong'+(' class="project-name"' if dest.startswith('proyectos/') else '')+'>'+E(plain(by_route[dest]['title']))+'</strong>'+(metadata_html(dest,'project-card-metadata') if dest.startswith('proyectos/') else '')+para(by_route[dest]['intro'])+'</a>' for dest in page['related'])
+    hero_image=f'<img src="{E(image_url(page["image"]))}" alt="{E(credits)}" fetchpriority="high">' if page['image'] else ''
+    footer=render_footer(link=link,logo=rel('assets/logo-collective.svg'))
+    scope='Los conceptos se presentan como criterios del Método Collective. Su aplicación y desempeño deben acreditarse en cada proyecto. La identidad olfativa continúa como exploración y la matriz v0.1 es orientativa.' if not project and route!='proyectos' else 'La información del portafolio conserva sus créditos de origen. Los datos aún no confirmados se incorporarán a cada ficha sin anticipar características, disponibilidad o condiciones comerciales.'
+    if legal:scope='Documento inicial preparado para el funcionamiento descrito. Su aplicación requiere mantener los canales de atención y las prácticas efectivas alineados con este texto.'
+    legal_tools='<div class="legal-tools"><span>Información legal · Colombia</span><button type="button" data-print-legal>Imprimir o guardar como PDF</button></div>' if legal else ''
+    article_markup='<div class="article-wrap"><nav class="contents" aria-label="En esta página"><span>EN ESTA PÁGINA</span>'+toc+'</nav><article class="article">'+body+'</article></div>'
+    if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],image_url('patio'))
+    description=PINARES['description'] if route=='proyectos/pinares' else intro
+    project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
+    form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''
+    doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script></head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
+    assert '__LINK:' not in doc
+    out.write_text(doc,encoding='utf-8')
+for page in pages:build(page)
+# Preserve links shared before the project was named Pinares.
+legacy=target/'proyectos/patio/index.html'
+legacy.parent.mkdir(parents=True,exist_ok=True)
+legacy.write_text("<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; base-uri 'none'; form-action 'none'\"><meta http-equiv='refresh' content='0;url=../pinares/'><link rel='canonical' href='../pinares/'><title>Pinares | COLLECTIVE Developers</title></head><body><a href='../pinares/'>Ver Pinares en Pereira</a></body></html>",encoding='utf-8')
+(target/'paginas.json').write_text(json.dumps([{'ruta':href(p['route']),'titulo':plain(p['title']),'secciones':[s['id'] for s in p['sections']]} for p in pages],ensure_ascii=False,indent=2)+'\n')
+print(f'{len(pages)} páginas internas reales generadas en {target}')

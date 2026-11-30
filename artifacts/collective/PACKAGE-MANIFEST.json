@@ -1,0 +1,533 @@
+{
+  "project": "COLLECTIVE Developers",
+  "source_commit": "2fca9743b77cb5845e8d07ba182e65fc54cfcd9b",
+  "date": "2026-11-29",
+  "internal_pages": 22,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 75,
+      "sha256": "de092a03cdbfa4d1394f09893dc515de5482721f5636d077a1ea84ae1d3fc755"
+    },
+    {
+      "path": ".replit",
+      "bytes": 213,
+      "sha256": "48115348fb5986e274f4f22e9ce4d22e1465ffac654b12aae5e140018a357d82"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3356,
+      "sha256": "4eefc8e4c2b326985b904ac641ded173c5624b1bc4737f7f792822e49f77567d"
+    },
+    {
+      "path": "dist/assets/acento-menu.jpg",
+      "bytes": 55476,
+      "sha256": "adad30eaac1648e1b32614f45ffc3ac7b79d639fc431576c7d09824026f76f3a"
+    },
+    {
+      "path": "dist/assets/acento.jpg",
+      "bytes": 431097,
+      "sha256": "18ed995c263d1e2621cc508c5967b15e4772f4f32c9017c54972d4cff369d85c"
+    },
+    {
+      "path": "dist/assets/bosque-home.jpg",
+      "bytes": 205880,
+      "sha256": "62a9bceedebfeb939ba9d19a65a7661791920c7546e45c9f89b5f4b7eaf99292"
+    },
+    {
+      "path": "dist/assets/bosque.jpg",
+      "bytes": 644873,
+      "sha256": "3f57e27d2657265fa32b88e03034e8b2b13b9edccf699ad28c2f50a84eee63f2"
+    },
+    {
+      "path": "dist/assets/footer.css",
+      "bytes": 10387,
+      "sha256": "89634b886c9187b3ee07f35ff563bfef709d9ab5de14f0efe3b0bdaede72fe4c"
+    },
+    {
+      "path": "dist/assets/footer.js",
+      "bytes": 1148,
+      "sha256": "a46f88386a1a16c7f556f2cd04170344257c680279ba863bf2a24288a115cc8d"
+    },
+    {
+      "path": "dist/assets/header.css",
+      "bytes": 11651,
+      "sha256": "d07bb4d6b6346b434e978432d0a1803d583971e68f8435575c62a722fe1ec86b"
+    },
+    {
+      "path": "dist/assets/header.js",
+      "bytes": 5543,
+      "sha256": "2c01c1bf5a3e162f0a4bbeb4a0abcac1da2b46e56e41080080555141e4fd6a47"
+    },
+    {
+      "path": "dist/assets/internal.css",
+      "bytes": 9663,
+      "sha256": "0b361aec3d8ebe30b02195ba92e08ece7ee96c6834b630c3370af38b47481daf"
+    },
+    {
+      "path": "dist/assets/internal.js",
+      "bytes": 355,
+      "sha256": "92749249878dd31bcfd255452ef0a25ab99a78dae92ca032671003dd364c33f0"
+    },
+    {
+      "path": "dist/assets/lead-form.css",
+      "bytes": 4856,
+      "sha256": "107351c28b0a2e85fb0a28264f033ea533ba97fdb5d5e07500274839ce33c386"
+    },
+    {
+      "path": "dist/assets/logo-collective.svg",
+      "bytes": 4097,
+      "sha256": "bbb71e5a9c6be17d1cc13344c187e14e0ee78bf50f8bb585f2b3d4abe456bc18"
+    },
+    {
+      "path": "dist/assets/logo-mmscapital-footer.svg",
+      "bytes": 2126,
+      "sha256": "4e3c2f22f4b58a73dd9372b3d954dfa8eb6284af7aa46a93f87dd7c997acd50d"
+    },
+    {
+      "path": "dist/assets/magnolio-menu.jpg",
+      "bytes": 12357,
+      "sha256": "bdf9e28a16dc9214ace5ee0634a6d4b19d315f7214140fc6d03aa79b5054a912"
+    },
+    {
+      "path": "dist/assets/magnolio.jpg",
+      "bytes": 371326,
+      "sha256": "bf6ba47afdda0cfa8464af3ded449a00e851047cec3e7b31313d68ce3b7f7598"
+    },
+    {
+      "path": "dist/assets/maua.jpg",
+      "bytes": 104574,
+      "sha256": "0a8687ab7b226e74f3855e0eccdefd840c0d510d4ceb3a1dbb33a9d13d5ccddb"
+    },
+    {
+      "path": "dist/assets/patio.jpg",
+      "bytes": 105656,
+      "sha256": "7f6c98c9e4cd017a4d66ee83e4e79a22299e9b75b6eed2d60a6ff2c0151836e8"
+    },
+    {
+      "path": "dist/assets/pinares.css",
+      "bytes": 7554,
+      "sha256": "db17174b37bfe2f6930065c672531ab90dc99d87dfbdcc7d5a4512abb5f384ad"
+    },
+    {
+      "path": "dist/assets/savvy.jpg",
+      "bytes": 70411,
+      "sha256": "5260cc6c837a54b10fa1fc7f61c482c2b09912174923990f6bc54de20633829b"
+    },
+    {
+      "path": "dist/assets/snaga-regular.woff2",
+      "bytes": 30884,
+      "sha256": "2c65b53c97003eaf7dbc45ec06fe266550772d3d2ea9778a39eb7bdbfb7935ad"
+    },
+    {
+      "path": "dist/assets/tuliv-castellana-menu.jpg",
+      "bytes": 9958,
+      "sha256": "1272f3a4e62cfad06d1069dccbf4129c98becba15527424303d11e4470364b7d"
+    },
+    {
+      "path": "dist/assets/tuliv-castellana.jpg",
+      "bytes": 321362,
+      "sha256": "fbdc6a27cb1b9b8bc75b8b3ae38cb810ed3371cee5397981e00ec1c395c0c2b0"
+    },
+    {
+      "path": "dist/assets/tuliv-el-polo-menu.jpg",
+      "bytes": 11262,
+      "sha256": "8115fcf7347ece08ebb2f939681f15c33f6b6470e4de41e3486af2962ad75e4e"
+    },
+    {
+      "path": "dist/assets/tuliv-el-polo.jpg",
+      "bytes": 381828,
+      "sha256": "214be77328d412d6ad5e5c31887675e05797f86a2c446e6ebb56f1a00c9ff06c"
+    },
+    {
+      "path": "dist/assets/tuliv-historico-menu.jpg",
+      "bytes": 10135,
+      "sha256": "e806871601bb1f3039a9ce28a2cd3012fda2e0bce73dcd5b763f5bcb34c3856c"
+    },
+    {
+      "path": "dist/assets/tuliv-historico.jpg",
+      "bytes": 379830,
+      "sha256": "57dde3624a8cbab7071b6a855dfc1e13b0289c9baa647b58776b21170b632ec0"
+    },
+    {
+      "path": "dist/assets/tuliv-quinta-paredes-menu.jpg",
+      "bytes": 8370,
+      "sha256": "4aba9ac9181b3af0d1f4f3130fbd07d7bff40af21d08118bda1338439128c43b"
+    },
+    {
+      "path": "dist/assets/tuliv-quinta-paredes.jpg",
+      "bytes": 90937,
+      "sha256": "fb134921f253fed1646cf5d8f1c0acb34685bc88b0e255dd7ab624bee89ab520"
+    },
+    {
+      "path": "dist/experiencia/agua-y-clima/index.html",
+      "bytes": 20590,
+      "sha256": "0e10b5f35c1bd96f3e460c66e676679a9bdcac9c04e304e9fb3b65fa054d007a"
+    },
+    {
+      "path": "dist/experiencia/arte-y-orientacion/index.html",
+      "bytes": 20243,
+      "sha256": "f8fbac9548cb7c2cc8fc12c625546f8fa39b99671a35cf26063d085191275ddf"
+    },
+    {
+      "path": "dist/experiencia/index.html",
+      "bytes": 21806,
+      "sha256": "b61738b1579bdcfc67dd7ed2fb0853a26cb4450b64dd9063e2c78fb7c8623861"
+    },
+    {
+      "path": "dist/experiencia/luz-y-materia/index.html",
+      "bytes": 20170,
+      "sha256": "469a42b94777a1376eb64d35769626032b19575f4a90fe6fc34ef49e598106c2"
+    },
+    {
+      "path": "dist/experiencia/paisaje-y-ecologia/index.html",
+      "bytes": 20366,
+      "sha256": "aa6d6554cba02e793bf02cdf4aae37e4321691379463c32887175fc550c58c9c"
+    },
+    {
+      "path": "dist/experiencia/sonido-y-silencio/index.html",
+      "bytes": 20617,
+      "sha256": "96d905b5ac8b56b7eb046bd49da1b9fd19aed6bbd3c1f32e20d81f232a1f4829"
+    },
+    {
+      "path": "dist/filosofia/index.html",
+      "bytes": 21848,
+      "sha256": "fec84fd8371aa343a9da4b0fca2eff3aa2c3a09a9014ac80f763e4c81f1680e2"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 1084760,
+      "sha256": "3489924d1707e22d00fc2871360348e8299414ff73ceb154b9d9703791dfe463"
+    },
+    {
+      "path": "dist/legado/index.html",
+      "bytes": 20853,
+      "sha256": "0bab107d099f6f0e7ad6745dfe95c339f11e3faf9016042655addb0939a2a85f"
+    },
+    {
+      "path": "dist/legal/politica-de-privacidad/index.html",
+      "bytes": 29834,
+      "sha256": "bd50a9ef1dab33f88eff94fe9719d99b25e7469ed13b54dc3e88ca25a4f16019"
+    },
+    {
+      "path": "dist/legal/terminos-y-condiciones/index.html",
+      "bytes": 26353,
+      "sha256": "7dac7dd7cf12859e04336a6d6171a0a13ba1c489b8ecc6ace31f27aecf08f2a9"
+    },
+    {
+      "path": "dist/metodo/index.html",
+      "bytes": 26076,
+      "sha256": "562fca10c82767c1ad9a50d934f1e6360949ba99d65fd9e52ebd75029c016666"
+    },
+    {
+      "path": "dist/paginas.json",
+      "bytes": 4425,
+      "sha256": "f4069f4f545c30446cff57e84251a3e95b09a03cb80ac11231e8ecbca8bdb5e2"
+    },
+    {
+      "path": "dist/proyectos/acento/index.html",
+      "bytes": 18652,
+      "sha256": "a584870bc3495677a6e35ef54990545d134f5a4f71583a2c94d15071e0846a9a"
+    },
+    {
+      "path": "dist/proyectos/bosque/index.html",
+      "bytes": 21387,
+      "sha256": "f88241c7e039ecd8ef734b87aecbdc746bc3cdbdf411eee5d3f53f37d485a4ff"
+    },
+    {
+      "path": "dist/proyectos/index.html",
+      "bytes": 20955,
+      "sha256": "1ced25ff2383e16ee58e3f624c2312e80f3f9c6098f263d4e5d5e1ce6e7d35ea"
+    },
+    {
+      "path": "dist/proyectos/magnolio/index.html",
+      "bytes": 18612,
+      "sha256": "b493e06c9aefa3439b07b994b652abe59b84544ad8b807704ded66fe2eb19f20"
+    },
+    {
+      "path": "dist/proyectos/maua/index.html",
+      "bytes": 18638,
+      "sha256": "d18b7996f4b093967848839bb4130acccc4bcc6b1c8f41eaaf6a65f81cc5ffc6"
+    },
+    {
+      "path": "dist/proyectos/patio/index.html",
+      "bytes": 452,
+      "sha256": "3765b3fc0f3037794306c5c3fa9938c37bc752afb5dea5017d90dfcc1bbab206"
+    },
+    {
+      "path": "dist/proyectos/pinares/index.html",
+      "bytes": 27471,
+      "sha256": "9d87bcc2ee32041128f1cd222ac737988d4e3ab63f74b76f31cb14028164cf4f"
+    },
+    {
+      "path": "dist/proyectos/savvy/index.html",
+      "bytes": 18645,
+      "sha256": "a84195307077d465e1090f4657fa89b2c5af620ec75479f2b97f9fa777c7af0f"
+    },
+    {
+      "path": "dist/proyectos/tuliv-castellana/index.html",
+      "bytes": 18648,
+      "sha256": "a888acd9d31eb0564e97cfc877bc027ae758bdc5166d6896396f55aad7d8d008"
+    },
+    {
+      "path": "dist/proyectos/tuliv-el-polo/index.html",
+      "bytes": 18670,
+      "sha256": "fe4af346737f745ac04d6c2a41b28590796833322b0409c60afa6e4263b85348"
+    },
+    {
+      "path": "dist/proyectos/tuliv-historico/index.html",
+      "bytes": 18648,
+      "sha256": "976c315ef8fc2584c097711835b5547fc57585fbc2a8340d2bb1e379ff6f23e8"
+    },
+    {
+      "path": "dist/proyectos/tuliv-quinta-paredes/index.html",
+      "bytes": 18676,
+      "sha256": "371fe3b6dad722c4c9171e7f95e5892d93dd4570d7603d31ca81caa6c8b1c930"
+    },
+    {
+      "path": "package.json",
+      "bytes": 356,
+      "sha256": "ed93ecad7ade39ec6bf28be85ee1fc15ab04148e19a823d1100f8cd242299061"
+    },
+    {
+      "path": "replit.md",
+      "bytes": 631,
+      "sha256": "77dd6cd2dae269fb21f5b59543d8bb84b5c3af7e1d14689e3ccc1e3b9c2c4e5f"
+    },
+    {
+      "path": "server.mjs",
+      "bytes": 3045,
+      "sha256": "03520d86098a35668c78f933cfa7a639555bfabafe4b47f3d2348769852b5824"
+    },
+    {
+      "path": "source/components/README.txt",
+      "bytes": 1939,
+      "sha256": "a9bf3eec83fa16d2a049f512d67098cd94c756133622161c45682a0a20c24e20"
+    },
+    {
+      "path": "source/components/collective_footer.py",
+      "bytes": 5361,
+      "sha256": "ad1a5556eb065d83ca9a987914de1d05edd15c7c2c744714e3ca9d27c550be2c"
+    },
+    {
+      "path": "source/components/collective_header.py",
+      "bytes": 7477,
+      "sha256": "3bfb08932e1352eae414106dae02437d0ab87163611e81312aee0ce99a9de7d1"
+    },
+    {
+      "path": "source/components/footer.css",
+      "bytes": 10387,
+      "sha256": "89634b886c9187b3ee07f35ff563bfef709d9ab5de14f0efe3b0bdaede72fe4c"
+    },
+    {
+      "path": "source/components/footer.js",
+      "bytes": 1148,
+      "sha256": "a46f88386a1a16c7f556f2cd04170344257c680279ba863bf2a24288a115cc8d"
+    },
+    {
+      "path": "source/components/footer.json",
+      "bytes": 2947,
+      "sha256": "24cbc59d1f8edba69a1bca5759f31d6ba85f1311b14c354aa318a8203ebc3552"
+    },
+    {
+      "path": "source/components/header.css",
+      "bytes": 11651,
+      "sha256": "d07bb4d6b6346b434e978432d0a1803d583971e68f8435575c62a722fe1ec86b"
+    },
+    {
+      "path": "source/components/header.js",
+      "bytes": 5543,
+      "sha256": "2c01c1bf5a3e162f0a4bbeb4a0abcac1da2b46e56e41080080555141e4fd6a47"
+    },
+    {
+      "path": "source/components/lead-form.css",
+      "bytes": 4856,
+      "sha256": "107351c28b0a2e85fb0a28264f033ea533ba97fdb5d5e07500274839ce33c386"
+    },
+    {
+      "path": "source/components/lead_form.py",
+      "bytes": 3079,
+      "sha256": "dddc121722fbad086361491371f7d0187efce2037ebf0aa876e147bce90ba11f"
+    },
+    {
+      "path": "source/components/logo-mmscapital-footer.svg",
+      "bytes": 2126,
+      "sha256": "4e3c2f22f4b58a73dd9372b3d954dfa8eb6284af7aa46a93f87dd7c997acd50d"
+    },
+    {
+      "path": "source/components/navigation.json",
+      "bytes": 3771,
+      "sha256": "dfae12e80cee515e63a9dac0c7cbe97c4261354dba417ea31f8c0246b2fe78ae"
+    },
+    {
+      "path": "source/components/project_metadata.py",
+      "bytes": 1471,
+      "sha256": "50784aa7114245e45fb9831be81a601dd708d03dc5da4c4949d5c237a87d5aba"
+    },
+    {
+      "path": "source/editorial/build-pages.py",
+      "bytes": 28548,
+      "sha256": "0d2069162db7ac255c1d984be39f1d65d8ccd29243b73a9ddad70837371d3db9"
+    },
+    {
+      "path": "source/editorial/content.json",
+      "bytes": 14657,
+      "sha256": "664e3fb0aae607b21281cb3c28e06dc2414a51dda37f9019cbb8656fd936be4b"
+    },
+    {
+      "path": "source/editorial/internal.css",
+      "bytes": 9663,
+      "sha256": "0b361aec3d8ebe30b02195ba92e08ece7ee96c6834b630c3370af38b47481daf"
+    },
+    {
+      "path": "source/editorial/internal.js",
+      "bytes": 355,
+      "sha256": "92749249878dd31bcfd255452ef0a25ab99a78dae92ca032671003dd364c33f0"
+    },
+    {
+      "path": "source/editorial/legal-content.json",
+      "bytes": 18195,
+      "sha256": "e50b9e3d06bbaafdfc3455b5907afe2d2f56d37454f9485fd2636e5f48c27bc3"
+    },
+    {
+      "path": "source/editorial/legal-profile.json",
+      "bytes": 382,
+      "sha256": "e4b0b22429f04473f602f6a1b54f7755e88deb7c7ab47cd9b5912c6f03930730"
+    },
+    {
+      "path": "source/editorial/legal_documents.py",
+      "bytes": 1959,
+      "sha256": "19bbce5ac31ce7a195d21ae2992b4813c9bc607134a4c6b2b57f0cd134a095a1"
+    },
+    {
+      "path": "source/editorial/pinares.css",
+      "bytes": 7554,
+      "sha256": "db17174b37bfe2f6930065c672531ab90dc99d87dfbdcc7d5a4512abb5f384ad"
+    },
+    {
+      "path": "source/editorial/pinares.json",
+      "bytes": 3842,
+      "sha256": "d4b2b3901235bc41e40e3cd448636f6c67ae865b5db688aa74135e4ee602eadf"
+    },
+    {
+      "path": "source/editorial/pinares_content.py",
+      "bytes": 4230,
+      "sha256": "e88d17d68b3919bcfa251cb8c3cae7f0d272969a7b80a66304b1b77e7639b33b"
+    },
+    {
+      "path": "source/home-actual/documento-interno.html",
+      "bytes": 71693,
+      "sha256": "b340343aef631cdc6f208627e69387fba71fadc72396af6e1845aa4b6ac68291"
+    },
+    {
+      "path": "source/home-actual/envoltura.html",
+      "bytes": 15408,
+      "sha256": "8c5f0684911d9477259965eba5888c788ea6691ec078d77bcef8269beada1c71"
+    },
+    {
+      "path": "source/home-actual/generar.py",
+      "bytes": 2592,
+      "sha256": "a197edddef09abf3b6f58d06107591d4b43de73e87b5e505dbdfc5793ced125a"
+    },
+    {
+      "path": "source/home-actual/plantilla.html",
+      "bytes": 76492,
+      "sha256": "19b5b9e9bb67dfc2b4b2433c2db69906778e0d2087ddbf6f59b07f5044f092fb"
+    },
+    {
+      "path": "source/home-actual/recursos/acento-menu.jpg",
+      "bytes": 55476,
+      "sha256": "adad30eaac1648e1b32614f45ffc3ac7b79d639fc431576c7d09824026f76f3a"
+    },
+    {
+      "path": "source/home-actual/recursos/acento.jpg",
+      "bytes": 431097,
+      "sha256": "18ed995c263d1e2621cc508c5967b15e4772f4f32c9017c54972d4cff369d85c"
+    },
+    {
+      "path": "source/home-actual/recursos/bosque-home.jpg",
+      "bytes": 205880,
+      "sha256": "62a9bceedebfeb939ba9d19a65a7661791920c7546e45c9f89b5f4b7eaf99292"
+    },
+    {
+      "path": "source/home-actual/recursos/bosque.jpg",
+      "bytes": 644873,
+      "sha256": "3f57e27d2657265fa32b88e03034e8b2b13b9edccf699ad28c2f50a84eee63f2"
+    },
+    {
+      "path": "source/home-actual/recursos/logo-collective.svg",
+      "bytes": 4097,
+      "sha256": "bbb71e5a9c6be17d1cc13344c187e14e0ee78bf50f8bb585f2b3d4abe456bc18"
+    },
+    {
+      "path": "source/home-actual/recursos/magnolio-menu.jpg",
+      "bytes": 12357,
+      "sha256": "bdf9e28a16dc9214ace5ee0634a6d4b19d315f7214140fc6d03aa79b5054a912"
+    },
+    {
+      "path": "source/home-actual/recursos/magnolio.jpg",
+      "bytes": 371326,
+      "sha256": "bf6ba47afdda0cfa8464af3ded449a00e851047cec3e7b31313d68ce3b7f7598"
+    },
+    {
+      "path": "source/home-actual/recursos/maua.jpg",
+      "bytes": 104574,
+      "sha256": "0a8687ab7b226e74f3855e0eccdefd840c0d510d4ceb3a1dbb33a9d13d5ccddb"
+    },
+    {
+      "path": "source/home-actual/recursos/patio.jpg",
+      "bytes": 105656,
+      "sha256": "7f6c98c9e4cd017a4d66ee83e4e79a22299e9b75b6eed2d60a6ff2c0151836e8"
+    },
+    {
+      "path": "source/home-actual/recursos/savvy.jpg",
+      "bytes": 70411,
+      "sha256": "5260cc6c837a54b10fa1fc7f61c482c2b09912174923990f6bc54de20633829b"
+    },
+    {
+      "path": "source/home-actual/recursos/snaga-regular.woff2",
+      "bytes": 30884,
+      "sha256": "2c65b53c97003eaf7dbc45ec06fe266550772d3d2ea9778a39eb7bdbfb7935ad"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-castellana-menu.jpg",
+      "bytes": 9958,
+      "sha256": "1272f3a4e62cfad06d1069dccbf4129c98becba15527424303d11e4470364b7d"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-castellana.jpg",
+      "bytes": 321362,
+      "sha256": "fbdc6a27cb1b9b8bc75b8b3ae38cb810ed3371cee5397981e00ec1c395c0c2b0"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-el-polo-menu.jpg",
+      "bytes": 11262,
+      "sha256": "8115fcf7347ece08ebb2f939681f15c33f6b6470e4de41e3486af2962ad75e4e"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-el-polo.jpg",
+      "bytes": 381828,
+      "sha256": "214be77328d412d6ad5e5c31887675e05797f86a2c446e6ebb56f1a00c9ff06c"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-historico-menu.jpg",
+      "bytes": 10135,
+      "sha256": "e806871601bb1f3039a9ce28a2cd3012fda2e0bce73dcd5b763f5bcb34c3856c"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-historico.jpg",
+      "bytes": 379830,
+      "sha256": "57dde3624a8cbab7071b6a855dfc1e13b0289c9baa647b58776b21170b632ec0"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-quinta-paredes-menu.jpg",
+      "bytes": 8370,
+      "sha256": "4aba9ac9181b3af0d1f4f3130fbd07d7bff40af21d08118bda1338439128c43b"
+    },
+    {
+      "path": "source/home-actual/recursos/tuliv-quinta-paredes.jpg",
+      "bytes": 90937,
+      "sha256": "fb134921f253fed1646cf5d8f1c0acb34685bc88b0e255dd7ab624bee89ab520"
+    }
+  ]
+}

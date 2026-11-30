@@ -1,0 +1,225 @@
+[
+  {
+    "ruta": "filosofia/index.html",
+    "titulo": "Filosofía para construir vida.",
+    "secciones": [
+      "proposito",
+      "ciudad",
+      "valor",
+      "habitar",
+      "identidad"
+    ]
+  },
+  {
+    "ruta": "metodo/index.html",
+    "titulo": "Una visión. Muchas decisiones de cuidado.",
+    "secciones": [
+      "descubrir",
+      "reunir",
+      "habitar",
+      "fundamentos",
+      "cuidar",
+      "evaluar",
+      "controles"
+    ]
+  },
+  {
+    "ruta": "experiencia/index.html",
+    "titulo": "Hacer perceptible el mundo.",
+    "secciones": [
+      "presencia",
+      "fenomenos",
+      "hallazgo",
+      "profundidad",
+      "dimensiones"
+    ]
+  },
+  {
+    "ruta": "legado/index.html",
+    "titulo": "El edificio no se termina. Empieza.",
+    "secciones": [
+      "edificio-vivo",
+      "entregar",
+      "libro-de-vida",
+      "cuidado",
+      "aprendizaje"
+    ]
+  },
+  {
+    "ruta": "experiencia/luz-y-materia/index.html",
+    "titulo": "La luz también mide el tiempo.",
+    "secciones": [
+      "intencion",
+      "relaciones",
+      "criterios",
+      "hallazgo"
+    ]
+  },
+  {
+    "ruta": "experiencia/sonido-y-silencio/index.html",
+    "titulo": "El silencio también es un espacio.",
+    "secciones": [
+      "intencion",
+      "relaciones",
+      "criterios",
+      "hallazgo"
+    ]
+  },
+  {
+    "ruta": "experiencia/agua-y-clima/index.html",
+    "titulo": "Cuando llueve, algo puede aparecer.",
+    "secciones": [
+      "intencion",
+      "relaciones",
+      "criterios",
+      "hallazgo"
+    ]
+  },
+  {
+    "ruta": "experiencia/paisaje-y-ecologia/index.html",
+    "titulo": "Diseñar también es dejar crecer.",
+    "secciones": [
+      "intencion",
+      "relaciones",
+      "criterios",
+      "hallazgo"
+    ]
+  },
+  {
+    "ruta": "experiencia/arte-y-orientacion/index.html",
+    "titulo": "Encontrar el camino. Descubrir el lugar.",
+    "secciones": [
+      "intencion",
+      "relaciones",
+      "criterios",
+      "hallazgo"
+    ]
+  },
+  {
+    "ruta": "proyectos/bosque/index.html",
+    "titulo": "Bosque",
+    "secciones": [
+      "propuesta",
+      "informacion"
+    ]
+  },
+  {
+    "ruta": "proyectos/pinares/index.html",
+    "titulo": "Pinares",
+    "secciones": [
+      "proyecto",
+      "vista",
+      "operacion-hotelera",
+      "amenities",
+      "agua-purificada",
+      "informacion"
+    ]
+  },
+  {
+    "ruta": "proyectos/maua/index.html",
+    "titulo": "Maua",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/savvy/index.html",
+    "titulo": "SAVVY",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/acento/index.html",
+    "titulo": "Acento",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/tuliv-el-polo/index.html",
+    "titulo": "Tuliv el Polo",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/magnolio/index.html",
+    "titulo": "Magnolio",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/tuliv-quinta-paredes/index.html",
+    "titulo": "Tuliv Quinta Paredes",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/tuliv-historico/index.html",
+    "titulo": "Tuliv Histórico",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/tuliv-castellana/index.html",
+    "titulo": "Tuliv Castellana",
+    "secciones": [
+      "proyecto",
+      "credito"
+    ]
+  },
+  {
+    "ruta": "proyectos/index.html",
+    "titulo": "Distintas formas de habitar.",
+    "secciones": [
+      "seleccion",
+      "trayectoria"
+    ]
+  },
+  {
+    "ruta": "legal/terminos-y-condiciones/index.html",
+    "titulo": "Términos y condiciones",
+    "secciones": [
+      "identificacion",
+      "funcionamiento",
+      "informacion-inmobiliaria",
+      "trayectoria",
+      "uso",
+      "enlaces",
+      "disponibilidad",
+      "privacidad",
+      "atencion",
+      "versiones",
+      "referencias"
+    ]
+  },
+  {
+    "ruta": "legal/politica-de-privacidad/index.html",
+    "titulo": "Política de privacidad y tratamiento de datos personales",
+    "secciones": [
+      "responsable",
+      "datos",
+      "finalidades",
+      "autorizacion",
+      "derechos",
+      "solicitudes",
+      "plazos",
+      "almacenamiento",
+      "proveedores",
+      "conservacion",
+      "vigencia",
+      "referencias"
+    ]
+  }
+]

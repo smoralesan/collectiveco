@@ -1,0 +1,80 @@
+{
+  "description": "Pinares: vivienda turística en preventas en Pereira, con operación hotelera, la mejor vista de Pinares, agua purificada, jacuzzis y skybar.",
+  "hero_line": "La mejor vista de Pinares.",
+  "hero_copy": "Vivienda turística con operación hotelera. Agua purificada, jacuzzis y skybar para disfrutar cada estadía en Pereira.",
+  "highlights": [
+    "Operación hotelera",
+    "Vista de Pinares",
+    "Agua purificada",
+    "Jacuzzis",
+    "Skybar"
+  ],
+  "project": {
+    "kicker": "UNA NUEVA FORMA DE QUEDARSE",
+    "title": "Hay lugares a los que quieres volver.",
+    "copy": "Pinares reúne la vocación de la vivienda turística con la experiencia de la operación hotelera. Un proyecto en Pereira donde la vista, el agua y los espacios para compartir forman parte de la estadía.",
+    "closing": "Una dirección para descubrir la ciudad. Un espacio para vivirla a tu ritmo."
+  },
+  "view": {
+    "kicker": "PEREIRA, DESDE OTRA PERSPECTIVA",
+    "title": "La mejor vista de Pinares.",
+    "copy": "La vista es protagonista: acompaña las estadías y da un carácter propio a los momentos de encuentro en el skybar.",
+    "closing": "Mira más lejos. Quédate un poco más."
+  },
+  "operation": {
+    "kicker": "VIVIENDA TURÍSTICA + OPERACIÓN HOTELERA",
+    "title": "Un espacio con vocación de hospedaje.",
+    "copy": "La operación hotelera es parte de la propuesta de Pinares. Conecta el proyecto de vivienda turística con la experiencia de quienes llegan a Pereira y buscan un lugar para quedarse.",
+    "detail": "Conoce el modelo de operación, el alcance de los servicios y las condiciones para propietarios antes de tomar tu decisión.",
+    "cta": "Conocer la propuesta hotelera"
+  },
+  "amenities": {
+    "kicker": "BIENESTAR Y ENCUENTRO",
+    "title": "Bajar el ritmo. Subir la mirada.",
+    "items": [
+      {
+        "name": "Jacuzzis",
+        "tag": "UN MOMENTO PARA TI",
+        "copy": "El agua invita a hacer una pausa, bajar el ritmo y disfrutar el tiempo de otra manera.",
+        "icon": "water"
+      },
+      {
+        "name": "Skybar",
+        "tag": "UN LUGAR PARA COMPARTIR",
+        "copy": "Un espacio de encuentro donde la vista de Pinares forma parte de la experiencia.",
+        "icon": "skybar"
+      }
+    ]
+  },
+  "water": {
+    "kicker": "EL CUIDADO ESTÁ EN LOS DETALLES",
+    "title": "Agua purificada. Parte de tu estadía.",
+    "copy": "Pinares incorpora agua purificada dentro de su propuesta. Un atributo cotidiano que acompaña la experiencia de habitar y hospedarse.",
+    "closing": "El agua también es una forma de cuidar la experiencia."
+  },
+  "information": {
+    "kicker": "CONOCE PINARES",
+    "title": "Tu próxima estadía. Tu próxima oportunidad.",
+    "copy": "Explora la propuesta de Pinares y conoce los detalles del proyecto, sus amenities y su operación hotelera.",
+    "cta": "Solicitar información de Pinares",
+    "questions": [
+      {
+        "question": "¿Dónde está Pinares?",
+        "answer": "Pinares es un proyecto en Pereira, Colombia."
+      },
+      {
+        "question": "¿Qué tipo de proyecto es?",
+        "answer": "Es un proyecto de vivienda turística con operación hotelera. Actualmente se encuentra en preventas."
+      },
+      {
+        "question": "¿Qué distingue su experiencia?",
+        "answer": "La vista de Pinares, el agua purificada y amenities como jacuzzis y skybar forman parte de la propuesta."
+      },
+      {
+        "question": "¿Qué información debo consultar antes de comprar?",
+        "answer": "La ficha comercial, las áreas, los planos, los precios y las fechas, así como el operador, los servicios y las condiciones del modelo hotelero. Estos detalles se incorporarán con la documentación confirmada del proyecto."
+      }
+    ]
+  },
+  "hero_areas": "Lofts desde 23m² hasta 120m²"
+}

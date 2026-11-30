@@ -1,0 +1,64 @@
+/* Pinares: hotel operation, views and the experience of staying. */
+.pinares-hero-story{max-width:440px;margin-top:28px}
+.pinares-hero-line{font:italic 400 clamp(26px,2.5vw,38px)/1.15 'Instrument Serif',Georgia,serif;letter-spacing:0;margin:0 0 15px}
+.pinares-hero-description{font:400 16px/1.65 'DM Sans',Arial,sans-serif;color:rgba(247,244,235,.87);max-width:38ch}
+.pinares-landing{--pinares-dark:#1e352b;--pinares-light:#f7f4eb;--pinares-muted:#697164}
+.pinares-highlights{margin:0;padding:28px 6%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;border-bottom:1px solid var(--rule);gap:18px;font-size:14px;letter-spacing:.01em}
+.pinares-highlights li{padding:4px 18px 4px 0;border-right:1px solid var(--rule);min-width:0}
+.pinares-highlights li:last-child{border:0;padding-right:0}
+.pinares-subnav{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:30px;padding:16px 6%;background:rgba(245,242,233,.97);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:thin}
+.pinares-subnav a{flex:none;padding:7px 0;font-size:12px;letter-spacing:.025em;line-height:1.5;border-bottom:1px solid transparent}
+.pinares-subnav a:hover{border-bottom-color:currentColor}
+.pinares-section{padding:90px 6%;scroll-margin-top:90px}
+.pinares-section-heading{max-width:680px}
+.pinares-kicker{display:block;font:400 11px/1.6 'DM Sans',Arial,sans-serif;letter-spacing:.15em;color:var(--clay);margin-bottom:24px}
+.pinares-section h2{font:400 clamp(34px,3.8vw,58px)/1.1 'DM Sans',Arial,sans-serif;letter-spacing:-.035em;margin:0 0 28px;max-width:16ch}
+.pinares-section p{font:400 16px/1.85 'DM Sans',Arial,sans-serif;max-width:63ch}
+.pinares-section p+p{margin-top:22px}
+.pinares-section .pinares-lead{font-size:20px;line-height:1.75}
+.pinares-section .pinares-editorial-line{font:italic 400 clamp(25px,2.7vw,36px)/1.3 'Instrument Serif',Georgia,serif;max-width:27ch;margin-top:38px}
+.pinares-intro-grid,.pinares-operation-grid,.pinares-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9%;align-items:start;max-width:1500px;margin:0 auto}
+.pinares-intro-copy{padding-top:40px}
+.pinares-vista{padding:0;background:#e7e6dc}
+.pinares-view-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:620px}
+.pinares-project-image{margin:0;min-height:100%;overflow:hidden}
+.pinares-project-image img{display:block;width:100%;height:100%;min-height:620px;object-fit:cover;object-position:58% center}
+.pinares-view-copy{padding:70px 12%}
+.pinares-view-copy>svg{width:42px;height:42px;display:block;margin-bottom:35px}
+.pinares-view-copy .pinares-kicker{font-size:10px}
+.pinares-view-copy h2{max-width:12ch}
+.pinares-operacion-hotelera{background:var(--pinares-dark);color:var(--pinares-light)}
+.pinares-operacion-hotelera .pinares-kicker{color:#c5d0bd}
+.pinares-operacion-hotelera p{color:#dbe2d7}
+.pinares-text-link{display:inline-block;padding:12px 0;margin-top:25px;border-bottom:1px solid currentColor;font-size:14px}
+.pinares-amenities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;margin-top:28px}
+.pinares-amenity{padding:40px 0 0;border-top:1px solid var(--rule);min-width:0}
+.pinares-amenity>svg{display:block;width:40px;height:40px;margin-bottom:35px}
+.pinares-amenity h3{font:400 36px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:-.025em;margin:0 0 20px}
+.pinares-amenity .pinares-kicker{margin-bottom:14px}
+.pinares-amenity p{max-width:45ch}
+.pinares-agua-purificada{background:#e1e6db}
+.pinares-water-grid{display:grid;grid-template-columns:minmax(150px,.55fr) minmax(0,1fr);gap:11%;align-items:center;max-width:1350px;margin:0 auto}
+.pinares-water-symbol{display:grid;place-items:center;aspect-ratio:1;max-width:310px;border:1px solid rgba(38,58,49,.25);border-radius:50%}
+.pinares-water-symbol svg{width:40%;height:auto}
+.pinares-water-grid h2{max-width:18ch}
+.pinares-informacion{border-bottom:1px solid var(--rule);margin-bottom:75px}
+.pinares-contact-grid h2{max-width:15ch}
+.pinares-button{display:inline-block;margin-top:30px;padding:16px 25px;background:var(--dark);color:var(--light);font-size:14px;line-height:1.5;max-width:100%}
+.pinares-faq details{border-top:1px solid var(--rule)}
+.pinares-faq details:last-child{border-bottom:1px solid var(--rule)}
+.pinares-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0;cursor:pointer;list-style:none;font-size:17px;line-height:1.5}
+.pinares-faq summary::-webkit-details-marker{display:none}
+.pinares-faq summary svg{width:18px;height:18px;flex:none}
+.pinares-faq details[open] summary svg{transform:rotate(45deg)}
+.pinares-faq details p{font-size:15px;line-height:1.8;padding:0 28px 24px 0;color:var(--muted)}
+#project-lead-title{scroll-margin-top:30px}
+@media(min-width:901px){.pinares-hero:after{background:linear-gradient(90deg,rgba(10,25,18,.66),rgba(10,25,18,.16) 72%),linear-gradient(180deg,rgba(10,25,18,.35),rgba(10,25,18,.08) 45%,rgba(10,25,18,.5))}}
+@media(max-width:1000px){.pinares-section{padding-top:65px;padding-bottom:65px}.pinares-subnav{gap:23px}.pinares-intro-grid,.pinares-operation-grid,.pinares-contact-grid{gap:7%}.pinares-view-copy{padding:55px 10%}.pinares-view-grid{min-height:580px}.pinares-project-image img{min-height:580px}.pinares-highlights{font-size:12px;gap:12px}}
+@media(max-width:700px){.pinares-hero-story{margin-top:22px}.pinares-hero-line{font-size:29px}.pinares-hero-description{font-size:15px;max-width:39ch}.pinares-highlights{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:25px;padding-bottom:25px;gap:14px 20px;font-size:13px}.pinares-highlights li{border:0;padding:0}.pinares-subnav{gap:24px;padding-top:9px;padding-bottom:9px}.pinares-subnav a{font-size:12px}.pinares-section{padding:52px 6%;scroll-margin-top:65px}.pinares-section h2{font-size:36px;max-width:17ch;margin-bottom:22px}.pinares-section .pinares-lead{font-size:18px}.pinares-kicker{margin-bottom:20px;font-size:10px}.pinares-intro-grid,.pinares-operation-grid,.pinares-contact-grid{grid-template-columns:minmax(0,1fr);gap:18px}.pinares-intro-copy{padding-top:0}.pinares-vista{padding:0}.pinares-view-grid{grid-template-columns:minmax(0,1fr);min-height:0}.pinares-project-image{min-height:0}.pinares-project-image img{min-height:0;height:340px;object-position:center}.pinares-view-copy{padding:42px 6% 52px}.pinares-view-copy>svg{margin-bottom:25px}.pinares-view-copy h2{max-width:15ch}.pinares-section .pinares-editorial-line{font-size:28px;margin-top:28px}.pinares-amenities{grid-template-columns:minmax(0,1fr);gap:34px}.pinares-amenity{padding-top:28px}.pinares-amenity>svg{margin-bottom:25px}.pinares-amenity h3{font-size:32px}.pinares-water-grid{grid-template-columns:minmax(0,1fr);gap:32px}.pinares-water-symbol{width:130px;max-width:none}.pinares-faq{margin-top:20px}.pinares-faq summary{font-size:16px;padding:20px 0}.pinares-informacion{margin-bottom:45px}.pinares-button{padding:15px 20px;margin-top:24px}}
+
+@media(min-width:701px) and (max-width:1100px){.pinares-hero .hero-layout{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:35px}.pinares-hero .hero-copy{text-align:left;align-self:start}.pinares-hero .hero-layout h1{font-size:100px}.pinares-hero .lead-form{margin-left:0;max-width:560px}.pinares-hero-story{max-width:560px}.pinares-hero-description{max-width:48ch}}
+
+.pinares-hero-areas{font:500 18px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:.015em;margin:0 0 6px}
+
+.pinares-hero-price{font:500 clamp(22px,2.2vw,28px)/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.015em;margin:0 0 22px}
