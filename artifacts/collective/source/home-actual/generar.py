@@ -21,6 +21,7 @@ def main():
     from collective_footer import compile_footer
     from search_metadata import metadata_head, HOME_TITLE, HOME_DESCRIPTION
     from project_routes import project_links
+    from image_assets import home_image_url
     fragment = project_links(compile_footer(compile_home((base / 'plantilla.html').read_text(encoding='utf-8'))))
     for token, name in [
         ('__HERO_IMAGE__', 'maua'),
@@ -29,15 +30,14 @@ def main():
         ('__PATIO_IMAGE__', 'patio'),
         ('__ACENTO_MENU_IMAGE__', 'acento-menu'),
     ]:
-        fragment = fragment.replace(token, 'data:image/jpeg;base64,' + base64.b64encode((assets / (name + '.jpg')).read_bytes()).decode())
+        fragment = fragment.replace(token, home_image_url(name + '.jpg'))
     fragment = fragment.replace('__BRAND_LOGO__', 'data:image/svg+xml;base64,' + base64.b64encode((assets / 'logo-collective.svg').read_bytes()).decode())
     fragment = fragment.replace('__PROJECT_FONT__', 'data:font/woff2;base64,' + base64.b64encode((assets / 'snaga-regular.woff2').read_bytes()).decode())
     fragment = fragment.replace('font-size:10px', 'font-size:11px').replace('font-size:9px', 'font-size:11px')
     if re.search(r'__[A-Z_]+__', fragment):
         raise ValueError('Quedan recursos sin resolver en la plantilla.')
-    if len(fragment.encode()) >= 1_000_000:
-        raise ValueError('El fragmento supera el límite del visor de conversación.')
     inner = (base / 'documento-interno.html').read_text(encoding='utf-8')
+    inner = inner.replace('img-src blob:', 'img-src {COLLECTIVE_ASSET_ORIGIN} blob:')
     outer = (base / 'envoltura.html').read_text(encoding='utf-8')
     outer = project_links(outer)
     # The favicon is a served brand asset, not an embedded data URL.

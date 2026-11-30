@@ -30,6 +30,7 @@ class Document(HTMLParser):
         self.title = ''
         self.schema = []
         self.anchors = []
+        self.images = []
         self.embedded = None
         self.crumbs = []
         self.in_title = self.in_schema = self.in_breadcrumbs = False
@@ -38,6 +39,8 @@ class Document(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'img':
+            self.images.append(attrs)
         if tag == 'a' and attrs.get('href'):
             self.anchors.append(attrs['href'])
         if tag == 'iframe' and attrs.get('data-srcdoc'):
@@ -185,6 +188,31 @@ class SearchMetadataTests(unittest.TestCase):
             self.assertNotIn(old + '/index.html', document)
         self.assertIn('const route=projectUrls[projectRoutes[selected]]', embedded)
         self.assertIn('navigateSite(projectUrls[projectRoutes[selected]])', embedded)
+
+    def test_home_project_images_are_separate_files(self):
+        import hashlib
+        import re
+        home = (DIST / 'index.html').read_text()
+        embedded = self.docs[''].embedded
+        doc = Document(embedded)
+        heroes = [image for image in doc.images if 'data-project-image' in image]
+        self.assertEqual(len(heroes), 4)
+        self.assertNotIn('data:image/jpeg;base64,', embedded)
+        self.assertIn('img-src {COLLECTIVE_ASSET_ORIGIN}', doc.meta['Content-Security-Policy'])
+        self.assertIn('.replaceAll("{COLLECTIVE_ASSET_BASE}", new URL("./assets/", location.href).href)', home)
+        self.assertIn('.replaceAll("{COLLECTIVE_ASSET_ORIGIN}", location.origin)', home)
+        self.assertIn('sandbox="allow-scripts"', home)
+        self.assertNotIn('allow-same-origin', home)
+        files = re.findall(r'\{COLLECTIVE_ASSET_BASE\}([a-z0-9-]+\.jpg)\?v=([a-f0-9]+)', embedded)
+        self.assertTrue(files)
+        for name, version in files:
+            image = (DIST / 'assets' / name).read_bytes()
+            self.assertEqual(version, hashlib.sha256(image).hexdigest()[:12])
+        for name in ['maua.jpg', 'savvy.jpg', 'acento.jpg', 'acento-menu.jpg']:
+            self.assertEqual(
+                (DIST / 'assets' / name).read_bytes(),
+                (ROOT / 'source/home-actual/recursos' / name).read_bytes(),
+            )
 
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')

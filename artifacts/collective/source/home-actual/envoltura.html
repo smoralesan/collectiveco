@@ -254,7 +254,10 @@ __SEO_HEAD__
     { once: true },
   );
   // Match the trusted bootstrap element, not the same text in an authored title.
-  const frameHtml = srcdoc.replace(
+   const frameHtml = srcdoc
+     .replaceAll("{COLLECTIVE_ASSET_BASE}", new URL("./assets/", location.href).href)
+     .replaceAll("{COLLECTIVE_ASSET_ORIGIN}", location.origin)
+     .replace(
     '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
     () =>
       '<script type="application/json" id="codex-visualization-widget-state">' +

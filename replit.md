@@ -2,6 +2,8 @@
 
 Sitio original importado desde el ZIP del usuario. No modificar el diseño, las fuentes, las imágenes ni el contenido salvo petición explícita.
 
+Conservar la resolución original de las imágenes proporcionadas por el usuario: no reducirlas ni recomprimirlas. Los heroes deben cargar archivos separados por URL, no imágenes base64 incrustadas en el HTML.
+
 ## Run & Operate
 
 - `npm start` o `pnpm start` desde la raíz inicia el servidor original de COLLECTIVE.

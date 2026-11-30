@@ -33,6 +33,8 @@ Al regenerar se actualizan los enlaces del sitio, canonical, Open Graph, breadcr
 
 ## Contenido incluido
 
+Las imágenes de proyecto se conservan con su resolución original y se solicitan como archivos separados por URL, también en el inicio. No se incrustan como base64 ni se recomprimen para cumplir un límite de tamaño del HTML. El iframe conserva su sandbox; solo se autoriza cargar imágenes del dominio que sirve el sitio.
+
 - Cuatro slides: Bosque, Pinares, MAUA y SAVVY, en ese orden. Preventas primero.
 - Bosque: Tenjo | Club residencial. Pinares: Pereira | Vivienda Turística. Ambos en PREVENTAS con hero de landing.
 - Ocho fichas de trayectoria y sus créditos: Equanime¹, Mutum² y Movec³.

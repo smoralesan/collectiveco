@@ -2,8 +2,8 @@
 from pathlib import Path
 import html
 import json
-import base64
 from project_metadata import metadata_html,compile_home_metadata
+from image_assets import home_image_url
 
 BASE = Path(__file__).resolve().parent
 
@@ -70,14 +70,12 @@ def header_script():
 
 
 def compile_home(fragment):
-    """Inline the component for the existing home sandbox without changing its CSP."""
+    """Inline the component markup; project image files load separately by URL."""
     fragment=compile_home_metadata(fragment)
     images={key:token for key,token in [('maua','__HERO_IMAGE__'),('savvy','__SAVVY_IMAGE__'),('bosque','__BOSQUE_IMAGE__'),('patio','__PATIO_IMAGE__'),('acento','__ACENTO_MENU_IMAGE__')]}
-    resources=BASE.parent/'home-actual/recursos'
-    if not resources.exists():resources=BASE.parent/'recursos'
     for project in json.loads((BASE/'navigation.json').read_text())['projects']:
         key=project['image']
-        if key and key not in images:images[key]='data:image/jpeg;base64,'+base64.b64encode((resources/(key+'-menu.jpg')).read_bytes()).decode()
+        if key and key not in images:images[key]=home_image_url(key+'-menu.jpg')
     markup = render_header(page='', link=lambda route: (route + '/index.html') if route else 'index.html', logo='__BRAND_LOGO__', images=images, embedded=True)
     if fragment.count('__SITE_HEADER__') != 1:
         raise ValueError('El home debe contener una única instancia de SiteHeader.')
