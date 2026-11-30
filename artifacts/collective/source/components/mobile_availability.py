@@ -8,9 +8,7 @@ NOTICE = '''<main id="collective-mobile-notice" aria-labelledby="collective-mobi
 <div class="collective-mobile-notice-content">
 <p class="collective-mobile-notice-brand">COLLECTIVE<span>Developers</span></p>
 <p class="collective-mobile-notice-label">EXPERIENCIA MÓVIL</p>
-<h1 id="collective-mobile-notice-title">Estamos preparando la experiencia móvil.</h1>
-<p>Disponible a partir del <time datetime="2026-12-05T00:00:00-05:00">5 de diciembre de 2026</time>.</p>
-<p class="collective-mobile-notice-help">Mientras tanto, puedes visitar el sitio desde un computador.</p>
+<h1 id="collective-mobile-notice-title">la maqueta solo puede ser visualizada en computador</h1>
 </div>
 </main>'''
 
