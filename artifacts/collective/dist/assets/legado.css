@@ -1,0 +1,8 @@
+.legado-icon{display:block;flex:none;width:40px;height:40px;color:var(--clay);margin-top:4px}
+.legado-wrap .contents a{display:flex;align-items:flex-start;gap:10px}
+.legado-wrap .contents .legado-icon{width:18px;height:18px;margin-top:1px}
+.legado-wrap .legado-section>h2{display:flex;align-items:flex-start;gap:18px}
+@media(max-width:650px){
+  .legado-wrap .legado-section>h2{gap:12px}
+  .legado-section>h2 .legado-icon{width:30px;height:30px;margin-top:3px}
+}

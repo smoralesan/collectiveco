@@ -18,7 +18,7 @@ def render_footer(*,link,logo,embedded=False):
                 annotation='<span class="collective-footer-sales">EN VENTAS</span>'
             else:
                 era=next(era['name'] for era in model['eras'] if era['number']==era_number)
-                annotation=f'<sup class="collective-footer-project-era" aria-label="Era {E(era)}, nota {era_number}">{era_number}</sup>'
+                annotation=f'<sup class="collective-footer-project-era" aria-label="Origen {E(era)}, nota {era_number}">{era_number}</sup>'
         return f'<a href="{E(url)}"{bridge}{cls}>{E(label)}{annotation}</a>' 
     columns=''.join('<div><span>'+E(col['label'])+'</span>'+''.join(anchor(route,label,route.startswith('proyectos/')) for route,label in col['links'])+'</div>' for col in model['columns'])
     era_prefix='cf-era-' if embedded else 'era-'
@@ -40,7 +40,7 @@ def render_footer(*,link,logo,embedded=False):
     legal_links=anchor('legal/terminos-y-condiciones','Términos y condiciones')+anchor('legal/politica-de-privacidad','Política de privacidad')
     return f'''<footer class="collective-site-footer" data-component="SiteFooter">
 <div class="collective-footer-top">{identity}{columns}<div><span>INFORMACIÓN</span>{legal_links}{anchor('hablemos','Contacto')}{anchor('tengo-un-lote','Tengo un lote y quiero desarrollar')}</div></div>
-<details class="collective-footer-evolution" id="{evolution}"><summary><span>Nuestra trayectoria<sup>*</sup></span><span class="collective-footer-summary-note">Etapas y créditos</span>{icon}</summary><ol class="collective-footer-eras" aria-label="Cuatro eras de nuestra trayectoria: Equanime, Mutum, Movec y Collective">{items}</ol><p class="collective-footer-era-note">{E(model['evolution_note'])}</p></details>
+<details class="collective-footer-evolution" id="{evolution}"><summary><span>Orígenes<sup>*</sup></span><span class="collective-footer-summary-note">Orígenes y créditos</span>{icon}</summary><ol class="collective-footer-eras" aria-label="Orígenes: Equanime, Mutum y Movec. Presente: Collective">{items}</ol><p class="collective-footer-era-note">{E(model['evolution_note'])}</p></details>
 <div class="collective-footer-bottom"><span>{E(model['copyright'])}</span>{disclaimer}{powered}</div>
 </footer>'''
 

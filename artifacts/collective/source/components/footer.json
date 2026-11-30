@@ -74,19 +74,19 @@
   "eras": [
     {
       "number": 1,
-      "moment": "EL ORIGEN",
+      "moment": "ORÍGENES",
       "name": "Equanime",
-      "text": "Identifica los proyectos desarrollados durante la era Equanime. SAVVY fue entregado en 2017; MAUA y Acento, en 2019."
+      "text": "Identifica los proyectos con origen en Equanime. SAVVY fue entregado en 2017; MAUA y Acento, en 2019."
     },
     {
       "number": 2,
-      "moment": "LA EVOLUCIÓN",
+      "moment": "ORÍGENES",
       "name": "Mutum",
-      "text": "Identifica los proyectos desarrollados durante la era Mutum, como parte de esta trayectoria de experiencia: Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana."
+      "text": "Identifica los proyectos con origen en Mutum, como parte de esta trayectoria de experiencia: Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana."
     },
     {
       "number": 3,
-      "moment": "LA EXPERIENCIA",
+      "moment": "ORÍGENES",
       "name": "Movec",
       "text": "El proyecto identificado con esta nota fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable."
     },
@@ -94,10 +94,10 @@
       "number": 4,
       "moment": "EL PRESENTE",
       "name": "Collective",
-      "text": "Identifica los proyectos desarrollados durante la era Collective, la visión que seguimos construyendo."
+      "text": "Identifica los proyectos desarrollados por Collective, la visión que seguimos construyendo."
     }
   ],
-  "evolution_note": "* La secuencia presenta la trayectoria de nuestra experiencia. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito.",
+  "evolution_note": "* Equanime, Mutum y Movec forman parte de nuestros orígenes. Collective representa el presente. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito.",
   "copyright": "© 2026 COLLECTIVE CONSTRUCCIONES SAS",
   "disclaimer": "",
   "powered_by": {

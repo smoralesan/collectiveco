@@ -34,6 +34,10 @@
 @media(min-width:651px) and (max-width:900px){.presale .hero-layout h1{font-size:clamp(48px,8vw,72px)}}
 @media(max-width:650px){.presale .hero-layout h1{font-size:clamp(48px,18vw,90px)}}
 
+/* Shared lighter surface for Sigue explorando on every internal page. */
+.related{background:#fffdf8;padding-top:60px}
+@media(max-width:650px){.related{padding-top:40px}}
+
 /* Eight-character names need a smaller mobile size, without changing desktop. */
 @media(max-width:650px){
   .project-hero h1.project-name-medium{
