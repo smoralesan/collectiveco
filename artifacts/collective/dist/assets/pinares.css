@@ -19,6 +19,9 @@
 .pinares-section .pinares-editorial-line{font:italic 400 clamp(25px,2.7vw,36px)/1.3 'Instrument Serif',Georgia,serif;max-width:27ch;margin-top:38px}
 .pinares-intro-grid,.pinares-operation-grid,.pinares-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9%;align-items:start;max-width:1500px;margin:0 auto}
 .pinares-intro-copy{padding-top:40px}
+.pinares-editorial-image{margin:48px auto 0;max-width:1500px}
+.pinares-editorial-image img{display:block;width:100%;height:auto}
+@media(max-width:700px){.pinares-editorial-image{margin-top:30px}}
 .pinares-vista{padding:0;background:#e7e6dc}
 .pinares-view-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:620px}
 .pinares-project-image{margin:0;min-height:100%;overflow:hidden}

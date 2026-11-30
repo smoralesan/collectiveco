@@ -243,6 +243,21 @@ assert.equal(cancelled,scheduled);
 """
         subprocess.run(['node', '-e', script], check=True, capture_output=True, text=True)
 
+    def test_pinares_supplementary_images(self):
+        images = json.loads((ROOT / 'source/editorial/pinares-images.json').read_text())
+        doc = self.docs[public_route('proyectos/pinares')]
+        supplementary = [image for image in doc.images if '/media/pinares-' in image.get('src', '')]
+        self.assertEqual(len(supplementary), 3)
+        self.assertIn('patio.jpg?', doc.images[0]['src'])
+        for image in images.values():
+            match = next(item for item in supplementary if image['name'] + '.png?' in item['src'])
+            self.assertIn('?v=' + image['version'][:12], match['src'])
+            self.assertEqual(match['width'], str(image['width']))
+            self.assertEqual(match['height'], str(image['height']))
+            self.assertEqual(match['alt'], image['alt'])
+            self.assertEqual(match['loading'], 'lazy')
+            self.assertEqual(match['decoding'], 'async')
+
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')
         self.assertEqual(route, 'proyectos/magnolio-bogota-residencial')

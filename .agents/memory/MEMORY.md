@@ -1,0 +1,1 @@
+- [App Storage SDK compatibility](app-storage-sdk.md) — preserve the working sidecar authentication when upgrading the storage SDK.

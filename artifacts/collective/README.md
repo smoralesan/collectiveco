@@ -35,6 +35,8 @@ Al regenerar se actualizan los enlaces del sitio, canonical, Open Graph, breadcr
 
 Las imágenes de proyecto se conservan con su resolución original y se solicitan como archivos separados por URL, también en el inicio. No se incrustan como base64 ni se recomprimen para cumplir un límite de tamaño del HTML. El iframe conserva su sandbox; solo se autoriza cargar imágenes del dominio que sirve el sitio.
 
+Las tres imágenes complementarias de Pinares se guardan sin transformar en App Storage y se sirven por rutas públicas `/media/pinares-2.png`, `/media/pinares-3.png` y `/media/pinares-4.png`. El servidor solo permite estas imágenes registradas; no hay una ruta pública para subir archivos ni para acceder a otros objetos. No copiar estos PNG grandes al repositorio. Se requiere la configuración de App Storage proporcionada por Replit para servirlos en desarrollo y publicación.
+
 - Cuatro slides: Bosque, Pinares, MAUA y SAVVY, en ese orden. Preventas primero.
 - Bosque: Tenjo | Club residencial. Pinares: Pereira | Vivienda Turística. Ambos en PREVENTAS con hero de landing.
 - Ocho fichas de trayectoria y sus créditos: Equanime¹, Mutum² y Movec³.

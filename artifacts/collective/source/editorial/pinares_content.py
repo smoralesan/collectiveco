@@ -3,6 +3,7 @@ from pathlib import Path
 import html,json
 from project_metadata import project_info
 MODEL=json.loads((Path(__file__).parent/'pinares.json').read_text())
+IMAGES=json.loads((Path(__file__).parent/'pinares-images.json').read_text())
 E=lambda value:html.escape(str(value),quote=True)
 
 def icon(name):
@@ -17,6 +18,10 @@ def icon(name):
 def heading(data):
     return '<div class="pinares-section-heading"><span class="pinares-kicker">'+E(data['kicker'])+'</span><h2>'+E(data['title'])+'</h2></div>'
 
+def project_image(key,css_class='pinares-editorial-image'):
+    image=IMAGES[key]
+    return '<figure class="'+css_class+'"><img src="__PINARES_'+key.upper()+'_IMAGE__" alt="'+E(image['alt'])+'" loading="lazy" decoding="async" width="'+str(image['width'])+'" height="'+str(image['height'])+'"></figure>'
+
 def pinares_hero():
     price=project_info('proyectos/pinares').get('price_label','')
     return '<div class="pinares-hero-story"><p class="pinares-hero-areas">'+E(MODEL['hero_areas'])+'</p><p class="pinares-hero-price">'+E(price)+'</p><p class="pinares-hero-line">'+E(MODEL['hero_line'])+'</p><p class="pinares-hero-description">'+E(MODEL['hero_copy'])+'</p></div>'
@@ -24,16 +29,18 @@ def pinares_hero():
 def pinares_sections():
     p=MODEL['project'];v=MODEL['view'];o=MODEL['operation'];a=MODEL['amenities'];w=MODEL['water'];i=MODEL['information']
     return [
-      {'id':'proyecto','title':'El proyecto','body':'<div class="pinares-intro-grid">'+heading(p)+'<div class="pinares-intro-copy"><p class="pinares-lead">'+E(p['copy'])+'</p><p>'+E(p['closing'])+'</p></div></div>'},
-      {'id':'vista','title':'La vista','body':'<div class="pinares-view-grid"><figure class="pinares-project-image"><img src="__PINARES_IMAGE__" alt="Vista arquitectónica de Pinares" loading="lazy" width="1100" height="740"></figure><div class="pinares-view-copy">'+icon('view')+heading(v)+'<p>'+E(v['copy'])+'</p><p class="pinares-editorial-line">'+E(v['closing'])+'</p></div></div>'},
-      {'id':'operacion-hotelera','title':'Operación hotelera','body':'<div class="pinares-operation-grid">'+heading(o)+'<div><p class="pinares-lead">'+E(o['copy'])+'</p><p>'+E(o['detail'])+'</p><a class="pinares-text-link" href="#project-lead-title">'+E(o['cta'])+'</a></div></div>'},
+      {'id':'proyecto','title':'El proyecto','body':'<div class="pinares-intro-grid">'+heading(p)+'<div class="pinares-intro-copy"><p class="pinares-lead">'+E(p['copy'])+'</p><p>'+E(p['closing'])+'</p></div></div>'+project_image('facade')},
+      {'id':'vista','title':'La vista','body':'<div class="pinares-view-grid">'+project_image('terrace','pinares-project-image')+'<div class="pinares-view-copy">'+icon('view')+heading(v)+'<p>'+E(v['copy'])+'</p><p class="pinares-editorial-line">'+E(v['closing'])+'</p></div></div>'},
+      {'id':'operacion-hotelera','title':'Operación hotelera','body':'<div class="pinares-operation-grid">'+heading(o)+'<div><p class="pinares-lead">'+E(o['copy'])+'</p><p>'+E(o['detail'])+'</p><a class="pinares-text-link" href="#project-lead-title">'+E(o['cta'])+'</a></div></div>'+project_image('interior')},
       {'id':'amenities','title':'Amenities','body':heading(a)+'<div class="pinares-amenities">'+''.join('<div class="pinares-amenity">'+icon(item['icon'])+'<span class="pinares-kicker">'+E(item['tag'])+'</span><h3>'+E(item['name'])+'</h3><p>'+E(item['copy'])+'</p></div>' for item in a['items'])+'</div>'},
       {'id':'agua-purificada','title':'Agua purificada','body':'<div class="pinares-water-grid"><div class="pinares-water-symbol">'+icon('purified')+'</div><div>'+heading(w)+'<p class="pinares-lead">'+E(w['copy'])+'</p><p class="pinares-editorial-line">'+E(w['closing'])+'</p></div></div>'},
       {'id':'informacion','title':'Conocer más','body':'<div class="pinares-contact-grid"><div>'+heading(i)+'<p>'+E(i['copy'])+'</p><a class="pinares-button" href="#project-lead-title">'+E(i['cta'])+'</a></div><div class="pinares-faq" aria-label="Preguntas sobre Pinares">'+''.join('<details><summary>'+E(q['question'])+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>'+E(q['answer'])+'</p></details>' for q in i['questions'])+'</div></div>'}
     ]
 
-def render_pinares_story(sections,image_url):
+def render_pinares_story(sections,image_urls):
     highlights='<ul class="pinares-highlights" aria-label="Atributos de Pinares">'+''.join('<li>'+E(value)+'</li>' for value in MODEL['highlights'])+'</ul>'
     nav='<nav class="pinares-subnav" aria-label="Explorar Pinares">'+''.join('<a href="#'+s['id']+'">'+E(s['title'])+'</a>' for s in sections)+'</nav>'
-    body=''.join('<section class="pinares-section pinares-'+s['id']+'" id="'+s['id']+'">'+s['body'].replace('__PINARES_IMAGE__',E(image_url))+'</section>' for s in sections)
+    body=''.join('<section class="pinares-section pinares-'+s['id']+'" id="'+s['id']+'">'+s['body']+'</section>' for s in sections)
+    for key,url in image_urls.items():
+        body=body.replace('__PINARES_'+key.upper()+'_IMAGE__',E(url))
     return '<div class="pinares-landing">'+highlights+nav+body+'</div>'

@@ -9,7 +9,7 @@ sys.path.insert(0,str(base.parent/'components'))
 from collective_header import render_header
 from collective_footer import render_footer
 from lead_form import render_lead_form
-from pinares_content import MODEL as PINARES, pinares_sections, pinares_hero, render_pinares_story
+from pinares_content import MODEL as PINARES, IMAGES as PINARES_IMAGES, pinares_sections, pinares_hero, render_pinares_story
 from project_metadata import metadata_html,project_info
 from search_metadata import metadata_head,breadcrumb_head,canonical_url,write_discovery
 from project_routes import public_route,write_redirects,legacy_project_routes
@@ -146,7 +146,8 @@ def build(page):
     site_header=render_header(page=route,link=link,logo=rel('assets/logo-collective.svg'),images={p['image']:image_url(p['image']+'-menu' if p['image']+'-menu' in image_versions else p['image']) for p in json.loads((base.parent/'components/navigation.json').read_text())['projects'] if p['image']})
     image_credits={'maua':'MAUA · Equanime¹ · 2019','savvy':'SAVVY · Equanime¹ · 2017','acento':'Acento · Equanime¹ · 2019'}
     credits='Imagen de portafolio · '+image_credits[page['image']] if page['image'] in image_credits else 'Imagen del proyecto por incorporar' if page['image'] is None else 'Imagen conceptual · Bosque · Tenjo' if page['image']=='bosque' else 'Imagen conceptual · Pinares · Pereira'
-    if page['image'] in ['tuliv-el-polo','tuliv-historico','tuliv-castellana','magnolio']:credits='Render de portafolio · '+plain(page['title'])
+    if page['image']=='tuliv-el-polo':credits='Fotografía aérea · Tuliv El Polo · Bogotá'
+    elif page['image'] in ['tuliv-historico','tuliv-castellana','magnolio']:credits='Render de portafolio · '+plain(page['title'])
     elif page['image']=='tuliv-quinta-paredes':credits='Fotografía interior · Tuliv Quinta Paredes'
     project=page['project'];presale=project and project['status']=='PREVENTAS'
     hero_cls='hero'+(' project-hero' if project else '')+(' presale' if presale else '')+(' project-hero-pending' if page['image'] is None else '')
@@ -177,7 +178,7 @@ def build(page):
     if legal:scope='Documento inicial preparado para el funcionamiento descrito. Su aplicación requiere mantener los canales de atención y las prácticas efectivas alineados con este texto.'
     legal_tools='<div class="legal-tools"><span>Información legal · Colombia</span><button type="button" data-print-legal>Imprimir o guardar como PDF</button></div>' if legal else ''
     article_markup='<div class="article-wrap"><nav class="contents" aria-label="En esta página"><span>EN ESTA PÁGINA</span>'+toc+'</nav><article class="article">'+body+'</article></div>'
-    if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],image_url('patio'))
+    if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],{key:rel('media/'+image['name']+'.png')+'?v='+image['version'][:12] for key,image in PINARES_IMAGES.items()})
     description=page.get('search_description',intro)
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
     form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''

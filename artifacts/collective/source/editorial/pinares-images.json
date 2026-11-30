@@ -1,0 +1,23 @@
+{
+  "facade": {
+    "name": "pinares-2",
+    "version": "1c8c9916d85fc3207b37f823f17092941aa8dc2a630e8274ff168c75388484a4",
+    "width": 2752,
+    "height": 1536,
+    "alt": "Detalle de la fachada de Pinares con balcones, celosías y vegetación al atardecer"
+  },
+  "interior": {
+    "name": "pinares-3",
+    "version": "ab89db1c131b1d0d2cf621328e2dc3e539f24c0c966e26e2526d61016b466586",
+    "width": 1672,
+    "height": 941,
+    "alt": "Interior de un loft de Pinares con cocina integrada, sala, habitación y balcón"
+  },
+  "terrace": {
+    "name": "pinares-4",
+    "version": "a1e20bdde93ecee0cb22d8b2e3fd9bb8dbd8c03b3000d3bed8ea6765db64ab50",
+    "width": 1672,
+    "height": 941,
+    "alt": "Terraza de Pinares con vegetación, zona de estar y vista hacia Pereira y las montañas"
+  }
+}
