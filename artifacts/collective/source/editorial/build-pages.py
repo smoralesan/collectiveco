@@ -13,6 +13,7 @@ from pinares_content import MODEL as PINARES, IMAGES as PINARES_IMAGES, pinares_
 from project_metadata import metadata_html,project_info
 from search_metadata import metadata_head,breadcrumb_head,canonical_url,write_discovery
 from project_routes import public_route,write_redirects,legacy_project_routes
+from image_assets import cloud_image_url
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -140,7 +141,7 @@ def build(page):
     route=page['route'];out=target/public_route(route)/'index.html';out.parent.mkdir(parents=True,exist_ok=True)
     rel=lambda path:posixpath.relpath(path,route)
     link=lambda dest:rel(href(dest))+('/' if href(dest).endswith('/') else '')
-    image_url=lambda key:rel('assets/'+key+'.jpg')+'?v='+image_versions[key]
+    image_url=lambda key:rel(cloud_image_url(key)) if cloud_image_url(key) else rel('assets/'+key+'.jpg')+'?v='+image_versions[key]
     asset_url=lambda name:rel('assets/'+name)+'?v='+asset_versions[name]
     a=lambda dest,label,cls='':f'<a class="{cls}" href="{E(link(dest))}">{E(label)}</a>'
     site_header=render_header(page=route,link=link,logo=rel('assets/logo-collective.svg'),images={p['image']:image_url(p['image']+'-menu' if p['image']+'-menu' in image_versions else p['image']) for p in json.loads((base.parent/'components/navigation.json').read_text())['projects'] if p['image']})
@@ -148,7 +149,7 @@ def build(page):
     credits='Imagen de portafolio · '+image_credits[page['image']] if page['image'] in image_credits else 'Imagen del proyecto por incorporar' if page['image'] is None else 'Imagen conceptual · Bosque · Tenjo' if page['image']=='bosque' else 'Imagen conceptual · Pinares · Pereira'
     if page['image']=='tuliv-el-polo':credits='Fotografía aérea · Tuliv El Polo · Bogotá'
     elif page['image'] in ['tuliv-historico','tuliv-castellana','magnolio']:credits='Render de portafolio · '+plain(page['title'])
-    elif page['image']=='tuliv-quinta-paredes':credits='Fotografía interior · Tuliv Quinta Paredes'
+    elif page['image']=='tuliv-quinta-paredes':credits='Fachada · Tuliv Quinta Paredes · Bogotá'
     project=page['project'];presale=project and project['status']=='PREVENTAS'
     hero_cls='hero'+(' project-hero' if project else '')+(' presale' if presale else '')+(' project-hero-pending' if page['image'] is None else '')
     if route=='proyectos/pinares':hero_cls+=' pinares-hero'

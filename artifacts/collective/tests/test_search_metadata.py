@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / 'source/editorial'))
 from search_metadata import ORIGIN, canonical_url, HOME_DESCRIPTION
 from pinares_content import MODEL as PINARES
 from project_routes import public_route, project_routes, legacy_project_routes, slugify
+from image_assets import PROJECT_IMAGES, cloud_image_url
 
 
 class Document(HTMLParser):
@@ -108,8 +109,12 @@ class SearchMetadataTests(unittest.TestCase):
                 image = urlsplit(doc.meta['og:image'])
                 self.assertEqual(image.scheme + '://' + image.netloc, ORIGIN)
                 image_file = DIST / image.path.lstrip('/')
-                self.assertTrue(image_file.is_file())
-                self.assertTrue(image_file.read_bytes().startswith(b'\xff\xd8'))
+                if image.path.startswith('/media/'):
+                    registered = next(item for item in PROJECT_IMAGES.values() if image.path == '/media/' + item['name'] + '.png')
+                    self.assertEqual(image.query, 'v=' + registered['version'][:12])
+                else:
+                    self.assertTrue(image_file.is_file())
+                    self.assertTrue(image_file.read_bytes().startswith(b'\xff\xd8'))
                 self.assertIn("img-src 'self'", doc.meta['Content-Security-Policy'])
         self.assertEqual(len(titles), len(set(titles)))
         self.assertEqual(len(descriptions), len(set(descriptions)))
@@ -266,6 +271,18 @@ assert.equal(cancelled,scheduled);
         self.assertEqual(re.findall(r'<h3>(.*?)</h3>', amenities), expected)
         self.assertEqual(amenities.count('<svg '), 6)
         self.assertEqual([item['name'] for item in PINARES['amenities']['items']], expected)
+
+    def test_quinta_paredes_uses_original_png(self):
+        route = public_route('proyectos/tuliv-quinta-paredes')
+        doc = self.docs[route]
+        image_path = cloud_image_url('tuliv-quinta-paredes')
+        self.assertEqual(doc.images[0]['src'], '../../' + image_path)
+        self.assertEqual(doc.images[0]['alt'], 'Fachada · Tuliv Quinta Paredes · Bogotá')
+        self.assertEqual(doc.meta['og:image'], ORIGIN + '/' + image_path)
+        self.assertIn('{COLLECTIVE_ASSET_BASE}../' + image_path, self.docs[''].embedded)
+        self.assertTrue(any(image['src'] == '../../' + image_path for image in doc.images[1:]))
+        listing = (DIST / 'proyectos/index.html').read_text()
+        self.assertIn('../' + image_path, listing)
 
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')

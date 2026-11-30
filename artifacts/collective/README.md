@@ -37,6 +37,8 @@ Las imágenes de proyecto se conservan con su resolución original y se solicita
 
 Las tres imágenes complementarias de Pinares se guardan sin transformar en App Storage y se sirven por rutas públicas `/media/pinares-2.png`, `/media/pinares-3.png` y `/media/pinares-4.png`. El servidor solo permite estas imágenes registradas; no hay una ruta pública para subir archivos ni para acceder a otros objetos. No copiar estos PNG grandes al repositorio. Se requiere la configuración de App Storage proporcionada por Replit para servirlos en desarrollo y publicación.
 
+La imagen exterior original de Tuliv Quinta Paredes también se conserva en App Storage y se sirve en `/media/tuliv-quinta-paredes.png`, tanto en la página como en las miniaturas y las vistas previas al compartir. Las imágenes principales en App Storage se registran en `source/components/project-images.json`; sus archivos originales no deben añadirse al historial de Git.
+
 - Cuatro slides: Bosque, Pinares, MAUA y SAVVY, en ese orden. Preventas primero.
 - Bosque: Tenjo | Club residencial. Pinares: Pereira | Vivienda Turística. Ambos en PREVENTAS con hero de landing.
 - Ocho fichas de trayectoria y sus créditos: Equanime¹, Mutum² y Movec³.

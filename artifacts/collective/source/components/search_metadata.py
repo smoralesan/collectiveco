@@ -5,6 +5,7 @@ import shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from project_routes import public_route
+from image_assets import cloud_image_url
 
 # Verified against the deployment configuration, not the private preview host.
 ORIGIN = 'https://collective-developers.replit.app'
@@ -24,7 +25,7 @@ def canonical_url(route=''):
 def metadata_head(route, title, description, *, image='maua', image_alt=None,
                   include_document_metadata=False):
     escape = lambda value: html.escape(str(value), quote=True)
-    image_url = ORIGIN + '/assets/' + (image or 'maua') + '.jpg'
+    image_url = ORIGIN + '/' + (cloud_image_url(image) or 'assets/' + (image or 'maua') + '.jpg')
     tags = [
         f'<link rel="canonical" href="{escape(canonical_url(route))}">',
         '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',

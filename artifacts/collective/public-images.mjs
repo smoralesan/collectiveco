@@ -1,9 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { Storage } from '@google-cloud/storage';
 
-export const projectImages = Object.values(JSON.parse(
-  readFileSync(new URL('./source/editorial/pinares-images.json', import.meta.url), 'utf8'),
-));
+export const projectImages = [
+  ...Object.values(JSON.parse(
+    readFileSync(new URL('./source/editorial/pinares-images.json', import.meta.url), 'utf8'),
+  )),
+  ...Object.values(JSON.parse(
+    readFileSync(new URL('./source/components/project-images.json', import.meta.url), 'utf8'),
+  )),
+];
 
 const REPLIT_SIDECAR_ENDPOINT = 'http://127.0.0.1:1106';
 let objectStorageClient;
@@ -29,10 +34,10 @@ export function publicImageFile(image) {
     projectId: '',
   });
   const publicPath = process.env.PUBLIC_OBJECT_SEARCH_PATHS?.split(',')[0]?.trim();
-  if (!publicPath) throw new Error('App Storage no está configurado para las imágenes de Pinares.');
+  if (!publicPath) throw new Error('App Storage no está configurado para las imágenes de los proyectos.');
   const [bucket, ...prefix] = publicPath.replace(/^\/+/, '').split('/');
   return objectStorageClient.bucket(bucket).file(
-    [...prefix.filter(Boolean), 'collective', 'pinares', image.version + '.png'].join('/'),
+    [...prefix.filter(Boolean), 'collective', image.collection ?? 'pinares', image.version + '.png'].join('/'),
   );
 }
 
