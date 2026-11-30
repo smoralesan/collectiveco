@@ -18,6 +18,7 @@ from mobile_availability import add_mobile_notice
 from bosque_content import render_bosque_gallery
 from metodo_content import render_metodo_article
 from legado_content import render_legado_article
+from portfolio_hero import render_portfolio_hero
 from philosophy import SECTIONS as PHILOSOPHY_SECTIONS, philosophy_hero, render_philosophy
 from contact_content import render_contact_article
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
@@ -33,6 +34,7 @@ def copy_asset(source,destination):
 for p in (home/'recursos').iterdir():
     if p.is_file():copy_asset(p,assets/p.name)
 for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js','contact.css','contact.js','contact-atlas.js','project-map.js','image-lightbox.css','image-lightbox.js','legado.css']:copy_asset(base/name,assets/name)
+for name in ['portfolio-hero.css','portfolio-hero.js','portfolio-cards.css']:copy_asset(base/name,assets/name)
 (assets/'philosophy').mkdir(exist_ok=True)
 philosophy_assets=['philosophy.css','philosophy.js','gsap.min.js','ScrollTrigger.min.js','tuliv-quinta-paredes.jpg']
 for name in philosophy_assets:copy_asset(base/'philosophy'/name,assets/'philosophy'/name)
@@ -44,6 +46,7 @@ asset_versions['project-map.js']=hashlib.sha256((assets/'project-map.js').read_b
 asset_versions['contact-atlas.js']=hashlib.sha256((assets/'contact-atlas.js').read_bytes()).hexdigest()[:12]
 asset_versions.update({name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['image-lightbox.css','image-lightbox.js']})
 asset_versions['legado.css']=hashlib.sha256((assets/'legado.css').read_bytes()).hexdigest()[:12]
+asset_versions.update({name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['portfolio-hero.css','portfolio-hero.js','portfolio-cards.css']})
 image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
 E=lambda value:html.escape(str(value),quote=True)
 def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
@@ -220,9 +223,16 @@ def build(page):
         other=by_route[dest]
         if not dest.startswith('proyectos/'):return ''
         if other['image'] is None:return '<div class="project-card-pending" aria-label="Imagen del proyecto por incorporar"></div>'
-        return f'<img src="{E(image_url(other["image"]))}" alt="{E(plain(other["title"]))}" loading="lazy">'
+        image=f'<img src="{E(image_url(other["image"]))}" alt="{E(plain(other["title"]))}" loading="lazy">'
+        if route=='proyectos':
+            return '<span class="portfolio-card-image">'+image+'<span class="portfolio-card-overlay" aria-hidden="true"><span>Ver proyecto</span><span class="portfolio-card-arrow">↗</span></span></span>'
+        return image
     related=''.join(f'<a href="{E(link(dest))}">'+thumbnail(dest)+f'<strong'+(' class="project-name"' if dest.startswith('proyectos/') else '')+'>'+E(plain(by_route[dest]['title']))+'</strong>'+(metadata_html(dest,'project-card-metadata') if dest.startswith('proyectos/') else '')+para(by_route[dest]['intro'])+'</a>' for dest in page['related'])
     hero_image=f'<img src="{E(image_url(page["image"]))}" alt="{E(credits)}" fetchpriority="high">' if page['image'] else ''
+    if route=='proyectos':
+        hero_cls+=' portfolio-hero'
+        hero_image,hero_controls=render_portfolio_hero(image_url,link)
+        hero_copy+=hero_controls
     footer=render_footer(link=link,logo=rel('assets/logo-collective.svg'))
     scope=''
     if legal:scope='Documento inicial preparado para el funcionamiento descrito. Su aplicación requiere mantener los canales de atención y las prácticas efectivas alineados con este texto.'
@@ -247,6 +257,9 @@ def build(page):
     if route=='proyectos/bosque':project_styles=f'<link rel="stylesheet" href="{E(asset_url("bosque.css"))}">'
     if route=='legado':project_styles=f'<link rel="stylesheet" href="{E(asset_url("legado.css"))}">'
     page_scripts=''
+    if route=='proyectos':
+        project_styles=''.join(f'<link rel="stylesheet" href="{E(asset_url(name))}">' for name in ['portfolio-hero.css','portfolio-cards.css'])
+        page_scripts=f'<script src="{E(asset_url("portfolio-hero.js"))}" defer></script>'
     if route=='metodo':
         project_styles=f'<link rel="stylesheet" href="{E(asset_url("metodo.css"))}">'
         page_scripts=f'<script src="{E(asset_url("metodo.js"))}" defer></script>'

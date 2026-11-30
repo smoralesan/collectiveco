@@ -40,6 +40,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
+- Aliados indicados por el usuario para el home: Plan:b Arquitectos, M+Group Arquitectos y Ahead Operadores.
 - Equanime, Mutum y Movec se presentan como «orígenes», según lo solicitado por el usuario.
 - Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
 - Fechas de entrega confirmadas por el usuario: Tuliv el Polo en 2024, Magnolio en 2023 y Tuliv Quinta Paredes en 2025.
