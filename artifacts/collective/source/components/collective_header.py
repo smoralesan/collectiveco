@@ -38,7 +38,7 @@ def render_header(*, page='', link, logo, images, embedded=False):
 
     cards = []
     for index, project in enumerate(model['projects']):
-        image = f'data-project-thumb="{["bosque","patio","maua","savvy"].index(project["image"])}"' if embedded and project["image"] in ["bosque","patio","maua","savvy"] else f'src="{escape(images[project["image"]])}"' if project["image"] else ""
+        image = f'data-project-thumb="{["patio","bosque","maua","savvy"].index(project["image"])}"' if embedded and project["image"] in ["patio","bosque","maua","savvy"] else f'src="{escape(images[project["image"]])}"' if project["image"] else ""
         thumbnail = f'<img {image} alt="" width="480" height="270">' if project['image'] else '<span class="collective-project-pending" aria-hidden="true"><svg viewBox="0 0 480 270" fill="none"><path d="M120 270V70h150v200M270 110h90v160M120 130h150M120 190h150M170 70v200M220 70v200" stroke="currentColor" stroke-width="1"/></svg></span>'
         status=project.get('menu_status',project['status'])
         badge_class='collective-project-status'+(' collective-status-'+project['group'] if project.get('group') else '')

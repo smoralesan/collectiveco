@@ -214,6 +214,35 @@ class SearchMetadataTests(unittest.TestCase):
                 (ROOT / 'source/home-actual/recursos' / name).read_bytes(),
             )
 
+    def test_home_starts_with_pinares_and_rotates_every_ten_seconds(self):
+        import re
+        embedded = self.docs[''].embedded
+        heroes = [image for image in Document(embedded).images if 'data-project-image' in image]
+        self.assertIn('patio.jpg?', heroes[0]['src'])
+        self.assertIn('cf-slide-active', heroes[0]['class'])
+        self.assertIn("const projectRoutes=['pinares','bosque','maua','savvy'];", embedded)
+        self.assertIn('function select(index,persist=true){scheduleSlide();', embedded)
+        scheduler = re.search(r'function scheduleSlide\(\)\{.*?^\}', embedded, re.M | re.S)[0]
+        script = """
+const assert=require('node:assert/strict');
+const slideDuration=10000;
+let slideTimer=null,callback,selected=0,cancelled=0,scheduled=0;
+const document={hidden:false},menu={hidden:true},root={querySelector:()=>null};
+function clearTimeout(){cancelled++;}
+function setTimeout(fn,delay){assert.equal(delay,10000);callback=fn;return ++scheduled;}
+function select(index){selected=(index+4)%4;scheduleSlide();}
+""" + scheduler + """
+scheduleSlide();
+for(const expected of [1,2,3,0]){callback();assert.equal(selected,expected);}
+select(2);
+assert.equal(selected,2);callback();assert.equal(selected,3);
+document.hidden=true;callback();assert.equal(selected,3);
+document.hidden=false;menu.hidden=false;callback();assert.equal(selected,3);
+menu.hidden=true;callback();assert.equal(selected,0);
+assert.equal(cancelled,scheduled);
+"""
+        subprocess.run(['node', '-e', script], check=True, capture_output=True, text=True)
+
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')
         self.assertEqual(route, 'proyectos/magnolio-bogota-residencial')
