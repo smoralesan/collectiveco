@@ -42,9 +42,10 @@
   "tuliv-quinta-paredes": {
     "name": "tuliv-quinta-paredes",
     "collection": "projects",
-    "version": "3dbc41d276e2e672e4383a230a25cffd26f68c5422b95332d77214d5476a7c16",
-    "width": 2560,
-    "height": 1728,
-    "alt": "Fachada de Tuliv Quinta Paredes en Bogotá"
+    "extension": "jpg",
+    "version": "b31636092d3fb68bc247916c0b8167afc4640a3a90b7e9ee3266c88303722c73",
+    "width": 5504,
+    "height": 3072,
+    "alt": "Fachada de Tuliv Quinta Paredes en Bogotá al atardecer"
   }
 }

@@ -16,6 +16,7 @@ from project_routes import public_route,write_redirects,legacy_project_routes
 from image_assets import cloud_image_url
 from mobile_availability import add_mobile_notice
 from bosque_content import render_bosque_gallery
+from metodo_content import render_metodo_article
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -28,9 +29,9 @@ def copy_asset(source,destination):
     shutil.copy2(source,destination)
 for p in (home/'recursos').iterdir():
     if p.is_file():copy_asset(p,assets/p.name)
-for name in ['internal.css','internal.js','pinares.css','bosque.css']:copy_asset(base/name,assets/name)
+for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js']:copy_asset(base/name,assets/name)
 for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg','mobile-availability.css','mobile-availability.js']:copy_asset(base.parent/'components'/name,assets/name)
-asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css','bosque.css']}
+asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css','bosque.css','metodo.css','metodo.js']}
 image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
 E=lambda value:html.escape(str(value),quote=True)
 def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
@@ -192,11 +193,16 @@ def build(page):
     legal_tools='<div class="legal-tools"><span>Información legal · Colombia</span><button type="button" data-print-legal>Imprimir o guardar como PDF</button></div>' if legal else ''
     article_markup='<div class="article-wrap"><nav class="contents" aria-label="En esta página"><span>EN ESTA PÁGINA</span>'+toc+'</nav><article class="article">'+body+'</article></div>'
     if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],{key:rel('media/'+image['name']+'.png')+'?v='+image['version'][:12] for key,image in PINARES_IMAGES.items()})
+    if route=='metodo':article_markup=render_metodo_article(article_markup)
     description=page.get('search_description',intro)
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
     if route=='proyectos/bosque':project_styles=f'<link rel="stylesheet" href="{E(asset_url("bosque.css"))}">'
+    page_scripts=''
+    if route=='metodo':
+        project_styles=f'<link rel="stylesheet" href="{E(asset_url("metodo.css"))}">'
+        page_scripts=f'<script src="{E(asset_url("metodo.js"))}" defer></script>'
     form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''
-    doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script></head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
+    doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script>{page_scripts}</head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
     trail=[('', 'Inicio')]
     if route.startswith('experiencia/'):trail.append(('experiencia','Experiencia'))
     trail.append((route,plain(page['title'])))

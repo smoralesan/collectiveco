@@ -88,6 +88,45 @@ class SearchMetadataTests(unittest.TestCase):
             for route in cls.routes
         }
 
+    def test_method_motion_is_scoped_and_retains_readable_sections(self):
+        import re
+        page = (DIST / 'metodo/index.html').read_text()
+        self.assertIn('metodo.css?v=', page)
+        self.assertIn('metodo.js?v=', page)
+        self.assertIn("script-src 'self';", page)
+        self.assertNotIn('unsafe-inline', page)
+        self.assertEqual(page.count('class="metodo-step" aria-hidden="true"'), 7)
+        for key in ['descubrir', 'reunir', 'habitar', 'fundamentos', 'cuidar', 'evaluar', 'controles']:
+            self.assertIn('id="' + key + '" class="metodo-section', page)
+            self.assertIn('href="#' + key + '"', page)
+        self.assertIn('Su promedio es orientativo y no aprueba una inversión.', page)
+        self.assertNotIn('style="', page)
+        for script in re.findall(r'<script([^>]*)>', page):
+            self.assertTrue('src=' in script or 'application/ld+json' in script)
+        for route in self.routes:
+            if route != 'metodo':
+                other = (DIST / route / 'index.html').read_text()
+                self.assertNotIn('metodo.css?v=', other)
+                self.assertNotIn('metodo.js?v=', other)
+
+    def test_equanime_projects_are_vivienda_without_tourist_classification(self):
+        from project_metadata import project_info
+        redirects = json.loads((DIST / 'redirects.json').read_text())
+        for slug in ['maua', 'savvy', 'acento']:
+            with self.subTest(project=slug):
+                route = 'proyectos/' + slug
+                public = public_route(route)
+                self.assertEqual(project_info(route)['project_type'], 'Vivienda')
+                self.assertEqual(public, route + '-bogota-vivienda')
+                doc = self.docs[public]
+                self.assertNotIn('turística', doc.meta['description'].lower())
+                self.assertIn('Vivienda', doc.meta['description'])
+                self.assertIn('Bogotá | Vivienda', (DIST / public / 'index.html').read_text())
+                self.assertIn('"' + slug + '": "Bogotá | Vivienda"', self.docs[''].embedded)
+                old = '/' + route + '-bogota-vivienda-turistica'
+                for suffix in ['', '/', '/index.html']:
+                    self.assertEqual(redirects[old + suffix], '/' + public + '/')
+
     def test_metadata_for_every_indexable_page(self):
         titles, descriptions = [], []
         for route, doc in self.docs.items():
@@ -110,7 +149,7 @@ class SearchMetadataTests(unittest.TestCase):
                 self.assertEqual(image.scheme + '://' + image.netloc, ORIGIN)
                 image_file = DIST / image.path.lstrip('/')
                 if image.path.startswith('/media/'):
-                    registered = next(item for item in PROJECT_IMAGES.values() if image.path == '/media/' + item['name'] + '.png')
+                    registered = next(item for item in PROJECT_IMAGES.values() if image.path == '/media/' + item['name'] + '.' + item.get('extension', 'png'))
                     self.assertEqual(image.query, 'v=' + registered['version'][:12])
                 else:
                     self.assertTrue(image_file.is_file())
@@ -290,6 +329,15 @@ assert.equal(cancelled,scheduled);
 
     def test_bosque_area_price_and_cash_payment_condition(self):
         import re
+        card = re.search(r'<button[^>]+aria-label="Conocer Bosque,[^"]*"[^>]*>(.*?)</button>', self.docs[''].embedded, re.S)[1]
+        icons = re.search(r'<p class="cf-project-meta cf-project-meta-icons">(.*?)</p>', card, re.S)[1]
+        self.assertEqual(icons.count('<svg '), 2)
+        self.assertEqual(icons.count('aria-hidden="true"'), 2)
+        self.assertIn('</svg>Tenjo</span>', icons)
+        self.assertIn('</svg>Wellness Club</span>', icons)
+        self.assertIn('data-icon="spa"', icons)
+        self.assertNotIn('__PROJECT_CITY_BOSQUE__', card)
+        self.assertNotIn('__PROJECT_TYPE_BOSQUE__', card)
         price = 'Precios desde $315.000.000 para pago de contado'
         area = 'Desde 23 m²'
         route = public_route('proyectos/bosque')
@@ -346,10 +394,14 @@ assert.equal(cancelled,scheduled);
         self.assertIn('bosque.css?v=', page)
         self.assertNotIn('__BOSQUE_GALLERY__', page)
 
-    def test_quinta_paredes_uses_original_png(self):
+    def test_quinta_paredes_uses_original_sunset_jpeg(self):
         route = public_route('proyectos/tuliv-quinta-paredes')
         doc = self.docs[route]
         image_path = cloud_image_url('tuliv-quinta-paredes')
+        self.assertTrue(image_path.startswith('media/tuliv-quinta-paredes.jpg?v='))
+        image = PROJECT_IMAGES['tuliv-quinta-paredes']
+        self.assertEqual((image['width'], image['height']), (5504, 3072))
+        self.assertIn('al atardecer', image['alt'])
         self.assertEqual(doc.images[0]['src'], '../../' + image_path)
         self.assertEqual(doc.images[0]['alt'], 'Fachada · Tuliv Quinta Paredes · Bogotá')
         self.assertEqual(doc.meta['og:image'], ORIGIN + '/' + image_path)

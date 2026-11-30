@@ -117,7 +117,7 @@
     ]
   },
   {
-    "ruta": "proyectos/maua-bogota-vivienda-turistica/index.html",
+    "ruta": "proyectos/maua-bogota-vivienda/index.html",
     "titulo": "Maua",
     "secciones": [
       "proyecto",
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "ruta": "proyectos/savvy-bogota-vivienda-turistica/index.html",
+    "ruta": "proyectos/savvy-bogota-vivienda/index.html",
     "titulo": "SAVVY",
     "secciones": [
       "proyecto",
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "ruta": "proyectos/acento-bogota-vivienda-turistica/index.html",
+    "ruta": "proyectos/acento-bogota-vivienda/index.html",
     "titulo": "Acento",
     "secciones": [
       "proyecto",

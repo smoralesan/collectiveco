@@ -37,19 +37,19 @@ export function publicImageFile(image) {
   if (!publicPath) throw new Error('App Storage no está configurado para las imágenes de los proyectos.');
   const [bucket, ...prefix] = publicPath.replace(/^\/+/, '').split('/');
   return objectStorageClient.bucket(bucket).file(
-    [...prefix.filter(Boolean), 'collective', image.collection ?? 'pinares', image.version + '.png'].join('/'),
+    [...prefix.filter(Boolean), 'collective', image.collection ?? 'pinares', image.version + '.' + (image.extension ?? 'png')].join('/'),
   );
 }
 
 export async function serveProjectImage(req, res, pathname) {
   // Only these explicitly registered website images are public; never expose
   // arbitrary bucket paths or an unauthenticated upload endpoint.
-  const image = projectImages.find(item => pathname === '/media/' + item.name + '.png');
+  const image = projectImages.find(item => pathname === '/media/' + item.name + '.' + (item.extension ?? 'png'));
   if (!image) return false;
   const file = publicImageFile(image);
   const [metadata] = await file.getMetadata();
   res.writeHead(200, {
-    'Content-Type': 'image/png',
+    'Content-Type': ['jpg', 'jpeg'].includes(image.extension) ? 'image/jpeg' : 'image/png',
     'Content-Length': metadata.size,
     'Cache-Control': 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff',

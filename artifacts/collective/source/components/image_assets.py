@@ -10,7 +10,7 @@ PROJECT_IMAGES = json.loads((Path(__file__).parent / 'project-images.json').read
 def cloud_image_url(key):
     image = PROJECT_IMAGES.get((key or '').removesuffix('-menu'))
     if image:
-        return 'media/' + image['name'] + '.png?v=' + image['version'][:12]
+        return 'media/' + image['name'] + '.' + image.get('extension', 'png') + '?v=' + image['version'][:12]
     return None
 
 

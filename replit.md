@@ -40,6 +40,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 ## Product
 
 - Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
+- MAUA, SAVVY y Acento son **Vivienda**, sin “Turística”, según la corrección del usuario. Mantener esa clasificación en el contenido y el SEO.
 - Bosque: áreas desde 23 m² y precios desde $315.000.000 para pago de contado, confirmados por el usuario.
 - Amenities confirmados de Pinares: Coworking, Spa, Hi-Fi Room, Sauna, Turco y Skybar con jacuzzis panorámicos.
 
