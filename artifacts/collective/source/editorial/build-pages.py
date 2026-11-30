@@ -107,14 +107,29 @@ for key,slug in sense_routes.items():
       section('hallazgo','Una posibilidad abierta.',parts(model['depth']['perceive']['items'][2:])+para('La pertinencia de estas ideas se estudia para cada proyecto. Su presencia y desempeño requieren información específica y comprobación.')),
       ],group='Experiencia',image='maua' if key in ['light','water','nature'] else 'savvy',related=['experiencia',*['experiencia/'+s for s in sense_routes.values() if s!=slug][:2]])
 
-projects=[('maua','Maua','Entregado en 2019 · Era Equanime','2019','Equanime',1,'maua'),('savvy','SAVVY','Entregado en 2017 · Era Equanime','2017','Equanime',1,'savvy'),('acento','Acento','Entregado en 2019 · Era Equanime','2019','Equanime',1,'acento'),('tuliv-el-polo', 'Tuliv el Polo', 'Trayectoria · Era Movec', None, 'Movec', 3, None),('magnolio', 'Magnolio', 'Trayectoria · Era Movec', None, 'Movec', 3, None),('tuliv-quinta-paredes', 'Tuliv Quinta Paredes', 'Trayectoria · Era Mutum', None, 'Mutum', 2, None),('tuliv-historico', 'Tuliv Histórico', 'Trayectoria · Era Mutum', None, 'Mutum', 2, None),('tuliv-castellana', 'Tuliv Castellana', 'Trayectoria · Era Mutum', None, 'Mutum', 2, None),('bosque','Bosque','PREVENTAS',None,None,None,'bosque'),('pinares','Pinares','PREVENTAS',None,None,None,'patio')]
+projects=[
+    ('maua','Maua','Entregado en 2019 · Era Equanime','2019','Equanime',1,'maua'),
+    ('savvy','SAVVY','Entregado en 2017 · Era Equanime','2017','Equanime',1,'savvy'),
+    ('acento','Acento','Entregado en 2019 · Era Equanime','2019','Equanime',1,'acento'),
+    ('tuliv-el-polo','Tuliv el Polo','Entregado en 2024 · Era Movec','2024','Movec',3,None),
+    ('magnolio','Magnolio','Entregado en 2023 · Era Movec','2023','Movec',3,None),
+    ('tuliv-quinta-paredes','Tuliv Quinta Paredes','Entregado en 2025 · Era Mutum','2025','Mutum',2,None),
+    ('tuliv-historico','Tuliv Histórico','En construcción · Era Mutum',None,'Mutum',2,None),
+    ('tuliv-castellana','Tuliv Castellana','En construcción · Era Mutum',None,'Mutum',2,None),
+    ('bosque','Bosque','PREVENTAS',None,None,None,'bosque'),
+    ('pinares','Pinares','PREVENTAS',None,None,None,'patio'),
+]
 projects.sort(key=lambda project:project[2]!='PREVENTAS')
 for slug,name,status,year,era,note,image in projects:
     image=project_info('proyectos/'+slug).get('image')
+    construction=status.startswith('En construcción')
     if note:
         origin=f'{name} fue entregado en {year} y corresponde a la era {era}.' if year else f'{name} corresponde a la era {era}.'
+        if construction:
+            origin=f'{name} se encuentra en construcción y corresponde a la era {era}.'
+        project_fact='<div><dt>Estado</dt><dd>En construcción</dd></div>' if construction else f'<div><dt>Entrega</dt><dd>{year or "Por confirmar"}</dd></div>'
         credit=f'El proyecto {name} fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable.' if note==3 else f'Este proyecto corresponde a la era {era}. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito de trayectoria.'
-        sections=[section('proyecto','Un proyecto de nuestra trayectoria.',para(origin+' La atribución se conserva en su crédito de trayectoria.','lead')+f'<dl class="project-meta"><div><dt>Proyecto</dt><dd>{E(name)}</dd></div><div><dt>Entrega</dt><dd>{year or "Por confirmar"}</dd></div><div><dt>Era</dt><dd>{era}<sup>{note}</sup></dd></div></dl>'+para('El equipo de arquitectura, las áreas y los demás datos se incorporarán con la ficha confirmada del proyecto.')),
+        sections=[section('proyecto','Un proyecto en construcción.' if construction else 'Un proyecto de nuestra trayectoria.',para(origin+' La atribución se conserva en su crédito de trayectoria.','lead')+f'<dl class="project-meta"><div><dt>Proyecto</dt><dd>{E(name)}</dd></div>{project_fact}<div><dt>Era</dt><dd>{era}<sup>{note}</sup></dd></div></dl>'+para('El equipo de arquitectura, las áreas y los demás datos se incorporarán con la ficha confirmada del proyecto.')),
                   section('credito','La experiencia conserva su origen.',para(credit)+f'<a class="read-link" href="#era-{note}">Leer crédito {era}<sup>{note}</sup></a>')]
     elif slug=='pinares':
         sections=pinares_sections()
@@ -135,11 +150,11 @@ for slug,name,status,year,era,note,image in projects:
     if info.get('project_type'):facts.append(info['project_type'])
     if info.get('city'):facts.append('en '+info['city'])
     summary=' · '.join(facts)+'. '
-    summary+=f'Entregado en {year}. ' if year else 'En preventas. ' if status=='PREVENTAS' else ''
+    summary+=f'Entregado en {year}. ' if year else 'En construcción. ' if construction else 'En preventas. ' if status=='PREVENTAS' else ''
     summary+=f'Conoce este proyecto de la era {era} y sus créditos de trayectoria.' if era else 'Consulta la propuesta y la información confirmada del proyecto.'
     pages[-1]['search_description']=PINARES['description'] if slug=='pinares' else summary
 add('proyectos','Distintas formas<br>de <em>habitar.</em>',
-    'Ocho proyectos desarrollados y dos en desarrollo. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.',[
+    'Diez proyectos: seis entregados, dos en construcción y dos en preventas. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.',[
  section('seleccion','Una selección del portafolio.',para('Explora los ocho proyectos de trayectoria: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana, con sus respectivos créditos de era. Bosque se encuentra en preventas en Tenjo. Pinares se encuentra en preventas en Pereira.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
  section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Mutum², Movec³ y Collective⁴ presentan una evolución de experiencia. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestra evolución</a>')
  ],group='Proyectos',image='maua',related=['proyectos/'+p[0] for p in projects])

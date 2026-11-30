@@ -102,11 +102,11 @@
       "name": "Tuliv el Polo",
       "image": "tuliv-el-polo",
       "route": "proyectos/tuliv-el-polo",
-      "status": "Era Movec³",
+      "status": "Entregado · 2024 · Movec³",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
-      "menu_status": "Trayectoria",
+      "menu_status": "Entregado · 2024",
       "era_number": 3
     },
     {
@@ -114,44 +114,44 @@
       "image": "magnolio",
       "route": "proyectos/magnolio",
       "legacy_routes": ["proyectos/magnolio-bogota-vivienda-turistica"],
-      "status": "Era Movec³",
+      "status": "Entregado · 2023 · Movec³",
       "city": "Bogotá",
       "project_type": "Residencial",
       "group": "history",
-      "menu_status": "Trayectoria",
+      "menu_status": "Entregado · 2023",
       "era_number": 3
     },
     {
       "name": "Tuliv Quinta Paredes",
       "image": "tuliv-quinta-paredes",
       "route": "proyectos/tuliv-quinta-paredes",
-      "status": "Era Mutum²",
+      "status": "Entregado · 2025 · Mutum²",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
-      "menu_status": "Trayectoria",
+      "menu_status": "Entregado · 2025",
       "era_number": 2
     },
     {
       "name": "Tuliv Histórico",
       "image": "tuliv-historico",
       "route": "proyectos/tuliv-historico",
-      "status": "Era Mutum²",
+      "status": "En construcción · Mutum²",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
-      "menu_status": "Trayectoria",
+      "menu_status": "En construcción",
       "era_number": 2
     },
     {
       "name": "Tuliv Castellana",
       "image": "tuliv-castellana",
       "route": "proyectos/tuliv-castellana",
-      "status": "Era Mutum²",
+      "status": "En construcción · Mutum²",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
-      "menu_status": "Trayectoria",
+      "menu_status": "En construcción",
       "era_number": 2
     }
   ]

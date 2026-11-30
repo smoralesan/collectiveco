@@ -41,6 +41,8 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 ## Product
 
 - Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
+- Fechas de entrega confirmadas por el usuario: Tuliv el Polo en 2024, Magnolio en 2023 y Tuliv Quinta Paredes en 2025.
+- Tuliv Histórico y Tuliv Castellana están en construcción, según lo confirmado por el usuario; no presentarlos como entregados.
 - MAUA, SAVVY y Acento son **Vivienda**, sin “Turística”, según la corrección del usuario. Mantener esa clasificación en el contenido y el SEO.
 - Bosque: áreas desde 23 m² y precios desde $315.000.000 para pago de contado, confirmados por el usuario.
 - Amenities confirmados de Pinares: Coworking, Spa, Hi-Fi Room, Sauna, Turco y Skybar con jacuzzis panorámicos.

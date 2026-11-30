@@ -68,6 +68,37 @@ class ContactPagesTests(unittest.TestCase):
             if page.parent not in [DIST / 'hablemos', DIST / 'proyectos/pinares-pereira-vivienda-turistica']:
                 self.assertNotIn('mapbox-gl-js', html)
 
+    def test_confirmed_delivery_years_match_map_menu_and_project_pages(self):
+        page=(DIST/'hablemos/index.html').read_text()
+        atlas=json.loads(re.search(r'data-contact-atlas>(.*?)</script>',page).group(1))
+        by_id={p['id']:p for p in atlas['projects']}
+        nav=json.loads((ROOT/'source/components/navigation.json').read_text())
+        catalog={p['route']:p for p in nav['projects']}
+        for slug,year in [('tuliv-el-polo','2024'),('magnolio','2023'),('tuliv-quinta-paredes','2025')]:
+            self.assertEqual(by_id[slug]['status'],f'Entregado · {year}')
+            self.assertEqual(catalog['proyectos/'+slug]['menu_status'],f'Entregado · {year}')
+            path=(DIST/'hablemos'/by_id[slug]['href']/'index.html').resolve()
+            html=path.read_text()
+            self.assertIn(f'<dt>Entrega</dt><dd>{year}</dd>',html)
+            self.assertIn(f'fue entregado en {year}',html)
+            self.assertIn(f'Entregado en {year}',html)
+
+    def test_tuliv_historico_and_castellana_are_in_construction(self):
+        page=(DIST/'hablemos/index.html').read_text()
+        atlas=json.loads(re.search(r'data-contact-atlas>(.*?)</script>',page).group(1))
+        by_id={p['id']:p for p in atlas['projects']}
+        nav=json.loads((ROOT/'source/components/navigation.json').read_text())
+        catalog={p['route']:p for p in nav['projects']}
+        for slug in ['tuliv-historico','tuliv-castellana']:
+            self.assertEqual(by_id[slug]['status'],'En construcción')
+            self.assertEqual(catalog['proyectos/'+slug]['menu_status'],'En construcción')
+            html=(DIST/'hablemos'/by_id[slug]['href']/'index.html').resolve().read_text()
+            self.assertIn('<dt>Estado</dt><dd>En construcción</dd>',html)
+            self.assertIn('se encuentra en construcción',html)
+            self.assertIn('En construcción.',html)
+            self.assertNotIn(f'{by_id[slug]["name"]} fue entregado en',html)
+        self.assertIn('seis entregados, dos en construcción y dos en preventas',(DIST/'proyectos/index.html').read_text())
+
     def test_pinares_has_its_confirmed_project_location(self):
         page = (DIST / 'proyectos/pinares-pereira-vivienda-turistica/index.html').read_text()
         self.assertIn('href="#ubicacion"', page)
