@@ -33,15 +33,39 @@
     "title": "Bajar el ritmo. Subir la mirada.",
     "items": [
       {
-        "name": "Jacuzzis",
+        "name": "Coworking",
+        "tag": "TRABAJA A TU RITMO",
+        "copy": "Un espacio para trabajar, concentrarte y darle continuidad a tus ideas durante la estadía.",
+        "icon": "coworking"
+      },
+      {
+        "name": "Spa",
         "tag": "UN MOMENTO PARA TI",
-        "copy": "El agua invita a hacer una pausa, bajar el ritmo y disfrutar el tiempo de otra manera.",
+        "copy": "Un espacio dedicado al bienestar y a hacer una pausa en la rutina.",
+        "icon": "spa"
+      },
+      {
+        "name": "Hi-Fi Room",
+        "tag": "ESCUCHA CON CALMA",
+        "copy": "Un lugar para disfrutar la música y dedicar tiempo a escuchar.",
+        "icon": "music"
+      },
+      {
+        "name": "Sauna",
+        "tag": "CALOR Y DESCANSO",
+        "copy": "Una pausa de calor para bajar el ritmo y disfrutar un momento de descanso.",
+        "icon": "heat"
+      },
+      {
+        "name": "Turco",
+        "tag": "UNA PAUSA DE BIENESTAR",
+        "copy": "Un espacio de vapor para complementar los momentos de relajación de tu estadía.",
         "icon": "water"
       },
       {
-        "name": "Skybar",
+        "name": "Skybar con jacuzzis panorámicos",
         "tag": "UN LUGAR PARA COMPARTIR",
-        "copy": "Un espacio de encuentro donde la vista de Pinares forma parte de la experiencia.",
+        "copy": "Un espacio de encuentro con jacuzzis panorámicos donde la vista de Pinares forma parte de la experiencia.",
         "icon": "skybar"
       }
     ]
@@ -68,7 +92,7 @@
       },
       {
         "question": "¿Qué distingue su experiencia?",
-        "answer": "La vista de Pinares, el agua purificada y amenities como jacuzzis y skybar forman parte de la propuesta."
+        "answer": "La vista de Pinares, el agua purificada y amenities como Coworking, Spa, Hi-Fi Room, Sauna, Turco y Skybar con jacuzzis panorámicos forman parte de la propuesta."
       },
       {
         "question": "¿Qué información debo consultar antes de comprar?",

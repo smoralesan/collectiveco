@@ -34,7 +34,7 @@
 .pinares-operacion-hotelera .pinares-kicker{color:#c5d0bd}
 .pinares-operacion-hotelera p{color:#dbe2d7}
 .pinares-text-link{display:inline-block;padding:12px 0;margin-top:25px;border-bottom:1px solid currentColor;font-size:14px}
-.pinares-amenities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;margin-top:28px}
+.pinares-amenities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%;row-gap:40px;margin-top:28px}
 .pinares-amenity{padding:40px 0 0;border-top:1px solid var(--rule);min-width:0}
 .pinares-amenity>svg{display:block;width:40px;height:40px;margin-bottom:35px}
 .pinares-amenity h3{font:400 36px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:-.025em;margin:0 0 20px}

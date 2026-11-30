@@ -258,6 +258,15 @@ assert.equal(cancelled,scheduled);
             self.assertEqual(match['loading'], 'lazy')
             self.assertEqual(match['decoding'], 'async')
 
+    def test_pinares_has_all_six_confirmed_amenities(self):
+        import re
+        expected = ['Coworking', 'Spa', 'Hi-Fi Room', 'Sauna', 'Turco', 'Skybar con jacuzzis panorámicos']
+        doc = (DIST / public_route('proyectos/pinares') / 'index.html').read_text()
+        amenities = re.search(r'<section class="pinares-section pinares-amenities".*?</section>', doc, re.S)[0]
+        self.assertEqual(re.findall(r'<h3>(.*?)</h3>', amenities), expected)
+        self.assertEqual(amenities.count('<svg '), 6)
+        self.assertEqual([item['name'] for item in PINARES['amenities']['items']], expected)
+
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')
         self.assertEqual(route, 'proyectos/magnolio-bogota-residencial')

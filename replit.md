@@ -40,6 +40,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 ## Product
 
 - Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
+- Amenities confirmados de Pinares: Coworking, Spa, Hi-Fi Room, Sauna, Turco y Skybar con jacuzzis panorámicos.
 
 ## User preferences
 

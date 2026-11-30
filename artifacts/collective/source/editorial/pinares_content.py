@@ -10,6 +10,10 @@ def icon(name):
     paths={
       'water':'<path d="M5 4c4 4-4 4 0 8m7-8c4 4-4 4 0 8m7-8c4 4-4 4 0 8M2 16c3-3 5 3 8 0s5 3 8 0 4 0 4 0M2 21c3-3 5 3 8 0s5 3 8 0 4 0 4 0"/>',
       'skybar':'<path d="M4 3h16l-8 9-8-9Zm8 9v8m-5 1h10M18 5l3-4"/>',
+      'coworking':'<rect x="4" y="3" width="16" height="13" rx="1"/><path d="M4 16 1 21h22l-3-5M9 19h6"/>',
+      'spa':'<path d="M12 21C4 20 2 14 3 8c5 0 8 3 9 7 1-4 4-7 9-7 1 6-1 12-9 13Zm0-6c-4-4-4-8 0-13 4 5 4 9 0 13Z"/>',
+      'music':'<rect x="5" y="2" width="14" height="20" rx="1"/><circle cx="12" cy="15" r="4"/><circle cx="12" cy="6" r="1"/>',
+      'heat':'<path d="M6 16c-4-4 4-6 0-11m6 11c-4-4 4-6 0-11m6 11c-4-4 4-6 0-11M3 21h18"/>',
       'purified':'<path d="M12 2S4 10 4 15a8 8 0 0 0 16 0c0-5-8-13-8-13Z"/><path d="m8 15 3 3 5-6"/>',
       'view':'<path d="M2 18 8 10l5 6 4-5 5 7M2 22h20"/><circle cx="16" cy="5" r="3"/>'
     }
