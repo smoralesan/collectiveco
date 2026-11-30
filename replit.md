@@ -11,7 +11,8 @@ Conservar la resolución original de las imágenes proporcionadas por el usuario
 - El sitio y sus fuentes editables están en `artifacts/collective/`. Se sirve únicamente `dist/`.
 - La publicación utiliza `node artifacts/collective/server.mjs` para servir `dist/` y aplicar las redirecciones HTTP 301. No sustituirlo por un servidor estático sin soporte equivalente para redirecciones.
 - Para regenerar intencionalmente tras editar fuentes: `pnpm --filter @workspace/collective run regenerate` (Python 3).
-- Los formularios originales son demostraciones locales: no envían ni guardan datos.
+- Los formularios originales de proyectos son demostraciones locales: no envían ni guardan datos. Las nuevas páginas `/hablemos/` y `/tengo-un-lote/` usan `/contacto/enviar`; el envío real requiere Resend y un remitente verificado (`RESEND_API_KEY` y `CONTACT_FROM_EMAIL`). Sin configurar, devuelven un error explícito y nunca simulan éxito.
+- Hablemos usa `MAPBOX_PUBLIC_TOKEN` exclusivamente como token público de navegador, servido mediante `/contacto/config`. Muestra marcadores de cada edificio y filtros por ciudad; los grupos se separan al acercar el mapa. Las ubicaciones de Bogotá se contrastaron con Google Maps y los desarrolladores; Bosque y Pinares usan las coordenadas aportadas por el usuario. No sustituirlas por centros de ciudad ni por negocios homónimos.
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages

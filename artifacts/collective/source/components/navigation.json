@@ -28,8 +28,7 @@
     },
     {
       "label": "Hablemos",
-      "route": "",
-      "anchor": "cf-conversation",
+      "route": "hablemos",
       "type": "contact"
     }
   ],

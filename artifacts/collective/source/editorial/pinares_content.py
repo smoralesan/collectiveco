@@ -32,19 +32,23 @@ def pinares_hero():
 
 def pinares_sections():
     p=MODEL['project'];v=MODEL['view'];o=MODEL['operation'];a=MODEL['amenities'];w=MODEL['water'];i=MODEL['information']
+    location=MODEL['location']
+    coordinates=E(str(location['latitude'])+', '+str(location['longitude']))
     return [
       {'id':'proyecto','title':'El proyecto','body':'<div class="pinares-intro-grid">'+heading(p)+'<div class="pinares-intro-copy"><p class="pinares-lead">'+E(p['copy'])+'</p><p>'+E(p['closing'])+'</p></div></div>'+project_image('facade')},
       {'id':'vista','title':'La vista','body':'<div class="pinares-view-grid">'+project_image('terrace','pinares-project-image')+'<div class="pinares-view-copy">'+icon('view')+heading(v)+'<p>'+E(v['copy'])+'</p><p class="pinares-editorial-line">'+E(v['closing'])+'</p></div></div>'},
       {'id':'operacion-hotelera','title':'Operación hotelera','body':'<div class="pinares-operation-grid">'+heading(o)+'<div><p class="pinares-lead">'+E(o['copy'])+'</p><p>'+E(o['detail'])+'</p><a class="pinares-text-link" href="#project-lead-title">'+E(o['cta'])+'</a></div></div>'+project_image('interior')},
       {'id':'amenities','title':'Amenities','body':heading(a)+'<div class="pinares-amenities">'+''.join('<div class="pinares-amenity">'+icon(item['icon'])+'<span class="pinares-kicker">'+E(item['tag'])+'</span><h3>'+E(item['name'])+'</h3><p>'+E(item['copy'])+'</p></div>' for item in a['items'])+'</div>'},
       {'id':'agua-purificada','title':'Agua purificada','body':'<div class="pinares-water-grid"><div class="pinares-water-symbol">'+icon('purified')+'</div><div>'+heading(w)+'<p class="pinares-lead">'+E(w['copy'])+'</p><p class="pinares-editorial-line">'+E(w['closing'])+'</p></div></div>'},
+      {'id':'ubicacion','title':'Ubicación','body':'<div class="pinares-location-heading">'+heading({'kicker':'UBICACIÓN','title':'Pinares, Pereira.'})+'<div><p class="pinares-lead">Encuentra el proyecto y explora su entorno.</p><p class="pinares-coordinates">Coordenadas: '+coordinates+'</p></div></div><div class="pinares-map-frame" data-project-map data-project-name="Pinares" data-project-description="Pereira · Vivienda Turística" data-latitude="'+E(location['latitude'])+'" data-longitude="'+E(location['longitude'])+'" data-map-config="__PROJECT_MAP_CONFIG__"><div class="pinares-map" data-map-canvas role="region" aria-label="Ubicación de Pinares en Pereira" aria-describedby="pinares-map-caption"></div><p class="pinares-map-status" data-map-status role="status">Cargando ubicación…</p><button class="pinares-map-reset" type="button" data-map-reset disabled>Volver a Pinares</button></div><p id="pinares-map-caption" class="pinares-map-caption">Ubicación de Pinares · Pereira, Colombia.</p><noscript><p>Activa JavaScript para explorar el mapa. Las coordenadas del proyecto aparecen arriba.</p></noscript>'},
       {'id':'informacion','title':'Conocer más','body':'<div class="pinares-contact-grid"><div>'+heading(i)+'<p>'+E(i['copy'])+'</p><a class="pinares-button" href="#project-lead-title">'+E(i['cta'])+'</a></div><div class="pinares-faq" aria-label="Preguntas sobre Pinares">'+''.join('<details><summary>'+E(q['question'])+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>'+E(q['answer'])+'</p></details>' for q in i['questions'])+'</div></div>'}
     ]
 
-def render_pinares_story(sections,image_urls):
+def render_pinares_story(sections,image_urls,map_config_url='../../contacto/config'):
     highlights='<ul class="pinares-highlights" aria-label="Atributos de Pinares">'+''.join('<li>'+E(value)+'</li>' for value in MODEL['highlights'])+'</ul>'
     nav='<nav class="pinares-subnav" aria-label="Explorar Pinares">'+''.join('<a href="#'+s['id']+'">'+E(s['title'])+'</a>' for s in sections)+'</nav>'
     body=''.join('<section class="pinares-section pinares-'+s['id']+'" id="'+s['id']+'">'+s['body']+'</section>' for s in sections)
     for key,url in image_urls.items():
         body=body.replace('__PINARES_'+key.upper()+'_IMAGE__',E(url))
+    body=body.replace('__PROJECT_MAP_CONFIG__',E(map_config_url))
     return '<div class="pinares-landing">'+highlights+nav+body+'</div>'

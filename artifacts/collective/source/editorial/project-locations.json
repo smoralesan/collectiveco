@@ -1,0 +1,90 @@
+{
+  "checked_on": "2026-11-30",
+  "projects": {
+    "proyectos/maua": {
+      "latitude": 4.7255361,
+      "longitude": -74.0389542,
+      "address": "Calle 145 #13A-02, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJryzoeF2FP44RKOJPZB3STXI",
+      "reference_url": "https://equanime.co/proyectos/"
+    },
+    "proyectos/savvy": {
+      "latitude": 4.7018381,
+      "longitude": -74.0456054,
+      "address": "Carrera 17 #122-63, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJ9dN3xrOaP44RK9RdaY2YSYQ",
+      "reference_url": "https://equanime.co/savvy122/",
+      "additional_reference_url": "https://movec.co/Savvy",
+      "note": "Savvy 122, no Savvy Haus 121. Nombre y logotipo contrastados con Equánime y Movec. El índice de Equánime repite la dirección de Savvy Haus y el texto de Movec omite el primer 1 de 122; usar la dirección de la ficha del edificio Savvy 122."
+    },
+    "proyectos/acento": {
+      "latitude": 4.6948481,
+      "longitude": -74.0591027,
+      "address": "Calle 106A #48-35, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJWxEXWfGbP44Rf9zUgqf-rek",
+      "reference_url": "https://equanime.co/proyectos/"
+    },
+    "proyectos/tuliv-el-polo": {
+      "latitude": 4.6771531,
+      "longitude": -74.0602248,
+      "address": "Calle 89A #21-31, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJPXFk8VqbP44RM03U5RuDUoU",
+      "reference_url": "https://tuliv.com.co/polo/",
+      "note": "La ficha de Google Maps indica #21-31; la sala de ventas publicada por Tuliv indica #21-41 sobre la misma calle."
+    },
+    "proyectos/magnolio": {
+      "latitude": 4.680802,
+      "longitude": -74.0457883,
+      "address": "Calle 97 #11A-52, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJQzwzozubP44RmcfzHkW7mEE",
+      "reference_url": "https://movec.co/contacto/",
+      "note": "Corresponde a Magnolio de Movec, no a los edificios homónimos de Carrera 14 #103-54 o Carrera 10 #94A-7."
+    },
+    "proyectos/tuliv-quinta-paredes": {
+      "latitude": 4.6358308,
+      "longitude": -74.0976602,
+      "address": "Calle 22A #47A-34, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJlZIn9g6bP44R3E2MbPJRRto",
+      "reference_url": "https://tuliv.com.co/quintaparedes/",
+      "note": "Pin actual comprobado directamente en Google Maps (!3d/!4d), no el centro del viewport ni las coordenadas anteriores del resultado indexado."
+    },
+    "proyectos/tuliv-historico": {
+      "latitude": 4.5932768,
+      "longitude": -74.0782382,
+      "address": "Carrera 7 #6B-71, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJv0mY982ZP44RQpUe9JIf-rE",
+      "reference_url": "https://www.tuliv.com.co/"
+    },
+    "proyectos/tuliv-castellana": {
+      "latitude": 4.6823631,
+      "longitude": -74.0587471,
+      "address": "Carrera 45A #94-26, Bogotá",
+      "source_type": "google_maps",
+      "maps_url": "https://www.google.com/maps/place?q=place_id:ChIJQ553IACbP44R34g8FuHBnCI",
+      "reference_url": "https://tuliv.com.co/castellana/"
+    },
+    "proyectos/pinares": {
+      "latitude": 4.80206930903466,
+      "longitude": -75.68953518072179,
+      "address": "Pinares, Pereira",
+      "source_type": "user_confirmed",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=4.80206930903466%2C-75.68953518072179",
+      "note": "Coordenadas exactas aportadas por el usuario; no sustituir por el centro de Pereira ni por una geocodificación de ciudad."
+    },
+    "proyectos/bosque": {
+      "latitude": 4.830907945037046,
+      "longitude": -74.14815758049878,
+      "address": "Bosque Wellness Club, Tenjo, Cundinamarca",
+      "source_type": "user_confirmed",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=4.830907945037046%2C-74.14815758049878",
+      "note": "Coordenadas exactas aportadas por el usuario después de no encontrar una ficha inequívoca. No sustituirlas por negocios homónimos ni por el centro de Tenjo."
+    }
+  }
+}

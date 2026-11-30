@@ -39,6 +39,15 @@
     "height": 897,
     "alt": "Habitación de Bosque con balcón y vista hacia los árboles"
   },
+  "magnolio": {
+    "name": "magnolio",
+    "collection": "projects",
+    "extension": "jpg",
+    "version": "535e009c08aa18649efbb5ca2d69d2865f8f8a22f53db6180de0f133ea1b2902",
+    "width": 2464,
+    "height": 1760,
+    "alt": "Fachada de Magnolio en Bogotá con balcones, vegetación y locales en el primer piso"
+  },
   "tuliv-quinta-paredes": {
     "name": "tuliv-quinta-paredes",
     "collection": "projects",

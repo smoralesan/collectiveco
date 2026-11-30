@@ -113,6 +113,7 @@
       "operacion-hotelera",
       "amenities",
       "agua-purificada",
+      "ubicacion",
       "informacion"
     ]
   },
@@ -187,6 +188,16 @@
       "seleccion",
       "trayectoria"
     ]
+  },
+  {
+    "ruta": "hablemos/index.html",
+    "titulo": "Hablemos. Empecemos por una idea.",
+    "secciones": []
+  },
+  {
+    "ruta": "tengo-un-lote/index.html",
+    "titulo": "Tengo un lote. Quiero desarrollar.",
+    "secciones": []
   },
   {
     "ruta": "legal/terminos-y-condiciones/index.html",

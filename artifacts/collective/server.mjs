@@ -4,6 +4,7 @@ import { stat, realpath } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serveProjectImage } from './public-images.mjs';
+import { createContactHandler } from './contact-server.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
 const redirects = JSON.parse(readFileSync(resolve(root, 'redirects.json'), 'utf8'));
@@ -19,20 +20,21 @@ const types = {
   '.xml': 'application/xml; charset=utf-8'
 };
 const inside = path => path === root || path.startsWith(root + sep);
+const handleContact = createContactHandler();
 
 const server = createServer(async (req, res) => {
   const reply = (status, message) => {
     res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(req.method === 'HEAD' ? undefined : message);
   };
-  if (!['GET', 'HEAD'].includes(req.method)) {
-    res.setHeader('Allow', 'GET, HEAD');
-    reply(405, 'Método no permitido');
-    return;
-  }
   try {
     const url = new URL(req.url, 'http://localhost');
     const path = decodeURIComponent(url.pathname);
+    if (await handleContact(req, res, path)) return;
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.setHeader('Allow', 'GET, HEAD');
+      reply(405, 'Método no permitido'); return;
+    }
     if (path.includes('\0') || path.includes('\\') || path.split('/').some(part => part.startsWith('.'))) {
       reply(404, 'Página no encontrada'); return;
     }

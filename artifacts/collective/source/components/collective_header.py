@@ -29,7 +29,7 @@ def render_header(*, page='', link, logo, images, embedded=False):
     navigation = []
     for item in model['items']:
         route = item['route']
-        selected = (page == route or (route and page.startswith(route + '/'))) and item.get('type') != 'contact'
+        selected = page == route or (route and page.startswith(route + '/'))
         if item.get('type') == 'projects':
             active = ' aria-current="page"' if selected else ''
             navigation.append(f'<button class="collective-project-toggle" type="button" id="collective-project-toggle" aria-expanded="false" aria-controls="collective-project-menu"{active}><span>{escape(item["label"])}</span>{chevron}</button>')

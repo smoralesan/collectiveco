@@ -34,7 +34,7 @@
       "funcionamiento",
       "Funcionamiento de la versión actual",
       [
-        "La versión actual permite explorar información. Los formularios están identificados como demostraciones: sus botones muestran una confirmación local y no remiten los campos a la sociedad, un CRM o una lista comercial. No se habilitan pagos, reservas ni cargas de documentos.",
+        "La versión actual permite explorar información. Hablemos y Tengo un lote y quiero desarrollar permiten preparar consultas y enviarlas al equipo cuando el servicio de correo esté habilitado; si no está disponible, el formulario lo informa y no confirma un envío. Los formularios de demostración de otras páginas conservan su aviso local y no remiten sus campos. No se habilitan pagos, reservas ni cargas de documentos.",
         "Bosque se presenta como proyecto en preventas en Tenjo. Pinares se presenta como proyecto en preventas en Pereira. El sitio no publica todavía inventario real ni condiciones comerciales confirmadas para estas fichas. Los campos por confirmar no deben interpretarse como características ofrecidas."
       ]
     ],
@@ -116,7 +116,7 @@
       "datos",
       "Datos y operaciones de esta versión",
       [
-        "Los formularios de demostración permiten escribir nombre completo, teléfono con indicativo, correo electrónico y ciudad de residencia, y marcar la aceptación de la política en el navegador. El código de esta versión no envía esos campos a la sociedad, no crea un registro comercial y no los incorpora al estado guardado de la visualización. No use estos espacios para remitir solicitudes legales ni información sensible.",
+        "Los formularios de Hablemos y Tengo un lote y quiero desarrollar solicitan nombre, correo, ciudad, mensaje y autorización de tratamiento; el teléfono y las preferencias de consulta son opcionales. Para ofrecer un lote también se solicitan ubicación, área y relación con el predio, y puede indicarse una expectativa. Cuando el envío está habilitado, estos datos se remiten al correo del equipo de COLLECTIVE mediante Resend para responder la consulta o evaluar una posible conversación sobre el terreno. No se incorporan automáticamente a un CRM ni a campañas. Los formularios de demostración de otras páginas no envían ni guardan sus campos. No use estos espacios para remitir solicitudes legales, documentos de identidad o información sensible.",
         "La navegación requiere solicitudes técnicas a los servicios de alojamiento y a los recursos que se carguen. Esas solicitudes pueden comunicar dirección IP, características del navegador y del dispositivo, fecha y datos de la petición. La autenticación o el control de acceso de la plataforma de alojamiento pueden utilizar información de cuenta y registros técnicos bajo sus propias condiciones.",
         "El home conserva preferencias de visualización —proyecto, capítulo y dimensión seleccionados— y datos de tamaño mediante almacenamiento local cuando está disponible. Esos campos no contienen los datos de contacto escritos en los formularios ni la casilla de aceptación de la política."
       ]
@@ -126,7 +126,7 @@
       "Finalidades y límites",
       [
         "Las operaciones actuales sirven para presentar el contenido, recordar la selección de la visualización y permitir el funcionamiento y control de acceso del alojamiento. El código del sitio no incorpora una herramienta de analítica publicitaria ni un píxel de marketing configurado por la sociedad.",
-        "Una futura recepción de consultas comerciales podrá requerir datos de contacto y preferencias para responder lo solicitado. Ese tratamiento no está habilitado por los formularios actuales. Antes de activarlo se deberán informar las finalidades concretas, el responsable, los destinatarios y las opciones del titular.",
+        "La finalidad de los formularios de contacto es responder la solicitud y, en el caso de lotes, realizar una revisión inicial de la información proporcionada y contactar al oferente. El envío requiere autorizar este tratamiento; no implica consentimiento para publicidad ni constituye una reserva, una oferta vinculante o una aprobación del terreno. Si el servicio de correo no está habilitado o no confirma el envío, el sitio informa el problema y conserva los campos únicamente en la página abierta para que el visitante pueda reintentarlo o utilizar su aplicación de correo.",
         "El sitio no solicita datos de salud, biometría, orientación política o religiosa, información financiera ni documentos de identidad. Evite introducir datos de terceros sin una base legítima."
       ]
     ],
@@ -175,7 +175,7 @@
       "proveedores",
       "Alojamiento, recursos externos y enlaces",
       [
-        "El sitio se aloja mediante Sites. Las internas cargan tipografía desde Google Fonts y el home utiliza recursos de iconos de unpkg. La carga de esos recursos genera solicitudes a sus proveedores, que pueden atenderse fuera de Colombia. Sus condiciones y prácticas deben revisarse de acuerdo con el servicio utilizado.",
+        "El sitio se aloja mediante Sites. Las internas cargan tipografía desde Google Fonts y el home utiliza recursos de iconos de unpkg. Hablemos y la ficha de Pinares cargan mapas de Mapbox: el navegador comunica a este proveedor información técnica necesaria para mostrarlos; el sitio no solicita geolocalización del visitante ni envía a Mapbox los campos del formulario. Cuando el envío de consultas está habilitado, Resend procesa los mensajes para entregarlos al correo del equipo. Estas solicitudes pueden atenderse fuera de Colombia; deben revisarse las condiciones, encargos y garantías aplicables de cada proveedor.",
         "El enlace Powered by. dirige a MMS Capital; abrirlo lleva al sitio externo. El código de Collective no envía a ese destino los campos de los formularios de demostración. El navegador puede comunicar información técnica de la visita al cargar el destino.",
         "Cuando se contrate a un encargado para tratar datos por cuenta de la sociedad, se deberán establecer sus instrucciones, deberes de confidencialidad, seguridad y demás garantías. Las transferencias o transmisiones internacionales que se lleguen a realizar deben cumplir sus requisitos específicos. Esta política no es una autorización indiscriminada para compartir datos con terceros."
       ]
@@ -184,7 +184,7 @@
       "conservacion",
       "Conservación y seguridad",
       [
-        "Los registros bajo control de la sociedad deben conservarse durante el tiempo necesario para la finalidad informada y las obligaciones legales o contractuales aplicables; agotadas estas condiciones, procede su eliminación o anonimización cuando corresponda. No se fija una conservación indefinida para campañas. La sociedad no mantiene una base comercial generada por los formularios actuales.",
+        "Los registros bajo control de la sociedad deben conservarse durante el tiempo necesario para la finalidad informada y las obligaciones legales o contractuales aplicables; agotadas estas condiciones, procede su eliminación o anonimización cuando corresponda. No se fija una conservación indefinida para campañas. Los mensajes enviados por Hablemos o por el formulario de lotes se gestionan en el correo del equipo y en el servicio de entrega, sin crear automáticamente una base de campañas. Los datos introducidos no se guardan en el almacenamiento local del navegador.",
         "Las preferencias locales permanecen hasta su eliminación, sustitución o gestión por el navegador. La retención de registros técnicos de los proveedores se rige por las condiciones del servicio y el rol que desempeñen; no se promete su eliminación desde un control que el sitio no tiene.",
         "La protección exige medidas técnicas y organizativas proporcionales, acceso restringido, confidencialidad y atención de incidentes. No se garantiza una invulnerabilidad absoluta de Internet. Las obligaciones de informar incidentes a autoridades o personas afectadas se atenderán cuando resulten aplicables."
       ]

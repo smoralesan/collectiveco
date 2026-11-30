@@ -18,6 +18,7 @@ from mobile_availability import add_mobile_notice
 from bosque_content import render_bosque_gallery
 from metodo_content import render_metodo_article
 from philosophy import SECTIONS as PHILOSOPHY_SECTIONS, philosophy_hero, render_philosophy
+from contact_content import render_contact_article
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -30,13 +31,16 @@ def copy_asset(source,destination):
     shutil.copy2(source,destination)
 for p in (home/'recursos').iterdir():
     if p.is_file():copy_asset(p,assets/p.name)
-for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js']:copy_asset(base/name,assets/name)
+for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js','contact.css','contact.js','contact-atlas.js','project-map.js']:copy_asset(base/name,assets/name)
 (assets/'philosophy').mkdir(exist_ok=True)
 philosophy_assets=['philosophy.css','philosophy.js','gsap.min.js','ScrollTrigger.min.js','tuliv-quinta-paredes.jpg']
 for name in philosophy_assets:copy_asset(base/'philosophy'/name,assets/'philosophy'/name)
 for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg','mobile-availability.css','mobile-availability.js']:copy_asset(base.parent/'components'/name,assets/name)
 asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css','bosque.css','metodo.css','metodo.js']}
 asset_versions.update({'philosophy/'+name:hashlib.sha256((assets/'philosophy'/name).read_bytes()).hexdigest()[:12] for name in philosophy_assets})
+asset_versions.update({name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['contact.css','contact.js']})
+asset_versions['project-map.js']=hashlib.sha256((assets/'project-map.js').read_bytes()).hexdigest()[:12]
+asset_versions['contact-atlas.js']=hashlib.sha256((assets/'contact-atlas.js').read_bytes()).hexdigest()[:12]
 image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
 E=lambda value:html.escape(str(value),quote=True)
 def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
@@ -140,11 +144,19 @@ add('proyectos','Distintas formas<br>de <em>habitar.</em>',
  section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Mutum², Movec³ y Collective⁴ presentan una evolución de experiencia. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestra evolución</a>')
  ],group='Proyectos',image='maua',related=['proyectos/'+p[0] for p in projects])
 
+add('hablemos','Hablemos.<br><em>Empecemos por una idea.</em>',
+    'Un proyecto, una pregunta o una posibilidad. Queremos conocerte y conversar sobre lo que podemos construir juntos.',
+    [],group='Hablemos',image=None,related=['tengo-un-lote','proyectos'])
+add('tengo-un-lote','Tengo un lote.<br><em>Quiero desarrollar.</em>',
+    'Cada lugar tiene posibilidades propias. Cuéntanos sobre tu terreno para iniciar una conversación con el equipo de COLLECTIVE.',
+    [],group='Hablemos',image=None,related=['hablemos','metodo'])
+
 from legal_documents import legal_documents
 pages.extend(legal_documents())
 by_route={p['route']:p for p in pages}
 def build(page):
     legal=page.get('legal',False)
+    contact=page['route'] in ['hablemos','tengo-un-lote']
     route=page['route'];out=target/public_route(route)/'index.html';out.parent.mkdir(parents=True,exist_ok=True)
     rel=lambda path:posixpath.relpath(path,route)
     link=lambda dest:rel(href(dest))+('/' if href(dest).endswith('/') else '')
@@ -173,6 +185,11 @@ def build(page):
         details=(para(commercial['area_label'],'project-starting-area') if commercial.get('area_label') else '')+para(commercial['price_label'],'project-starting-price')
         hero_copy=hero_copy.removesuffix('</div>')+'<div class="project-commercial">'+details+'</div></div>'
     if route=='filosofia':hero_copy=philosophy_hero()
+    if contact:
+        hero_cls='hero contact-hero'
+        hero_copy='<div class="hero-copy"><span class="eyebrow">COLLECTIVE / HABLEMOS</span><h1>'+title+'</h1>'+para(intro,'hero-intro')+'</div>'
+        if route=='hablemos':
+            hero_copy=hero_copy.removesuffix('</div>')+'<nav class="cx-hero-actions" aria-label="Ir al contenido de Hablemos"><a href="#formulario">Escribir un mensaje</a><a href="#mapa">Explorar los proyectos</a></nav></div>'
     if presale:
         form=render_lead_form(project_name=project['name'],link=link)
         hero_copy='<div class="hero-layout">'+hero_copy+form+'</div>'
@@ -193,13 +210,19 @@ def build(page):
     if legal:scope='Documento inicial preparado para el funcionamiento descrito. Su aplicación requiere mantener los canales de atención y las prácticas efectivas alineados con este texto.'
     legal_tools='<div class="legal-tools"><span>Información legal · Colombia</span><button type="button" data-print-legal>Imprimir o guardar como PDF</button></div>' if legal else ''
     article_markup='<div class="article-wrap"><nav class="contents" aria-label="En esta página"><span>EN ESTA PÁGINA</span>'+toc+'</nav><article class="article">'+body+'</article></div>'
-    if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],{key:rel('media/'+image['name']+'.png')+'?v='+image['version'][:12] for key,image in PINARES_IMAGES.items()})
+    if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],{key:rel('media/'+image['name']+'.png')+'?v='+image['version'][:12] for key,image in PINARES_IMAGES.items()},rel('contacto/config'))
     if route=='metodo':article_markup=render_metodo_article(article_markup)
     if route=='filosofia':
         article_markup=render_philosophy(
             page['sections'],
             lambda key:asset_url('philosophy/tuliv-quinta-paredes.jpg') if key=='tuliv-quinta-paredes' else image_url(key),
             link)
+    if contact:
+        article_markup=render_contact_article(
+            'contact' if route=='hablemos' else 'land',
+            json.loads((base.parent/'components/navigation.json').read_text())['projects'],
+            link)
+        scope='No se realizan reservas ni se adquieren compromisos comerciales mediante estos formularios.'
     description=page.get('search_description',intro)
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
     if route=='proyectos/bosque':project_styles=f'<link rel="stylesheet" href="{E(asset_url("bosque.css"))}">'
@@ -210,6 +233,15 @@ def build(page):
     if route=='filosofia':
         project_styles=f'<link rel="stylesheet" href="{E(asset_url("philosophy/philosophy.css"))}">'
         page_scripts=''.join(f'<script src="{E(asset_url("philosophy/"+name))}" defer></script>' for name in ['gsap.min.js','ScrollTrigger.min.js','philosophy.js'])
+    if contact:
+        project_styles=f'<link rel="stylesheet" href="{E(asset_url("contact.css"))}">'
+        page_scripts=f'<script src="{E(asset_url("contact.js"))}" defer></script>'
+        if route=='hablemos':
+            project_styles+='<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css">'
+            page_scripts='<script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js" defer></script>'+f'<script src="{E(asset_url("contact-atlas.js"))}" defer></script>'+page_scripts
+    if route=='proyectos/pinares':
+        project_styles+='<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css">'
+        page_scripts='<script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js" defer></script>'+f'<script src="{E(asset_url("project-map.js"))}" defer></script>'
     form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''
     doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script>{page_scripts}</head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
     trail=[('', 'Inicio')]
@@ -220,6 +252,15 @@ def build(page):
     doc=doc.replace('</head>',search_head+breadcrumb_head(trail)+'</head>',1)
     doc=add_mobile_notice(doc,rel('assets')+'/')
     if route=='filosofia':doc=doc.replace('<body>','<body class="phi-page">',1)
+    if contact:
+        doc=doc.replace('<body>','<body class="contact-page'+(' land-page' if route=='tengo-un-lote' else '')+'">',1)
+        doc=doc.replace("connect-src 'none'; form-action 'none';","connect-src 'self'; form-action 'self';",1)
+    if route in ['hablemos','proyectos/pinares']:
+        doc=doc.replace("connect-src 'none';","connect-src 'self';",1)
+        doc=doc.replace("script-src 'self';","script-src 'self' https://api.mapbox.com;",1)
+        doc=doc.replace("style-src 'self' https://fonts.googleapis.com;","style-src 'self' https://fonts.googleapis.com https://api.mapbox.com; style-src-attr 'unsafe-inline';",1)
+        doc=doc.replace("img-src 'self' data:;","img-src 'self' data: blob: https://api.mapbox.com https://*.tiles.mapbox.com;",1)
+        doc=doc.replace("connect-src 'self';","connect-src 'self' https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com; worker-src 'self' blob:;",1)
     assert '__LINK:' not in doc
     out.write_text(doc,encoding='utf-8')
 for page in pages:build(page)
