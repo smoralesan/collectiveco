@@ -84,11 +84,10 @@
     <div class="cf-allies-head"><span class="cf-kicker">ALIADOS</span><h2 id="cf-allies-title">Aliados con los que <em>trabajamos.</em></h2><p>Arquitectura y operación que comparten nuestra manera de mirar.</p></div>
     <ul class="cf-allies-list">
       <li><figure><span class="cf-ally-mark cf-ally-planb"><img src="__ALLY_PLANB_LOGO__" alt="Plan:b Arquitectos" loading="lazy" decoding="async"></span><figcaption><span>Arquitectura</span>Plan:b Arquitectos</figcaption></figure></li>
-      <li><figure><span class="cf-ally-mark cf-ally-mgroup"><img src="__ALLY_MGROUP_LOGO__" alt="M+Group Arquitectos" loading="lazy" decoding="async"></span><figcaption><span>Arquitectura</span>M+Group Arquitectos</figcaption></figure></li>
       <li><figure><span class="cf-ally-mark cf-ally-ahead"><img src="__ALLY_AHEAD_LIGHT_LOGO__" alt="Ahead Operadores" loading="lazy" decoding="async"></span><figcaption><span>Operación</span>Ahead Operadores</figcaption></figure></li>
     </ul>
   </section>
-  <section class="cf-conversation cf-section" id="cf-conversation"><span class="cf-kicker">HABLEMOS DE TU PRÓXIMO PROYECTO</span><h2>¿Qué futuro merece<br><em>tu lugar?</em></h2><div><button type="button" data-inquiry="Propietario de tierra o activo">Tengo un terreno o activo<i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button type="button" data-inquiry="Inversionista">Quiero explorar una inversión<i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div></section>
+  <section class="cf-conversation cf-section" id="cf-conversation"><span class="cf-kicker">HABLEMOS DE TU PRÓXIMO PROYECTO</span><h2>¿Qué futuro merece<br><em>tu lugar?</em></h2><div><a href="tengo-un-lote/index.html#formulario" data-site-route="tengo-un-lote/index.html#formulario">Tengo un terreno o activo<i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a href="hablemos/index.html#formulario" data-site-route="hablemos/index.html#formulario">Quiero explorar una inversión<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></section>
   __SITE_FOOTER__
   <dialog class="cf-dialog" id="cf-project-dialog" aria-labelledby="cf-dialog-project-name"><button type="button" class="cf-dialog-close" data-close-dialog aria-label="Cerrar proyecto"><i data-lucide="x" aria-hidden="true"></i></button><div class="cf-dialog-hero"><img id="cf-dialog-project-image" alt=""><div><p id="cf-dialog-project-status"></p><h2 class="cf-project-font" id="cf-dialog-project-name"></h2></div></div><div class="cf-dialog-content"><p id="cf-dialog-project-copy"></p><div id="cf-dialog-units" hidden><h3>Unidades disponibles</h3><p>La disponibilidad, las tipologías y los precios se incorporarán con el inventario real del proyecto.</p></div><form id="cf-project-form" hidden><h3>Conoce el proyecto</h3><label>Nombre<input name="nombre" autocomplete="off" required></label><label>Correo electrónico<input name="correo" type="email" autocomplete="off" required></label><button type="submit">Solicitar información</button><p role="status">Formulario de demostración · no envía datos.</p></form></div></dialog>
   <dialog class="cf-dialog cf-text-dialog" id="cf-info-dialog" aria-labelledby="cf-info-title"><button type="button" class="cf-dialog-close" data-close-dialog aria-label="Cerrar información"><i data-lucide="x" aria-hidden="true"></i></button><span class="cf-kicker">COLLECTIVE</span><h2 id="cf-info-title"></h2><p id="cf-info-copy"></p><p class="cf-detail-note">Vista temporal para explorar el concepto.</p></dialog>
@@ -187,18 +186,17 @@
 #collective-home-combined .cf-allies{background:var(--cf-dark);color:var(--cf-on-dark);display:grid;grid-template-columns:1fr 2.1fr;gap:6%;align-items:end}
 #collective-home-combined .cf-allies .cf-kicker{color:#d7b99b}
 #collective-home-combined .cf-allies-head p{max-width:260px;font-size:13px;opacity:.78;margin-top:22px}
-#collective-home-combined .cf-allies-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(247,244,235,.22)}
+#collective-home-combined .cf-allies-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(247,244,235,.22)}
 #collective-home-combined .cf-allies-list li+li{border-left:1px solid rgba(247,244,235,.22)}
 #collective-home-combined .cf-allies figure{margin:0;padding:30px 22px 6px;display:flex;flex-direction:column;gap:24px;height:100%}
 #collective-home-combined .cf-ally-mark{display:flex;align-items:center;justify-content:center;height:128px}
 #collective-home-combined .cf-ally-mark img{display:block;width:auto;height:auto;max-width:100%;object-fit:contain;opacity:.9;transform:translateY(0)}
-#collective-home-combined .cf-ally-planb img{max-height:112px;box-shadow:0 0 0 1px rgba(247,244,235,.16)}
-#collective-home-combined .cf-ally-mgroup img{max-height:128px}
+#collective-home-combined .cf-ally-planb img{max-height:112px}
 #collective-home-combined .cf-ally-ahead img{max-height:46px;max-width:min(100%,200px)}
 #collective-home-combined .cf-allies figcaption{font-size:12px;letter-spacing:.02em;display:flex;flex-direction:column;gap:2px}
 #collective-home-combined .cf-allies figcaption span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d7b99b;opacity:.85}
 #collective-home-combined .cf-allies li:hover img{opacity:1;transform:translateY(-3px)}
-@media(max-width:700px){#collective-home-combined .cf-allies{grid-template-columns:1fr;gap:32px}#collective-home-combined .cf-allies-list{grid-template-columns:1fr}#collective-home-combined .cf-allies-list li+li{border-left:0;border-top:1px solid rgba(247,244,235,.22)}#collective-home-combined .cf-allies figure{flex-direction:row;align-items:center;justify-content:space-between;padding:22px 0}#collective-home-combined .cf-ally-mark{height:96px;width:55%;justify-content:flex-start}#collective-home-combined .cf-ally-planb img{max-height:88px}#collective-home-combined .cf-ally-mgroup img{max-height:96px}#collective-home-combined .cf-ally-ahead img{max-height:36px}#collective-home-combined .cf-allies figcaption{text-align:right}}
+@media(max-width:700px){#collective-home-combined .cf-allies{grid-template-columns:1fr;gap:32px}#collective-home-combined .cf-allies-list{grid-template-columns:1fr}#collective-home-combined .cf-allies-list li+li{border-left:0;border-top:1px solid rgba(247,244,235,.22)}#collective-home-combined .cf-allies figure{flex-direction:row;align-items:center;justify-content:space-between;padding:22px 0}#collective-home-combined .cf-ally-mark{height:96px;width:55%;justify-content:flex-start}#collective-home-combined .cf-ally-planb img{max-height:88px}#collective-home-combined .cf-ally-ahead img{max-height:36px}#collective-home-combined .cf-allies figcaption{text-align:right}}
 @media(prefers-reduced-motion:no-preference){#collective-home-combined .cf-ally-mark img{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}}
 @media(prefers-reduced-motion:no-preference){#collective-home-combined .cf-chapters button,#collective-home-combined .cf-sense-menu button{transition:background-color .18s,color .18s}}
 </style>
@@ -415,8 +413,8 @@ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetSta
 #collective-home-combined .cf-conversation{background:var(--cf-paper);display:grid;grid-template-columns:1fr 1fr;column-gap:8%;align-items:end}
 #collective-home-combined .cf-conversation>.cf-kicker{grid-column:1/-1}
 #collective-home-combined .cf-conversation>div{display:grid;gap:15px}
-#collective-home-combined .cf-conversation button{padding:14px 0;background:transparent;border:0;border-bottom:1px solid var(--cf-rule);color:var(--cf-ink);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:13px;min-height:44px;text-align:left}
-#collective-home-combined .cf-conversation button svg{width:19px;height:19px;flex-shrink:0}
+#collective-home-combined .cf-conversation a{padding:14px 0;background:transparent;border:0;border-bottom:1px solid var(--cf-rule);color:var(--cf-ink);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:13px;min-height:44px;text-align:left}
+#collective-home-combined .cf-conversation a svg{width:19px;height:19px;flex-shrink:0}
 
 
 
@@ -552,7 +550,6 @@ root.querySelectorAll('[data-open-project]').forEach(button=>button.addEventList
 root.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 root.querySelector('#cf-project-form').addEventListener('submit',event=>{event.preventDefault();event.currentTarget.querySelector('[role="status"]').textContent='Gracias. Esta demostración no envía ni almacena tus datos.';});
 function showInfo(title,copy){root.querySelector('#cf-info-title').textContent=title;root.querySelector('#cf-info-copy').textContent=copy;infoDialog.showModal();}
-root.querySelectorAll('[data-inquiry]').forEach(b=>b.addEventListener('click',()=>showInfo('Conversemos sobre tu oportunidad','Perfil: '+b.dataset.inquiry+'. El contacto con Collective se integrará con el canal comercial del sitio. Esta vista permite explorar la propuesta.')));
 function restore(value){const s=value?.modelContent??value;const index=slides.findIndex(p=>s?.ordenProyectos==='pinares-primero'&&p.name===s?.proyecto),target=index<0?0:index;if(root.dataset.projectName!==slides[target].name)select(target,false);scheduleSlide();}
 restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState)restore(event.detail.globals.widgetState);});
 if(globalThis.Tweak){const design={height:620};const tweak=new Tweak({container:hero,onChange:()=>{hero.style.height=design.height+'px';hero.style.minHeight=design.height+'px';}});tweak.addSlider(design,'height',{label:'Altura del hero de proyectos',min:620,max:820,step:20,unit:'px'});}

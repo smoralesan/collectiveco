@@ -1,4 +1,5 @@
 import json
+import html
 import re
 from pathlib import Path
 import unittest
@@ -8,6 +9,23 @@ DIST = ROOT / 'dist'
 
 
 class ContactPagesTests(unittest.TestCase):
+    def test_home_conversation_links_open_the_matching_forms_instead_of_demo_dialogs(self):
+        outer = (DIST / 'index.html').read_text()
+        inner = html.unescape(re.search(r'data-srcdoc="([^"]+)"', outer).group(1))
+        section = re.search(r'<section class="cf-conversation[^"]*"[^>]*>(.*?)</section>', inner).group(1)
+        expected = {
+            'Tengo un terreno o activo': 'tengo-un-lote/index.html#formulario',
+            'Quiero explorar una inversión': 'hablemos/index.html#formulario',
+        }
+        links = re.findall(r'<a href="([^"]+)" data-site-route="([^"]+)">([^<]+)', section)
+        self.assertEqual(len(links), 2)
+        for href, route, label in links:
+            self.assertEqual(href, expected[label])
+            self.assertEqual(route, href)
+            self.assertIn('id="formulario"', (DIST / href.split('#')[0]).read_text())
+        self.assertNotIn('<button', section)
+        self.assertNotIn('data-inquiry', inner)
+
     def test_new_pages_share_the_site_components_and_safe_form_contract(self):
         for route, kind in [('hablemos', 'contact'), ('tengo-un-lote', 'land')]:
             page = (DIST / route / 'index.html').read_text()

@@ -36,11 +36,11 @@ function fixture() {
 
 test('the home navigation bridge accepts Hablemos and Tengo un lote, including form anchors', () => {
   const f = fixture();
-  for (const route of ['hablemos/index.html', 'hablemos/index.html#formulario', 'tengo-un-lote/index.html']) {
+  for (const route of ['hablemos/index.html', 'hablemos/index.html#formulario', 'tengo-un-lote/index.html', 'tengo-un-lote/index.html#formulario']) {
     f.navigate(route);
     assert.equal(f.assigned.at(-1), 'https://example.org/' + route);
   }
-  assert.equal(f.assigned.length, 3);
+  assert.equal(f.assigned.length, 4);
 });
 test('every non-home primary navigation and footer link is accepted by the bridge', () => {
   const nav = JSON.parse(fs.readFileSync(path.join(root, 'source/components/navigation.json'), 'utf8'));

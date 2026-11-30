@@ -36,8 +36,7 @@ def main():
     ]:
         fragment = fragment.replace(token, home_image_url(name + '.jpg'))
     for token, filename in [
-        ('__ALLY_PLANB_LOGO__', 'aliado-planb-logo.webp'),
-        ('__ALLY_MGROUP_LOGO__', 'aliado-mgroup-logo.png'),
+        ('__ALLY_PLANB_LOGO__', 'aliado-planb-logo.svg'),
         ('__ALLY_AHEAD_LOGO__', 'aliado-ahead-logo.svg'),
         ('__ALLY_AHEAD_LIGHT_LOGO__', 'aliado-ahead-logo-blanco.svg'),
     ]:

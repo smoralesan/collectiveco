@@ -57,13 +57,15 @@ class HomeAlliesTests(unittest.TestCase):
         self.allies = AlliesParser()
         self.allies.feed(self.inner)
 
-    def test_home_includes_the_three_requested_allies_with_accessible_logos(self):
+    def test_home_includes_the_two_requested_allies_with_accessible_logos(self):
         self.assertEqual(len(self.allies.sections), 1)
         self.assertIn(self.allies.sections[0]['aria-labelledby'], self.allies.ids)
-        self.assertEqual(len(self.allies.images), 3)
+        self.assertEqual(len(self.allies.images), 2)
         text = ' '.join(self.allies.text).casefold()
-        for name in ['plan:b', 'm+group', 'ahead']:
+        for name in ['plan:b', 'ahead']:
             self.assertIn(name, text)
+        self.assertNotIn('m+group', self.inner.casefold())
+        self.assertNotIn('aliado-mgroup', self.inner.casefold())
         self.assertIn('operadores', text)
         for image in self.allies.images:
             self.assertTrue(image.get('alt'))
@@ -71,7 +73,7 @@ class HomeAlliesTests(unittest.TestCase):
         self.assertNotIn('__ALLY_', self.inner)
 
     def test_logos_are_served_as_versioned_files_without_modifying_original_bytes(self):
-        expected = {'aliado-planb-logo.webp', 'aliado-mgroup-logo.png'}
+        expected = {'aliado-planb-logo.svg'}
         actual = set()
         for image in self.allies.images:
             filename = Path(image['src'].split('?')[0].replace('{COLLECTIVE_ASSET_BASE}', '')).name
