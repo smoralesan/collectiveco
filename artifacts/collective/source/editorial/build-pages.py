@@ -155,7 +155,7 @@ def build(page):
         credits='Versión 1.0 · 29 de noviembre de 2026'
     intro=page['intro'];title=page['title'] if not project else E(page['title'])
     note=f'<a href="#era-{project["note"]}" aria-label="Crédito era {project["era"]}"><sup>{project["note"]}</sup></a>' if project and project['note'] else ''
-    hero_copy=f'<div class="hero-copy"><span class="eyebrow">{E(intro if project else "COLLECTIVE / "+page["group"])}{note}</span><h1'+(' class="project-name'+(' project-name-long' if len(page['title'])>8 else '')+'"' if project else '')+'>'+title+'</h1>'+(metadata_html(route) if project else '')+(para(intro,'hero-intro') if not project else '')+(para(credits,'image-credit') if not credits.startswith('Imagen conceptual') else '')+'</div>'
+    hero_copy=f'<div class="hero-copy"><span class="eyebrow">{E(intro if project else "COLLECTIVE / "+page["group"])}{note}</span><h1'+(' class="project-name'+(' project-name-long' if len(page['title'])>8 else ' project-name-medium' if len(page['title'])>7 else '')+'"' if project else '')+'>'+title+'</h1>'+(metadata_html(route) if project else '')+(para(intro,'hero-intro') if not project else '')+(para(credits,'image-credit') if not credits.startswith('Imagen conceptual') else '')+'</div>'
     if route=='proyectos/pinares':
         hero_copy=hero_copy.removesuffix('</div>')+pinares_hero()+'</div>'
     if presale:
