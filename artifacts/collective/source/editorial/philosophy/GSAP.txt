@@ -1,0 +1,5 @@
+GSAP 3.15.1 + ScrollTrigger
+Official npm package: https://registry.npmjs.org/gsap/-/gsap-3.15.1.tgz
+Publisher: GreenSock / GSAP
+License: Standard no-charge license, https://gsap.com/standard-license
+Copyright notices are retained in the distributed JavaScript files.

@@ -36,10 +36,13 @@ class Document(HTMLParser):
         self.crumbs = []
         self.in_title = self.in_schema = self.in_breadcrumbs = False
         self.script_text = ''
+        self.svg_depth = 0
         self.feed(content)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'svg':
+            self.svg_depth += 1
         if tag == 'img':
             self.images.append(attrs)
         if tag == 'a' and attrs.get('href'):
@@ -50,7 +53,7 @@ class Document(HTMLParser):
             self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv')))] = attrs.get('content')
         if tag == 'link':
             self.links.setdefault(attrs.get('rel'), []).append(attrs.get('href'))
-        if tag == 'title':
+        if tag == 'title' and not self.svg_depth:
             self.in_title = True
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
             self.in_schema = True
@@ -59,6 +62,8 @@ class Document(HTMLParser):
             self.in_breadcrumbs = True
 
     def handle_endtag(self, tag):
+        if tag == 'svg':
+            self.svg_depth -= 1
         if tag == 'title':
             self.in_title = False
         if tag == 'script' and self.in_schema:
@@ -126,6 +131,31 @@ class SearchMetadataTests(unittest.TestCase):
                 old = '/' + route + '-bogota-vivienda-turistica'
                 for suffix in ['', '/', '/index.html']:
                     self.assertEqual(redirects[old + suffix], '/' + public + '/')
+
+    def test_philosophy_import_keeps_its_chapters_and_shared_site_components(self):
+        from philosophy import SECTIONS
+        page = (DIST / 'filosofia/index.html').read_text()
+        self.assertIn('<body class="phi-page">', page)
+        self.assertIn('data-philosophy', page)
+        self.assertEqual(page.count('data-phi-chapter'), 5)
+        self.assertEqual(page.count('<details class="phi-depth">'), 5)
+        for section in SECTIONS:
+            self.assertIn('id="' + section['id'] + '"', page)
+            self.assertIn(section['body'], page)
+        for name in ['gsap.min.js', 'ScrollTrigger.min.js', 'philosophy.js', 'philosophy.css']:
+            self.assertIn('philosophy/' + name + '?v=', page)
+            self.assertTrue((DIST / 'assets/philosophy' / name).is_file())
+        self.assertIn('data-component="SiteFooter"', page)
+        self.assertIn('mobile-availability.js?v=', page)
+        self.assertIn("script-src 'self'", page)
+        self.assertNotIn('unsafe-inline', page)
+        self.assertIn('/maua-bogota-vivienda/', page)
+        self.assertIn('/savvy-bogota-vivienda/', page)
+        self.assertIn('/acento-bogota-vivienda/', page)
+        self.assertIn('Interpretación sonora', (DIST / 'assets/philosophy/philosophy.js').read_text())
+        for route in self.routes:
+            if route != 'filosofia':
+                self.assertNotIn('philosophy/philosophy.js', (DIST / route / 'index.html').read_text())
 
     def test_metadata_for_every_indexable_page(self):
         titles, descriptions = [], []

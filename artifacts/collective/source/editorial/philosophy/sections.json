@@ -1,0 +1,27 @@
+[
+  {
+    "id": "proposito",
+    "title": "El edificio es el soporte. La vida le da sentido.",
+    "body": "<p class=\"lead\">Ayudamos a propietarios de tierras, inversionistas y empresarios a transformar el potencial de sus activos y oportunidades inmobiliarias. Integramos estrategia, arquitectura y creatividad para buscar valor económico, humano, urbano y temporal.</p><p class=\"\">La rentabilidad hace posible sostener el desarrollo. La calidad de la experiencia, la pertinencia del producto y el cuidado del lugar orientan aquello que vale la pena construir.</p>"
+  },
+  {
+    "id": "ciudad",
+    "title": "Primero, habitar la ciudad.",
+    "body": "<h3>La ciudad como organismo vivo</h3><p class=\"\">Caminar, pedalear y usar el transporte permite leer encuentros, comercio, naturaleza y memorias. Cada proyecto entra en una historia compartida; la planta baja, el borde y el andén pueden dar continuidad a esa vida.</p><h3>Dignificar e integrar</h3><p class=\"\">Reconocer a quienes ya sostienen la vida del lugar. El caso fundador de la esquina plantea mejorar las condiciones de una actividad existente e integrarla al proyecto, procurando preservar su valor humano.</p><p class=\"\">La observación directa permite distinguir lo que ocurre de lo que interpretamos. Una caminata puede revelar dónde la gente permanece, qué recorridos elige y cómo conviven actividades distintas. Esas observaciones abren preguntas que deben contrastarse.</p>"
+  },
+  {
+    "id": "valor",
+    "title": "Valor para quien aporta, invierte y habita.",
+    "body": "<h3>Diseñar para quien habita</h3><p class=\"\">Comprador y habitante pueden ser personas distintas. Comprender por qué alguien querría vivir, trabajar, hospedarse o regresar orienta el producto. La propuesta busca relacionar esa experiencia con demanda, permanencia y valor a largo plazo.</p><p class=\"\">Para quien aporta tierra, la transformación puede preservar identidad y abrir posibilidades de legado. Para quien invierte, requiere una propuesta pertinente, riesgos comprendidos y operación viable. Para quien habita, importa la autonomía y la calidad de cada día. La búsqueda es que esas condiciones se refuercen.</p>"
+  },
+  {
+    "id": "habitar",
+    "title": "Diseñar posibilidades de vida.",
+    "body": "<p class=\"lead\">La función abre una posibilidad. El ritual le da significado. Una amenidad merece existir cuando sostiene una forma de vida y puede cuidarse. La emoción pertenece a quien lo habita.</p><h3>Amenidades con propósito</h3><p class=\"\">Una mesa, un jardín o un lugar de escucha cobran sentido cuando permiten un ritual probable. La elección considera a quién sirve, cómo se usa y qué operación, horarios y cuidado necesita. Los espacios comunes y el barrio pueden ampliar la vida cotidiana.</p><h3>Llegar, estar y regresar</h3><p class=\"\">La experiencia empieza al anticipar la llegada, atraviesa el umbral, permite descubrir y habitar, y puede convertirse en memoria. Los cambios de luz, sonido, aire y escala acompañan esa secuencia y preservan la libertad de compartir o retirarse.</p><h3>Generosidad y profundidad</h3><p class=\"\">Privacidad, almacenamiento, aire limpio y recorridos claros son formas de calidad que se descubren al vivir. La belleza y el cuidado se buscan dentro de cada presupuesto. La profundidad ofrece descubrimientos sucesivos con la hora, el uso y las estaciones.</p><p class=\"question\">¿A qué momento querría volver una persona?</p>"
+  },
+  {
+    "id": "identidad",
+    "title": "Una manera de mirar. Muchas expresiones.",
+    "body": "<p class=\"\">La identidad de Collective está en cómo descubre, reúne y decide. Cada territorio, programa y equipo de arquitectura puede darle una expresión particular. La coherencia se busca en la intención y en las decisiones, manteniendo la diversidad de autores y proyectos.</p>"
+  }
+]

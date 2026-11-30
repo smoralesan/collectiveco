@@ -17,6 +17,7 @@ from image_assets import cloud_image_url
 from mobile_availability import add_mobile_notice
 from bosque_content import render_bosque_gallery
 from metodo_content import render_metodo_article
+from philosophy import SECTIONS as PHILOSOPHY_SECTIONS, philosophy_hero, render_philosophy
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -30,8 +31,12 @@ def copy_asset(source,destination):
 for p in (home/'recursos').iterdir():
     if p.is_file():copy_asset(p,assets/p.name)
 for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js']:copy_asset(base/name,assets/name)
+(assets/'philosophy').mkdir(exist_ok=True)
+philosophy_assets=['philosophy.css','philosophy.js','gsap.min.js','ScrollTrigger.min.js','tuliv-quinta-paredes.jpg']
+for name in philosophy_assets:copy_asset(base/'philosophy'/name,assets/'philosophy'/name)
 for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg','mobile-availability.css','mobile-availability.js']:copy_asset(base.parent/'components'/name,assets/name)
 asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css','bosque.css','metodo.css','metodo.js']}
+asset_versions.update({'philosophy/'+name:hashlib.sha256((assets/'philosophy'/name).read_bytes()).hexdigest()[:12] for name in philosophy_assets})
 image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
 E=lambda value:html.escape(str(value),quote=True)
 def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
@@ -48,13 +53,8 @@ def ditems(key):return parts(model['depth'][key]['items'])
 def q(key):return para(model['depth'][key]['question'],'question')
 
 add('filosofia','Filosofía para<br>construir <em>vida.</em>',
-    'Desarrollar es descubrir un lugar, reunir voluntades y construir el soporte para vidas que todavía no conocemos.',[
- section('proposito','El edificio es el soporte. La vida le da sentido.',para('Ayudamos a propietarios de tierras, inversionistas y empresarios a transformar el potencial de sus activos y oportunidades inmobiliarias. Integramos estrategia, arquitectura y creatividad para buscar valor económico, humano, urbano y temporal.','lead')+para('La rentabilidad hace posible sostener el desarrollo. La calidad de la experiencia, la pertinencia del producto y el cuidado del lugar orientan aquello que vale la pena construir.')),
- section('ciudad','Primero, habitar la ciudad.',parts(model['depth']['discover']['items'][:2])+para('La observación directa permite distinguir lo que ocurre de lo que interpretamos. Una caminata puede revelar dónde la gente permanece, qué recorridos elige y cómo conviven actividades distintas. Esas observaciones abren preguntas que deben contrastarse.')),
- section('valor','Valor para quien aporta, invierte y habita.',parts(model['depth']['align']['items'][:1])+para('Para quien aporta tierra, la transformación puede preservar identidad y abrir posibilidades de legado. Para quien invierte, requiere una propuesta pertinente, riesgos comprendidos y operación viable. Para quien habita, importa la autonomía y la calidad de cada día. La búsqueda es que esas condiciones se refuercen.')),
- section('habitar','Diseñar posibilidades de vida.',para(model['chapters']['inhabit']['description'],'lead')+ditems('inhabit')+q('inhabit')),
- section('identidad','Una manera de mirar. Muchas expresiones.',para('La identidad de Collective está en cómo descubre, reúne y decide. Cada territorio, programa y equipo de arquitectura puede darle una expresión particular. La coherencia se busca en la intención y en las decisiones, manteniendo la diversidad de autores y proyectos.')),
- ],related=['metodo','experiencia','legado'])
+    'Desarrollar es descubrir un lugar, reunir voluntades y construir el soporte para vidas que todavía no conocemos.',
+    PHILOSOPHY_SECTIONS,related=['metodo','experiencia','legado'])
 
 criteria=[('Relación con el barrio','¿El proyecto se integra y aporta al barrio?'),('Regreso y refugio','¿La llegada y el interior invitan a volver y sentirse a gusto?'),('Distribución y vida cotidiana','¿Los espacios permiten vivir cómodamente, sin desperdiciar área?'),('Luz','¿La iluminación acompaña bien las actividades y el descanso?'),('Silencio y privacidad acústica','¿El espacio protege del ruido no deseado?'),('Naturaleza','¿Existe una relación cotidiana y útil con la naturaleza?'),('Encuentro y elección','¿Se puede compartir con otros sin sacrificar privacidad?'),('Producto y demanda','¿La propuesta responde a un usuario y una necesidad identificados?'),('Solidez económica','¿La factibilidad ofrece un resultado atractivo con supuestos prudentes?'),('Operación y mantenimiento','¿Será razonable operar y mantener lo que estamos proponiendo?'),('Gestión del riesgo','¿Los riesgos relevantes están identificados y bien tratados?'),('Aprendizaje aplicado','¿Estamos utilizando lo aprendido y registrando lo que cambia?')]
 fundamentals=[('Luz natural','Acompañar los ritmos del día y las actividades.'),('Vista significativa','Una relación con cielo, patio, vegetación o paisaje.'),('Escala humana y proporción','Dimensiones relacionadas con el cuerpo y el uso.'),('Funcionalidad cotidiana','Distribuciones, mobiliario y recorridos que funcionan.'),('Relación con la ciudad','Aportar también a quien nunca entrará al edificio.')]
@@ -172,6 +172,7 @@ def build(page):
         commercial=project_info(route)
         details=(para(commercial['area_label'],'project-starting-area') if commercial.get('area_label') else '')+para(commercial['price_label'],'project-starting-price')
         hero_copy=hero_copy.removesuffix('</div>')+'<div class="project-commercial">'+details+'</div></div>'
+    if route=='filosofia':hero_copy=philosophy_hero()
     if presale:
         form=render_lead_form(project_name=project['name'],link=link)
         hero_copy='<div class="hero-layout">'+hero_copy+form+'</div>'
@@ -194,6 +195,11 @@ def build(page):
     article_markup='<div class="article-wrap"><nav class="contents" aria-label="En esta página"><span>EN ESTA PÁGINA</span>'+toc+'</nav><article class="article">'+body+'</article></div>'
     if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],{key:rel('media/'+image['name']+'.png')+'?v='+image['version'][:12] for key,image in PINARES_IMAGES.items()})
     if route=='metodo':article_markup=render_metodo_article(article_markup)
+    if route=='filosofia':
+        article_markup=render_philosophy(
+            page['sections'],
+            lambda key:asset_url('philosophy/tuliv-quinta-paredes.jpg') if key=='tuliv-quinta-paredes' else image_url(key),
+            link)
     description=page.get('search_description',intro)
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
     if route=='proyectos/bosque':project_styles=f'<link rel="stylesheet" href="{E(asset_url("bosque.css"))}">'
@@ -201,6 +207,9 @@ def build(page):
     if route=='metodo':
         project_styles=f'<link rel="stylesheet" href="{E(asset_url("metodo.css"))}">'
         page_scripts=f'<script src="{E(asset_url("metodo.js"))}" defer></script>'
+    if route=='filosofia':
+        project_styles=f'<link rel="stylesheet" href="{E(asset_url("philosophy/philosophy.css"))}">'
+        page_scripts=''.join(f'<script src="{E(asset_url("philosophy/"+name))}" defer></script>' for name in ['gsap.min.js','ScrollTrigger.min.js','philosophy.js'])
     form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''
     doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script>{page_scripts}</head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
     trail=[('', 'Inicio')]
@@ -210,6 +219,7 @@ def build(page):
                               description,image=page['image'],image_alt=credits if page['image'] else None)
     doc=doc.replace('</head>',search_head+breadcrumb_head(trail)+'</head>',1)
     doc=add_mobile_notice(doc,rel('assets')+'/')
+    if route=='filosofia':doc=doc.replace('<body>','<body class="phi-page">',1)
     assert '__LINK:' not in doc
     out.write_text(doc,encoding='utf-8')
 for page in pages:build(page)
