@@ -7,7 +7,7 @@ Sitio original importado desde el ZIP del usuario. No modificar el diseño, las 
 - `npm start` o `pnpm start` desde la raíz inicia el servidor original de COLLECTIVE.
 - El servicio administrado `artifacts/collective: web` inicia `node server.mjs` mediante el script `dev`.
 - El sitio y sus fuentes editables están en `artifacts/collective/`. Se sirve únicamente `dist/`.
-- La publicación estática utiliza directamente el `dist/` original, sin regenerar ni transformar los HTML.
+- La publicación utiliza `node artifacts/collective/server.mjs` para servir `dist/` y aplicar las redirecciones HTTP 301. No sustituirlo por un servidor estático sin soporte equivalente para redirecciones.
 - Para regenerar intencionalmente tras editar fuentes: `pnpm --filter @workspace/collective run regenerate` (Python 3).
 - Los formularios originales son demostraciones locales: no envían ni guardan datos.
 
@@ -37,11 +37,11 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Las URLs públicas de los proyectos deben seguir el formato nombre-ciudad-tipo, sin tildes y con guiones; conservar las rutas anteriores con redirecciones permanentes.
 
 ## Gotchas
 

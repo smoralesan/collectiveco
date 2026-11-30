@@ -9,7 +9,7 @@ Versión del 29 de noviembre de 2026. Incluye la última versión del home y 22 
 3. Pulsa Run. El comando es `npm start` (equivale a `node server.mjs`).
 4. Abre Preview. El servidor escucha en `0.0.0.0:5000` y respeta `PORT` si la plataforma lo define.
 
-El sitio ya viene generado dentro de dist/. Para publicar desde Replit, usa el mismo comando `npm start`. Si la plataforma solicita carpeta estática, es `dist`.
+El sitio ya viene generado dentro de dist/. Para publicar desde Replit, la configuración del sitio ejecuta `node artifacts/collective/server.mjs` desde la raíz del workspace. El servidor publica únicamente `dist/` y aplica las redirecciones permanentes de las rutas anteriores. No usar publicación puramente estática sin un soporte equivalente para redirecciones HTTP 301.
 
 ## Editar y regenerar
 
@@ -23,7 +23,13 @@ El sitio ya viene generado dentro de dist/. Para publicar desde Replit, usa el m
 - Legales: `source/editorial/legal-profile.json` y `legal-content.json`.
 - Imágenes y fuente de proyectos: `source/home-actual/recursos/`.
 
-Después de cambiar las fuentes ejecuta `npm run build` (requiere Python 3); luego recarga Preview. Edita las fuentes, porque regenerar reemplaza los HTML y assets de dist/.
+Después de cambiar las fuentes ejecuta `pnpm --filter @workspace/collective run regenerate` (requiere Python 3); luego recarga Preview. Edita las fuentes, porque regenerar reemplaza los HTML y assets de dist/. El comando `build` comprueba el servidor sin volver a generar el diseño.
+
+## URLs de proyectos
+
+Las rutas públicas usan `/proyectos/nombre-ciudad-tipo/`, por ejemplo `/proyectos/magnolio-bogota-residencial/`. Se generan a partir del catálogo confirmado en `source/components/navigation.json`. Los identificadores internos del contenido se conservan para no romper referencias; `project_routes.py` resuelve sus rutas públicas.
+
+Al regenerar se actualizan los enlaces del sitio, canonical, Open Graph, breadcrumbs, sitemap y `redirects.json`. Las rutas cortas anteriores y la antigua ruta de Patio responden con HTTP 301 directo al proyecto actual, conservando los parámetros de consulta.
 
 ## Contenido incluido
 

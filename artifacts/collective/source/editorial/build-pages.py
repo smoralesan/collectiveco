@@ -12,6 +12,7 @@ from lead_form import render_lead_form
 from pinares_content import MODEL as PINARES, pinares_sections, pinares_hero, render_pinares_story
 from project_metadata import metadata_html,project_info
 from search_metadata import metadata_head,breadcrumb_head,canonical_url,write_discovery
+from project_routes import public_route,write_redirects,legacy_project_routes
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -33,7 +34,7 @@ def plain(value):return re.sub('<[^>]*>',' ',value).replace('  ',' ').strip()
 def para(text,cls=''):return f'<p class="{cls}">{E(text)}</p>'
 def parts(items):return ''.join('<h3>'+E(title)+'</h3>'+para(text) for title,text in items)
 def section(key,title,body):return {'id':key,'title':title,'body':body}
-def href(route):return route.rstrip('/')+'/index.html' if route else 'index.html'
+def href(route):return public_route(route)+'/' if public_route(route)!=route else route.rstrip('/')+'/index.html' if route else 'index.html'
 sense_routes={'light':'luz-y-materia','sound':'sonido-y-silencio','water':'agua-y-clima','nature':'paisaje-y-ecologia','art':'arte-y-orientacion'}
 sense_titles={'light':'Luz y materia','sound':'Sonido y silencio','water':'Agua y clima','nature':'Paisaje y ecología','art':'Arte y orientación'}
 pages=[]
@@ -136,9 +137,9 @@ pages.extend(legal_documents())
 by_route={p['route']:p for p in pages}
 def build(page):
     legal=page.get('legal',False)
-    route=page['route'];out=target/route/'index.html';out.parent.mkdir(parents=True,exist_ok=True)
+    route=page['route'];out=target/public_route(route)/'index.html';out.parent.mkdir(parents=True,exist_ok=True)
     rel=lambda path:posixpath.relpath(path,route)
-    link=lambda dest:rel(href(dest))
+    link=lambda dest:rel(href(dest))+('/' if href(dest).endswith('/') else '')
     image_url=lambda key:rel('assets/'+key+'.jpg')+'?v='+image_versions[key]
     asset_url=lambda name:rel('assets/'+name)+'?v='+asset_versions[name]
     a=lambda dest,label,cls='':f'<a class="{cls}" href="{E(link(dest))}">{E(label)}</a>'
@@ -193,7 +194,15 @@ for page in pages:build(page)
 # Preserve links shared before the project was named Pinares.
 legacy=target/'proyectos/patio/index.html'
 legacy.parent.mkdir(parents=True,exist_ok=True)
-legacy.write_text("<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; base-uri 'none'; form-action 'none'\"><meta http-equiv='refresh' content='0;url=../pinares/'><link rel='canonical' href='"+canonical_url('proyectos/pinares')+"'><title>Pinares | COLLECTIVE Developers</title></head><body><a href='../pinares/'>Ver Pinares en Pereira</a></body></html>",encoding='utf-8')
-(target/'paginas.json').write_text(json.dumps([{'ruta':href(p['route']),'titulo':plain(p['title']),'secciones':[s['id'] for s in p['sections']]} for p in pages],ensure_ascii=False,indent=2)+'\n')
+legacy.write_text("<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; base-uri 'none'; form-action 'none'\"><meta http-equiv='refresh' content='0;url=../"+public_route('proyectos/pinares').split('/')[-1]+"/'><link rel='canonical' href='"+canonical_url('proyectos/pinares')+"'><title>Pinares | COLLECTIVE Developers</title></head><body><a href='../"+public_route('proyectos/pinares').split('/')[-1]+"/'>Ver Pinares en Pereira</a></body></html>",encoding='utf-8')
+(target/'paginas.json').write_text(json.dumps([{'ruta':public_route(p['route'])+'/index.html','titulo':plain(p['title']),'secciones':[s['id'] for s in p['sections']]} for p in pages],ensure_ascii=False,indent=2)+'\n')
 print(f'{len(pages)} páginas internas reales generadas en {target}')
 write_discovery(target,pages,plain)
+write_redirects(target)
+# Old project pages are never served as duplicate content. Keep small fallback
+# documents for portable static exports; the Node server issues HTTP 301 first.
+for old,new in legacy_project_routes().items():
+    destination=canonical_url(new)
+    alias=target/old/'index.html'
+    alias.parent.mkdir(parents=True,exist_ok=True)
+    alias.write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+E(destination)+'"><meta http-equiv="refresh" content="0;url=/'+E(new)+'/"><title>Proyecto trasladado | COLLECTIVE Developers</title></head><body><a href="/'+E(new)+'/">Ver proyecto</a></body></html>',encoding='utf-8')

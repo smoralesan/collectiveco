@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'source/components'))
 sys.path.insert(0, str(ROOT / 'source/editorial'))
 from search_metadata import ORIGIN, canonical_url, HOME_DESCRIPTION
 from pinares_content import MODEL as PINARES
+from project_routes import public_route, project_routes, legacy_project_routes, slugify
 
 
 class Document(HTMLParser):
@@ -28,6 +29,8 @@ class Document(HTMLParser):
         self.links = {}
         self.title = ''
         self.schema = []
+        self.anchors = []
+        self.embedded = None
         self.crumbs = []
         self.in_title = self.in_schema = self.in_breadcrumbs = False
         self.script_text = ''
@@ -35,6 +38,10 @@ class Document(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'a' and attrs.get('href'):
+            self.anchors.append(attrs['href'])
+        if tag == 'iframe' and attrs.get('data-srcdoc'):
+            self.embedded = attrs['data-srcdoc']
         if tag == 'meta':
             self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv')))] = attrs.get('content')
         if tag == 'link':
@@ -69,7 +76,7 @@ class SearchMetadataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.routes = [''] + [
-            entry['ruta'].removesuffix('/index.html')
+            entry['ruta'].removesuffix('/index.html').rstrip('/')
             for entry in json.loads((DIST / 'paginas.json').read_text())
         ]
         cls.docs = {
@@ -126,7 +133,7 @@ class SearchMetadataTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'source/components/navigation.json').read_text())['projects']
         for project in catalog:
             route = project['route']
-            description = self.docs[route].meta['description']
+            description = self.docs[public_route(route)].meta['description']
             with self.subTest(route=route):
                 if route == 'proyectos/pinares':
                     self.assertEqual(description, PINARES['description'])
@@ -140,6 +147,57 @@ class SearchMetadataTests(unittest.TestCase):
                     self.assertIn('Entregado en 2019', description)
                 if route == 'proyectos/savvy':
                     self.assertIn('Entregado en 2017', description)
+
+    def test_slug_format_and_internal_project_links(self):
+        catalog = json.loads((ROOT / 'source/components/navigation.json').read_text())['projects']
+        for project in catalog:
+            expected = 'proyectos/' + '-'.join(
+                slugify(project[key]) for key in ['name', 'city', 'project_type'])
+            self.assertEqual(public_route(project['route']), expected)
+        documents = dict(self.docs)
+        documents[''] = Document(self.docs[''].embedded)
+        destinations = {'/' + route + '/' for route in project_routes().values()}
+        old_paths = {'/' + route for route in project_routes()}
+        for route, doc in documents.items():
+            base = ORIGIN + '/' + (route + '/' if route else '')
+            for anchor in doc.anchors:
+                link = urlsplit(urljoin(base, anchor))
+                if link.netloc != urlsplit(ORIGIN).netloc:
+                    continue
+                self.assertNotIn(link.path.removesuffix('/index.html').rstrip('/'), old_paths)
+                if link.path.startswith('/proyectos/') and link.path not in ['/proyectos/', '/proyectos/index.html']:
+                    self.assertIn(link.path, destinations)
+                target = DIST / link.path.lstrip('/')
+                if link.path.endswith('/'):
+                    target /= 'index.html'
+                self.assertTrue(target.is_file(), (route, anchor))
+
+    def test_home_bridge_and_carousel_use_new_routes(self):
+        document = (DIST / 'index.html').read_text()
+        embedded = self.docs[''].embedded
+        self.assertIsNotNone(embedded)
+        import re
+        urls = json.loads(re.search(r'const projectUrls=(\{[^;]+\});', embedded)[1])
+        allowed = re.search(r'const allowed=new Set\(\[([^]]+)\]\)', document)[1]
+        for old, new in project_routes().items():
+            self.assertEqual(urls[old.split('/')[-1]], new + '/')
+            self.assertIn("'" + new + "/'", allowed)
+            self.assertNotIn(old + '/index.html', document)
+        self.assertIn('const route=projectUrls[projectRoutes[selected]]', embedded)
+        self.assertIn('navigateSite(projectUrls[projectRoutes[selected]])', embedded)
+
+    def test_magnolio_is_residential(self):
+        route = public_route('proyectos/magnolio')
+        self.assertEqual(route, 'proyectos/magnolio-bogota-residencial')
+        doc = self.docs[route]
+        self.assertIn('Residencial', doc.meta['description'])
+        self.assertNotIn('Turística', doc.meta['description'])
+        page = (DIST / route / 'index.html').read_text()
+        self.assertIn('Bogotá | Residencial', page)
+        old_route = 'proyectos/magnolio-bogota-vivienda-turistica'
+        self.assertNotIn(old_route, (DIST / 'sitemap.xml').read_text())
+        self.assertEqual(legacy_project_routes()[old_route], route)
+        self.assertNotIn('Bogotá | Vivienda Turística', page.split('<nav class="breadcrumbs"')[0].split('<div class="hero-copy">')[-1])
 
     def test_discovery_files(self):
         namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -196,7 +254,7 @@ class StaticServerTests(unittest.TestCase):
             connection.close()
 
     def test_every_page_and_index_redirect(self):
-        routes = [''] + [entry['ruta'].removesuffix('/index.html') for entry in
+        routes = [''] + [entry['ruta'].removesuffix('/index.html').rstrip('/') for entry in
                          json.loads((DIST / 'paginas.json').read_text())]
         for route in routes:
             path = '/' + (route + '/' if route else '')
@@ -222,6 +280,18 @@ class StaticServerTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertTrue(headers['Content-Type'].startswith(content_type))
                 self.assertTrue(body)
+
+    def test_project_legacy_urls_redirect_directly_and_preserve_query(self):
+        aliases = legacy_project_routes()
+        for old, new in aliases.items():
+            for suffix in ['', '/', '/index.html']:
+                for method in ['GET', 'HEAD']:
+                    with self.subTest(old=old, suffix=suffix, method=method):
+                        status, headers, body = self.request('/' + old + suffix + '?utm_source=old', method)
+                        self.assertEqual(status, 301)
+                        self.assertEqual(headers['Location'], '/' + new + '/?utm_source=old')
+                        self.assertFalse(body)
+            self.assertEqual(self.request('/' + new + '/')[0], 200)
 
 
 if __name__ == '__main__':

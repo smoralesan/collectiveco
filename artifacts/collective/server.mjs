@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
-import { createReadStream } from 'node:fs';
+import { createReadStream, readFileSync } from 'node:fs';
 import { stat, realpath } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
+const redirects = JSON.parse(readFileSync(resolve(root, 'redirects.json'), 'utf8'));
 const port = Number(process.env.PORT || 5000);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT inválido');
 const types = {
@@ -33,6 +34,10 @@ const server = createServer(async (req, res) => {
     const path = decodeURIComponent(url.pathname);
     if (path.includes('\0') || path.includes('\\') || path.split('/').some(part => part.startsWith('.'))) {
       reply(404, 'Página no encontrada'); return;
+    }
+    if (Object.hasOwn(redirects, path)) {
+      res.writeHead(301, { Location: redirects[path] + url.search });
+      res.end(); return;
     }
     let file = resolve(root, '.' + path);
     if (!inside(file)) { reply(404, 'Página no encontrada'); return; }

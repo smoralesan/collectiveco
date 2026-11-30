@@ -96,7 +96,7 @@
     ]
   },
   {
-    "ruta": "proyectos/bosque/index.html",
+    "ruta": "proyectos/bosque-tenjo-club-residencial/index.html",
     "titulo": "Bosque",
     "secciones": [
       "propuesta",
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "ruta": "proyectos/pinares/index.html",
+    "ruta": "proyectos/pinares-pereira-vivienda-turistica/index.html",
     "titulo": "Pinares",
     "secciones": [
       "proyecto",
@@ -116,7 +116,7 @@
     ]
   },
   {
-    "ruta": "proyectos/maua/index.html",
+    "ruta": "proyectos/maua-bogota-vivienda-turistica/index.html",
     "titulo": "Maua",
     "secciones": [
       "proyecto",
@@ -124,7 +124,7 @@
     ]
   },
   {
-    "ruta": "proyectos/savvy/index.html",
+    "ruta": "proyectos/savvy-bogota-vivienda-turistica/index.html",
     "titulo": "SAVVY",
     "secciones": [
       "proyecto",
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "ruta": "proyectos/acento/index.html",
+    "ruta": "proyectos/acento-bogota-vivienda-turistica/index.html",
     "titulo": "Acento",
     "secciones": [
       "proyecto",
@@ -140,7 +140,7 @@
     ]
   },
   {
-    "ruta": "proyectos/tuliv-el-polo/index.html",
+    "ruta": "proyectos/tuliv-el-polo-bogota-vivienda-turistica/index.html",
     "titulo": "Tuliv el Polo",
     "secciones": [
       "proyecto",
@@ -148,7 +148,7 @@
     ]
   },
   {
-    "ruta": "proyectos/magnolio/index.html",
+    "ruta": "proyectos/magnolio-bogota-residencial/index.html",
     "titulo": "Magnolio",
     "secciones": [
       "proyecto",
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "ruta": "proyectos/tuliv-quinta-paredes/index.html",
+    "ruta": "proyectos/tuliv-quinta-paredes-bogota-vivienda-turistica/index.html",
     "titulo": "Tuliv Quinta Paredes",
     "secciones": [
       "proyecto",
@@ -164,7 +164,7 @@
     ]
   },
   {
-    "ruta": "proyectos/tuliv-historico/index.html",
+    "ruta": "proyectos/tuliv-historico-bogota-vivienda-turistica/index.html",
     "titulo": "Tuliv Histórico",
     "secciones": [
       "proyecto",
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "ruta": "proyectos/tuliv-castellana/index.html",
+    "ruta": "proyectos/tuliv-castellana-bogota-vivienda-turistica/index.html",
     "titulo": "Tuliv Castellana",
     "secciones": [
       "proyecto",

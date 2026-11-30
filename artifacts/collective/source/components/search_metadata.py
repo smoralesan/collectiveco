@@ -4,6 +4,7 @@ import json
 import shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from project_routes import public_route
 
 # Verified against the deployment configuration, not the private preview host.
 ORIGIN = 'https://collective-developers.replit.app'
@@ -16,6 +17,7 @@ HOME_DESCRIPTION = (
 
 
 def canonical_url(route=''):
+    route = public_route(route)
     return ORIGIN + '/' + (route.strip('/') + '/' if route.strip('/') else '')
 
 

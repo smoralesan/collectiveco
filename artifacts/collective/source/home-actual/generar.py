@@ -20,7 +20,8 @@ def main():
     from collective_header import compile_home
     from collective_footer import compile_footer
     from search_metadata import metadata_head, HOME_TITLE, HOME_DESCRIPTION
-    fragment = compile_footer(compile_home((base / 'plantilla.html').read_text(encoding='utf-8')))
+    from project_routes import project_links
+    fragment = project_links(compile_footer(compile_home((base / 'plantilla.html').read_text(encoding='utf-8'))))
     for token, name in [
         ('__HERO_IMAGE__', 'maua'),
         ('__SAVVY_IMAGE__', 'savvy'),
@@ -38,6 +39,7 @@ def main():
         raise ValueError('El fragmento supera el límite del visor de conversación.')
     inner = (base / 'documento-interno.html').read_text(encoding='utf-8')
     outer = (base / 'envoltura.html').read_text(encoding='utf-8')
+    outer = project_links(outer)
     # The favicon is a served brand asset, not an embedded data URL.
     outer = outer.replace('img-src blob:', "img-src 'self' blob:")
     outer = outer.replace('__SEO_HEAD__', metadata_head(

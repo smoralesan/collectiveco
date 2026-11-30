@@ -2,6 +2,7 @@
 from pathlib import Path
 from functools import lru_cache
 import json,html
+from project_routes import project_routes
 BASE=Path(__file__).resolve().parent
 @lru_cache(maxsize=1)
 def catalog():return {p['route']:p for p in json.loads((BASE/'navigation.json').read_text())['projects']}
@@ -13,6 +14,8 @@ def metadata_html(route,cls='project-location-type',tag='p'):
     E=lambda x:html.escape(x,quote=True)
     return '<'+tag+' class="'+E(cls)+'" data-project-metadata="'+E(route)+'">'+E(metadata_text(route))+'</'+tag+'>'
 def compile_home_metadata(fragment):
+    urls={route.split('/')[-1]:public+'/' for route,public in project_routes().items()}
+    fragment=fragment.replace('__PROJECT_URLS_JSON__',json.dumps(urls,ensure_ascii=False))
     for route,project in catalog().items():
         key=route.split('/')[-1].upper().replace('-','_')
         fragment=fragment.replace('__PROJECT_META_'+key+'__',html.escape(metadata_text(route))).replace('__PROJECT_PRICE_'+key+'__',html.escape(project.get('price_label','')))

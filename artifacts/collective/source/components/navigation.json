@@ -108,9 +108,10 @@
       "name": "Magnolio",
       "image": "magnolio",
       "route": "proyectos/magnolio",
+      "legacy_routes": ["proyectos/magnolio-bogota-vivienda-turistica"],
       "status": "Era Movec³",
       "city": "Bogotá",
-      "project_type": "Vivienda Turística",
+      "project_type": "Residencial",
       "group": "history",
       "menu_status": "Trayectoria",
       "era_number": 3
