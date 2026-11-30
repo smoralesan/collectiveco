@@ -158,7 +158,7 @@ for slug,name,status,year,era,note,image in projects:
     pages[-1]['search_description']=PINARES['description'] if slug=='pinares' else summary
 add('proyectos','Distintas formas<br>de <em>habitar.</em>',
     'Diez proyectos: seis entregados, dos en construcción y dos en preventas. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.',[
- section('seleccion','Una selección del portafolio.',para('Explora los ocho proyectos de trayectoria: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana, con sus respectivos créditos de origen. Bosque se encuentra en preventas en Tenjo. Pinares se encuentra en preventas en Pereira.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
+ section('seleccion','Una selección del portafolio.',para('Encuentra tu próxima forma de habitar. Descubre Bosque, un Wellness Club en Tenjo, y Pinares, vivienda turística en Pereira, ambos en preventas. Conoce también los proyectos que dan origen a nuestra experiencia: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
  section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Mutum² y Movec³ forman parte de nuestros orígenes. Collective⁴ representa el presente. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestros orígenes</a>')
  ],group='Proyectos',image='maua',related=['proyectos/'+p[0] for p in projects])
 
