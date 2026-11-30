@@ -19,6 +19,7 @@ def main():
     sys.path.insert(0, str(components))
     from collective_header import compile_home
     from collective_footer import compile_footer
+    from search_metadata import metadata_head, HOME_TITLE, HOME_DESCRIPTION
     fragment = compile_footer(compile_home((base / 'plantilla.html').read_text(encoding='utf-8')))
     for token, name in [
         ('__HERO_IMAGE__', 'maua'),
@@ -37,6 +38,10 @@ def main():
         raise ValueError('El fragmento supera el límite del visor de conversación.')
     inner = (base / 'documento-interno.html').read_text(encoding='utf-8')
     outer = (base / 'envoltura.html').read_text(encoding='utf-8')
+    # The favicon is a served brand asset, not an embedded data URL.
+    outer = outer.replace('img-src blob:', "img-src 'self' blob:")
+    outer = outer.replace('__SEO_HEAD__', metadata_head(
+        '', HOME_TITLE, HOME_DESCRIPTION, include_document_metadata=True))
     if inner.count('__FRAGMENTO__') != 1 or outer.count('__DOCUMENTO_INTERNO__') != 1:
         raise ValueError('Las envolturas de exportación no son válidas.')
     document = outer.replace('__DOCUMENTO_INTERNO__', html.escape(inner.replace('__FRAGMENTO__', fragment), quote=True))

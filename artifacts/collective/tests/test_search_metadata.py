@@ -1,0 +1,228 @@
+"""Regression checks for the generated static site and its HTTP server."""
+import http.client
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import time
+import unittest
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / 'dist'
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / 'source/components'))
+sys.path.insert(0, str(ROOT / 'source/editorial'))
+from search_metadata import ORIGIN, canonical_url, HOME_DESCRIPTION
+from pinares_content import MODEL as PINARES
+
+
+class Document(HTMLParser):
+    def __init__(self, content):
+        super().__init__()
+        self.meta = {}
+        self.links = {}
+        self.title = ''
+        self.schema = []
+        self.crumbs = []
+        self.in_title = self.in_schema = self.in_breadcrumbs = False
+        self.script_text = ''
+        self.feed(content)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'meta':
+            self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv')))] = attrs.get('content')
+        if tag == 'link':
+            self.links.setdefault(attrs.get('rel'), []).append(attrs.get('href'))
+        if tag == 'title':
+            self.in_title = True
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self.in_schema = True
+            self.script_text = ''
+        if tag == 'nav' and attrs.get('class') == 'breadcrumbs':
+            self.in_breadcrumbs = True
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+        if tag == 'script' and self.in_schema:
+            self.schema.append(json.loads(self.script_text))
+            self.in_schema = False
+        if tag == 'nav':
+            self.in_breadcrumbs = False
+
+    def handle_data(self, text):
+        if self.in_title:
+            self.title += text
+        if self.in_schema:
+            self.script_text += text
+        if self.in_breadcrumbs and text.strip() and text.strip() != '/':
+            self.crumbs.append(text.strip())
+
+
+class SearchMetadataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.routes = [''] + [
+            entry['ruta'].removesuffix('/index.html')
+            for entry in json.loads((DIST / 'paginas.json').read_text())
+        ]
+        cls.docs = {
+            route: Document((DIST / route / 'index.html').read_text())
+            for route in cls.routes
+        }
+
+    def test_metadata_for_every_indexable_page(self):
+        titles, descriptions = [], []
+        for route, doc in self.docs.items():
+            with self.subTest(route=route):
+                self.assertTrue(doc.title)
+                self.assertTrue(doc.meta['description'])
+                titles.append(doc.title)
+                descriptions.append(doc.meta['description'])
+                self.assertEqual(doc.links['canonical'], [canonical_url(route)])
+                self.assertEqual(doc.links['icon'], ['/favicon.svg'])
+                self.assertEqual(doc.meta['og:title'], doc.title)
+                self.assertEqual(doc.meta['og:description'], doc.meta['description'])
+                self.assertEqual(doc.meta['og:url'], canonical_url(route))
+                self.assertEqual(doc.meta['og:type'], 'website')
+                self.assertEqual(doc.meta['og:site_name'], 'COLLECTIVE Developers')
+                self.assertEqual(doc.meta['twitter:card'], 'summary_large_image')
+                for field in ['title', 'description', 'image']:
+                    self.assertEqual(doc.meta['twitter:' + field], doc.meta['og:' + field])
+                image = urlsplit(doc.meta['og:image'])
+                self.assertEqual(image.scheme + '://' + image.netloc, ORIGIN)
+                image_file = DIST / image.path.lstrip('/')
+                self.assertTrue(image_file.is_file())
+                self.assertTrue(image_file.read_bytes().startswith(b'\xff\xd8'))
+                self.assertIn("img-src 'self'", doc.meta['Content-Security-Policy'])
+        self.assertEqual(len(titles), len(set(titles)))
+        self.assertEqual(len(descriptions), len(set(descriptions)))
+        self.assertNotIn('Home actual', self.docs[''].title)
+        self.assertEqual(self.docs[''].meta['description'], HOME_DESCRIPTION)
+
+    def test_breadcrumbs_match_visible_trails(self):
+        for route, doc in self.docs.items():
+            if not route:
+                continue
+            with self.subTest(route=route):
+                self.assertEqual(len(doc.schema), 1)
+                schema = doc.schema[0]
+                self.assertEqual(schema['@context'], 'https://schema.org')
+                self.assertEqual(schema['@type'], 'BreadcrumbList')
+                entries = schema['itemListElement']
+                self.assertEqual([entry['name'] for entry in entries], doc.crumbs)
+                self.assertEqual([entry['position'] for entry in entries], list(range(1, len(entries) + 1)))
+                expected = ['', 'experiencia', route] if route.startswith('experiencia/') else ['', route]
+                self.assertEqual([entry['item'] for entry in entries], [canonical_url(r) for r in expected])
+                self.assertTrue(all(entry['@type'] == 'ListItem' for entry in entries))
+
+    def test_project_summaries_use_confirmed_facts(self):
+        catalog = json.loads((ROOT / 'source/components/navigation.json').read_text())['projects']
+        for project in catalog:
+            route = project['route']
+            description = self.docs[route].meta['description']
+            with self.subTest(route=route):
+                if route == 'proyectos/pinares':
+                    self.assertEqual(description, PINARES['description'])
+                    continue
+                for key in ['name', 'city', 'project_type']:
+                    self.assertIn(project[key], description)
+                self.assertNotEqual(description, 'PREVENTAS')
+                if route == 'proyectos/bosque':
+                    self.assertIn('En preventas', description)
+                if route in ['proyectos/maua', 'proyectos/acento']:
+                    self.assertIn('Entregado en 2019', description)
+                if route == 'proyectos/savvy':
+                    self.assertIn('Entregado en 2017', description)
+
+    def test_discovery_files(self):
+        namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        sitemap = ET.parse(DIST / 'sitemap.xml')
+        locations = [element.text for element in sitemap.findall('s:url/s:loc', namespace)]
+        self.assertEqual(set(locations), {canonical_url(route) for route in self.routes})
+        self.assertEqual(len(locations), len(self.routes))
+        robots = (DIST / 'robots.txt').read_text()
+        self.assertIn('User-agent: *\nAllow: /', robots)
+        self.assertIn('Sitemap: ' + ORIGIN + '/sitemap.xml', robots)
+        llms = (DIST / 'llms.txt').read_text()
+        for url in locations:
+            self.assertIn('](' + url + ')', llms)
+        self.assertNotIn('proyectos/patio/', llms)
+        self.assertEqual((DIST / 'favicon.svg').read_bytes(), (ROOT / 'public/favicon.svg').read_bytes())
+        ET.parse(DIST / 'favicon.svg')
+        legacy = Document((DIST / 'proyectos/patio/index.html').read_text())
+        self.assertEqual(legacy.links['canonical'], [canonical_url('proyectos/pinares')])
+
+
+class StaticServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', 0))
+            cls.port = sock.getsockname()[1]
+        cls.process = subprocess.Popen(
+            ['node', 'server.mjs'], cwd=ROOT,
+            env={**os.environ, 'PORT': str(cls.port)},
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        cls.addClassCleanup(cls.stop_server)
+        for _ in range(100):
+            try:
+                with socket.create_connection(('127.0.0.1', cls.port), timeout=.1):
+                    return
+            except OSError:
+                if cls.process.poll() is not None:
+                    raise RuntimeError(cls.process.stderr.read().decode())
+                time.sleep(.05)
+        raise RuntimeError('Static server did not start')
+
+    @classmethod
+    def stop_server(cls):
+        cls.process.terminate()
+        cls.process.communicate(timeout=5)
+
+    def request(self, path, method='GET'):
+        connection = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
+        try:
+            connection.request(method, path)
+            response = connection.getresponse()
+            return response.status, dict(response.getheaders()), response.read()
+        finally:
+            connection.close()
+
+    def test_every_page_and_index_redirect(self):
+        routes = [''] + [entry['ruta'].removesuffix('/index.html') for entry in
+                         json.loads((DIST / 'paginas.json').read_text())]
+        for route in routes:
+            path = '/' + (route + '/' if route else '')
+            with self.subTest(path=path):
+                self.assertEqual(self.request(path)[0], 200)
+                for method in ['GET', 'HEAD']:
+                    status, headers, body = self.request(path + 'index.html?source=test', method)
+                    self.assertEqual(status, 308)
+                    self.assertEqual(headers['Location'], path + '?source=test')
+                    self.assertFalse(body)
+                if route:
+                    self.assertEqual(self.request(path.rstrip('/'))[0], 308)
+        self.assertEqual(self.request('/nonexistent/index.html')[0], 404)
+
+    def test_served_discovery_and_social_assets(self):
+        for path, content_type in [
+            ('/sitemap.xml', 'application/xml'), ('/robots.txt', 'text/plain'),
+            ('/llms.txt', 'text/plain'), ('/favicon.svg', 'image/svg+xml'),
+            ('/assets/maua.jpg', 'image/jpeg'), ('/assets/bosque.jpg', 'image/jpeg'),
+        ]:
+            with self.subTest(path=path):
+                status, headers, body = self.request(path)
+                self.assertEqual(status, 200)
+                self.assertTrue(headers['Content-Type'].startswith(content_type))
+                self.assertTrue(body)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

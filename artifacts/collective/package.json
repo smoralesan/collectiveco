@@ -6,9 +6,10 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "build": "node --check server.mjs",
+    "build": "pnpm run regenerate && node --check server.mjs",
     "regenerate": "python3 source/home-actual/generar.py",
     "serve": "node server.mjs",
+    "test:seo": "python3 tests/test_search_metadata.py",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

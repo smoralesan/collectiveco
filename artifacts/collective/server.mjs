@@ -13,7 +13,8 @@ const types = {
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon',
-  '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8'
+  '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
 };
 const inside = path => path === root || path.startsWith(root + sep);
 
@@ -43,6 +44,10 @@ const server = createServer(async (req, res) => {
       file = resolve(file, 'index.html'); info = await stat(file);
     }
     if (!info.isFile() || !inside(await realpath(file))) { reply(404, 'Página no encontrada'); return; }
+    if (path.endsWith('/index.html')) {
+      res.writeHead(308, { Location: url.pathname.slice(0, url.pathname.lastIndexOf('/') + 1) + url.search });
+      res.end(); return;
+    }
     res.writeHead(200, {
       'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream',
       'Content-Length': info.size,

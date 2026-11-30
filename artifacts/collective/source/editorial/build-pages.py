@@ -11,6 +11,7 @@ from collective_footer import render_footer
 from lead_form import render_lead_form
 from pinares_content import MODEL as PINARES, pinares_sections, pinares_hero, render_pinares_story
 from project_metadata import metadata_html,project_info
+from search_metadata import metadata_head,breadcrumb_head,canonical_url,write_discovery
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
 home=base.parent/'home-actual'
 if not home.exists():home=base.parent
@@ -116,6 +117,14 @@ for slug,name,status,year,era,note,image in projects:
         sections=[section('propuesta','Un proyecto en construcción.',para('Pinares es un proyecto en construcción en Pereira.','lead')+para('Pinares se presenta en Pereira como Vivienda Turística. El arquitecto, las áreas, los precios, el avance y la fecha de entrega se incorporarán con información confirmada.')),
                   section('unidades-disponibles','Unidades disponibles.','<div class="availability">'+para('El inventario real del proyecto aún no se ha incorporado.','lead')+para('Aquí se consultarán tipologías, áreas, estado de cada unidad, planos y condiciones comerciales cuando se disponga de información confirmada. La disponibilidad y los precios se publicarán cuando estén confirmados.')+'</div>')]
     add('proyectos/'+slug,name,status,sections,group='Proyectos',image=image,project={'slug':slug,'name':name,'status':status,'note':note,'era':era},related=['proyectos',*['proyectos/'+p[0] for p in projects if p[0]!=slug][:2]])
+    info=project_info('proyectos/'+slug)
+    facts=[name]
+    if info.get('project_type'):facts.append(info['project_type'])
+    if info.get('city'):facts.append('en '+info['city'])
+    summary=' · '.join(facts)+'. '
+    summary+=f'Entregado en {year}. ' if year else 'En preventas. ' if status=='PREVENTAS' else ''
+    summary+=f'Conoce este proyecto de la era {era} y sus créditos de trayectoria.' if era else 'Consulta la propuesta y la información confirmada del proyecto.'
+    pages[-1]['search_description']=PINARES['description'] if slug=='pinares' else summary
 add('proyectos','Distintas formas<br>de <em>habitar.</em>',
     'Ocho proyectos desarrollados y dos en desarrollo. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.',[
  section('seleccion','Una selección del portafolio.',para('Explora los ocho proyectos de trayectoria: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana, con sus respectivos créditos de era. Bosque se encuentra en preventas en Tenjo. Pinares se encuentra en preventas en Pereira.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
@@ -168,16 +177,23 @@ def build(page):
     legal_tools='<div class="legal-tools"><span>Información legal · Colombia</span><button type="button" data-print-legal>Imprimir o guardar como PDF</button></div>' if legal else ''
     article_markup='<div class="article-wrap"><nav class="contents" aria-label="En esta página"><span>EN ESTA PÁGINA</span>'+toc+'</nav><article class="article">'+body+'</article></div>'
     if route=='proyectos/pinares':article_markup=render_pinares_story(page['sections'],image_url('patio'))
-    description=PINARES['description'] if route=='proyectos/pinares' else intro
+    description=page.get('search_description',intro)
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
     form_styles=f'<link rel="stylesheet" href="{E(asset_url("lead-form.css"))}">' if presale else ''
     doc=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(description)}"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>{E(plain(page['title']))} | COLLECTIVE Developers</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"><link rel="stylesheet" href="{E(asset_url('internal.css'))}"><link rel="stylesheet" href="{E(asset_url('header.css'))}"><link rel="stylesheet" href="{E(asset_url('footer.css'))}">{form_styles}{project_styles}<script src="{E(asset_url('footer.js'))}" defer></script><script src="{E(asset_url('header.js'))}" defer></script><script src="{E(asset_url('internal.js'))}" defer></script></head><body><section class="{hero_cls}" aria-label="Presentación">{hero_image}{site_header}{hero_copy}</section><nav class="breadcrumbs" aria-label="Ubicación">{a('','Inicio')}<span>/</span>{a('experiencia','Experiencia')+'<span>/</span>' if route.startswith('experiencia/') else ''}<span aria-current="page">{E(plain(page['title']))}</span></nav><main>{legal_tools}{article_markup}<section class="related"><h2>Sigue explorando.</h2><div class="related-grid">{related}</div></section><p class="scope">{E(scope)}</p></main>{footer}</body></html>'''
+    trail=[('', 'Inicio')]
+    if route.startswith('experiencia/'):trail.append(('experiencia','Experiencia'))
+    trail.append((route,plain(page['title'])))
+    search_head=metadata_head(route,plain(page['title'])+' | COLLECTIVE Developers',
+                              description,image=page['image'],image_alt=credits if page['image'] else None)
+    doc=doc.replace('</head>',search_head+breadcrumb_head(trail)+'</head>',1)
     assert '__LINK:' not in doc
     out.write_text(doc,encoding='utf-8')
 for page in pages:build(page)
 # Preserve links shared before the project was named Pinares.
 legacy=target/'proyectos/patio/index.html'
 legacy.parent.mkdir(parents=True,exist_ok=True)
-legacy.write_text("<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; base-uri 'none'; form-action 'none'\"><meta http-equiv='refresh' content='0;url=../pinares/'><link rel='canonical' href='../pinares/'><title>Pinares | COLLECTIVE Developers</title></head><body><a href='../pinares/'>Ver Pinares en Pereira</a></body></html>",encoding='utf-8')
+legacy.write_text("<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; base-uri 'none'; form-action 'none'\"><meta http-equiv='refresh' content='0;url=../pinares/'><link rel='canonical' href='"+canonical_url('proyectos/pinares')+"'><title>Pinares | COLLECTIVE Developers</title></head><body><a href='../pinares/'>Ver Pinares en Pereira</a></body></html>",encoding='utf-8')
 (target/'paginas.json').write_text(json.dumps([{'ruta':href(p['route']),'titulo':plain(p['title']),'secciones':[s['id'] for s in p['sections']]} for p in pages],ensure_ascii=False,indent=2)+'\n')
 print(f'{len(pages)} páginas internas reales generadas en {target}')
+write_discovery(target,pages,plain)
