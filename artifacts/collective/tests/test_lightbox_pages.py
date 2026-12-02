@@ -24,7 +24,7 @@ class LightboxPagesTests(unittest.TestCase):
             self.assertNotIn('image-lightbox.css', page)
         page = (DIST / 'proyectos/bosque-tenjo-wellness-club/index.html').read_text()
         self.assertEqual(page.count('<figure'), 5)
-        self.assertIn('mobile-availability.js', page)
+        self.assertNotIn('mobile-availability.js', page)
 
 
 if __name__ == '__main__':

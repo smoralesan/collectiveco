@@ -29,10 +29,10 @@ class ContactPagesTests(unittest.TestCase):
     def test_new_pages_share_the_site_components_and_safe_form_contract(self):
         for route, kind in [('hablemos', 'contact'), ('tengo-un-lote', 'land')]:
             page = (DIST / route / 'index.html').read_text()
-            self.assertEqual(page.count('<h1>'), 1)  # The separate temporary mobile notice has its own labelled heading.
+            self.assertEqual(page.count('<h1>'), 1)
             self.assertIn('data-component="SiteHeader"', page)
             self.assertIn('data-component="SiteFooter"', page)
-            self.assertIn('mobile-availability.js', page)
+            self.assertNotIn('mobile-availability.js', page)
             self.assertIn(f'data-contact-page="{kind}"', page)
             self.assertIn('method="post" action="../contacto/enviar"', page)
             self.assertIn('contact.js?v=', page)

@@ -51,7 +51,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## User preferences
 
-- Aviso móvil temporal: no mostrar el sitio en celulares antes del 5 de diciembre de 2026 a las 00:00, hora de Colombia (UTC−5). En computador debe seguir disponible; el aviso se retira automáticamente al llegar esa fecha.
+- El sitio debe estar disponible en celulares y computadores, sin bloqueo móvil temporal. El usuario pidió retirar el bloqueo.
 
 - Las URLs públicas de los proyectos deben seguir el formato nombre-ciudad-tipo, sin tildes y con guiones; conservar las rutas anteriores con redirecciones permanentes.
 - El carrusel del hero debe mostrar Pinares primero y cambiar de proyecto automáticamente cada 10 segundos.

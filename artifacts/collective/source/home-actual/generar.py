@@ -23,7 +23,6 @@ def main():
     from search_metadata import metadata_head, HOME_TITLE, HOME_DESCRIPTION
     from project_routes import project_links
     from image_assets import home_image_url
-    from mobile_availability import add_mobile_notice
     fragment = project_links(compile_footer(compile_home((base / 'plantilla.html').read_text(encoding='utf-8'))))
     pinares = json.loads((base.parent / 'editorial/pinares.json').read_text(encoding='utf-8'))
     fragment = fragment.replace('__PINARES_AREAS__', html.escape(pinares['hero_areas']))
@@ -54,7 +53,6 @@ def main():
     outer = outer.replace('img-src blob:', "img-src 'self' blob:")
     outer = outer.replace('__SEO_HEAD__', metadata_head(
         '', HOME_TITLE, HOME_DESCRIPTION, include_document_metadata=True))
-    outer = add_mobile_notice(outer, 'assets/')
     if inner.count('__FRAGMENTO__') != 1 or outer.count('__DOCUMENTO_INTERNO__') != 1:
         raise ValueError('Las envolturas de exportación no son válidas.')
     document = outer.replace('__DOCUMENTO_INTERNO__', html.escape(inner.replace('__FRAGMENTO__', fragment), quote=True))

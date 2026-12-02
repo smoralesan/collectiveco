@@ -14,7 +14,6 @@ from project_metadata import metadata_html,project_info
 from search_metadata import metadata_head,breadcrumb_head,canonical_url,write_discovery
 from project_routes import public_route,write_redirects,legacy_project_routes
 from image_assets import cloud_image_url
-from mobile_availability import add_mobile_notice
 from bosque_content import render_bosque_gallery
 from metodo_content import render_metodo_article
 from legado_content import render_legado_article
@@ -38,7 +37,7 @@ for name in ['portfolio-hero.css','portfolio-hero.js','portfolio-cards.css']:cop
 (assets/'philosophy').mkdir(exist_ok=True)
 philosophy_assets=['philosophy.css','philosophy.js','gsap.min.js','ScrollTrigger.min.js','tuliv-quinta-paredes.jpg']
 for name in philosophy_assets:copy_asset(base/'philosophy'/name,assets/'philosophy'/name)
-for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg','mobile-availability.css','mobile-availability.js']:copy_asset(base.parent/'components'/name,assets/name)
+for name in ['header.css','header.js','footer.css','footer.js','lead-form.css','logo-mmscapital-footer.svg']:copy_asset(base.parent/'components'/name,assets/name)
 asset_versions={name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['internal.css','internal.js','header.css','header.js','footer.css','footer.js','lead-form.css','pinares.css','bosque.css','metodo.css','metodo.js']}
 asset_versions.update({'philosophy/'+name:hashlib.sha256((assets/'philosophy'/name).read_bytes()).hexdigest()[:12] for name in philosophy_assets})
 asset_versions.update({name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['contact.css','contact.js']})
@@ -287,7 +286,6 @@ def build(page):
     search_head=metadata_head(route,plain(page['title'])+' | COLLECTIVE Developers',
                               description,image=page['image'],image_alt=credits if page['image'] else None)
     doc=doc.replace('</head>',search_head+breadcrumb_head(trail)+'</head>',1)
-    doc=add_mobile_notice(doc,rel('assets')+'/')
     if route=='filosofia':doc=doc.replace('<body>','<body class="phi-page">',1)
     if contact:
         doc=doc.replace('<body>','<body class="contact-page'+(' land-page' if route=='tengo-un-lote' else '')+'">',1)

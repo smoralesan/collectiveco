@@ -38,10 +38,10 @@ class LegadoIconsTests(unittest.TestCase):
             self.assertIn(f'<a href="#{key}"><svg', page)
         self.assertTrue(all(i['aria-hidden'] == 'true' and i['focusable'] == 'false' for i in icons))
 
-    def test_icon_styles_are_only_loaded_on_legado_and_mobile_notice_remains(self):
+    def test_icon_styles_are_only_loaded_on_legado_without_mobile_blocking(self):
         page = (DIST / 'legado/index.html').read_text()
         self.assertIn('legado.css?v=', page)
-        self.assertIn('mobile-availability.js?v=', page)
+        self.assertNotIn('mobile-availability.js', page)
         for file in DIST.rglob('index.html'):
             if file.parent != DIST / 'legado':
                 self.assertNotIn('legado.css?v=', file.read_text())

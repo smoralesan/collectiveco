@@ -146,7 +146,7 @@ class SearchMetadataTests(unittest.TestCase):
             self.assertIn('philosophy/' + name + '?v=', page)
             self.assertTrue((DIST / 'assets/philosophy' / name).is_file())
         self.assertIn('data-component="SiteFooter"', page)
-        self.assertIn('mobile-availability.js?v=', page)
+        self.assertNotIn('mobile-availability.js', page)
         self.assertIn("script-src 'self'", page)
         self.assertNotIn('unsafe-inline', page)
         self.assertIn('/maua-bogota-vivienda/', page)
@@ -440,40 +440,17 @@ assert.equal(cancelled,scheduled);
         listing = (DIST / 'proyectos/index.html').read_text()
         self.assertIn('../' + image_path, listing)
 
-    def test_mobile_notice_is_on_every_page_and_expires_in_colombia(self):
+    def test_every_page_is_available_without_the_temporary_mobile_block(self):
         for route in self.routes:
             document = (DIST / route / 'index.html').read_text()
             with self.subTest(route=route):
-                self.assertIn('<html data-mobile-restricted ', document)
-                self.assertEqual(document.count('id="collective-mobile-notice"'), 1)
-                self.assertIn('mobile-availability.css?v=', document)
-                self.assertIn('mobile-availability.js?v=', document)
-                self.assertIn('la maqueta solo puede ser visualizada en computador', document)
-                self.assertNotIn('Estamos preparando la experiencia móvil.', document)
-                self.assertIn("script-src 'self'", document)
-                self.assertIn("style-src 'self'", document)
-        css = (DIST / 'assets/mobile-availability.css').read_text()
-        self.assertIn('@media(max-width:700px),(max-height:500px) and (pointer:coarse)', css)
-        self.assertIn('body>:not(#collective-mobile-notice){display:none!important}', css)
-        script = """
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const release=Date.parse('2026-12-05T05:00:00Z');
-let now=release-1,blocked,callback,delay,scheduled=0;
-const events={};
-vm.runInNewContext(fs.readFileSync('dist/assets/mobile-availability.js','utf8'),{
- Date:{parse:Date.parse,now:()=>now},
- document:{documentElement:{toggleAttribute:(name,value)=>{assert.equal(name,'data-mobile-restricted');blocked=value;}},
-   addEventListener:(event,fn)=>events[event]=fn},
- window:{addEventListener:(event,fn)=>events[event]=fn},
- clearTimeout:()=>{},
- setTimeout:(fn,ms)=>{callback=fn;delay=ms;scheduled++;return scheduled;}
-});
-assert.equal(blocked,true);assert.equal(delay,1);
-now=release;callback();assert.equal(blocked,false);assert.equal(scheduled,1);
-now=release+86400000;events.pageshow();assert.equal(blocked,false);
-now=release-86400000;events.visibilitychange();assert.equal(blocked,true);assert.equal(delay,86400000);
-"""
-        subprocess.run(['node', '-e', script], cwd=ROOT, check=True, capture_output=True, text=True)
+                self.assertNotIn('data-mobile-restricted', document)
+                self.assertNotIn('id="collective-mobile-notice"', document)
+                self.assertNotIn('mobile-availability.css', document)
+                self.assertNotIn('mobile-availability.js', document)
+                self.assertNotIn('la maqueta solo puede ser visualizada en computador', document)
+        for name in ['mobile-availability.css', 'mobile-availability.js']:
+            self.assertFalse((DIST / 'assets' / name).exists())
 
     def test_magnolio_is_residential(self):
         route = public_route('proyectos/magnolio')
