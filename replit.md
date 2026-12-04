@@ -55,7 +55,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 - El sitio debe estar disponible en celulares y computadores, sin bloqueo móvil temporal. El usuario pidió retirar el bloqueo.
 
 - Las URLs públicas de los proyectos deben seguir el formato nombre-ciudad-tipo, sin tildes y con guiones; conservar las rutas anteriores con redirecciones permanentes.
-- El carrusel del hero debe mostrar Pinares primero y cambiar de proyecto automáticamente cada 10 segundos.
+- El carrusel del hero principal debe mostrar Pinares primero, Tuliv Histórico segundo y cambiar de proyecto automáticamente cada 10 segundos.
 
 ## Gotchas
 

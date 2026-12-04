@@ -31,6 +31,7 @@ def main():
         ('__SAVVY_IMAGE__', 'savvy'),
         ('__BOSQUE_IMAGE__', 'bosque-home'),
         ('__PATIO_IMAGE__', 'patio'),
+        ('__TULIV_HISTORICO_IMAGE__', 'tuliv-historico'),
         ('__ACENTO_MENU_IMAGE__', 'acento-menu'),
     ]:
         fragment = fragment.replace(token, home_image_url(name + '.jpg'))

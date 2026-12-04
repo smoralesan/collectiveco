@@ -24,8 +24,10 @@ def compile_home_metadata(fragment):
         slide={'name':'Maua' if slug=='maua' else p['name'],'status':p.get('menu_status',p['status']).upper(),'price':p.get('price_label','')}
         if p.get('era_number',4)<4:
             slide['note']=p['era_number']
-            year=next(part.strip() for part in p['status'].split('·') if part.strip().isdigit())
-            slide['status']=f'ENTREGADO EN {year} · ORIGEN EQUANIME'
+            year=next((part.strip() for part in p['status'].split('·') if part.strip().isdigit()),'')
+            slide['origin']=p['status'].split('·')[-1].strip().rstrip('¹²³⁴')
+            lifecycle=f'ENTREGADO EN {year}' if year else slide['status']
+            slide['status']=lifecycle+' · ORIGEN '+slide['origin'].upper()
         slides.append(slide)
     fragment=fragment.replace('__HOME_PROJECT_ROUTES_JSON__',json.dumps(order,ensure_ascii=False))
     fragment=fragment.replace('__HOME_SLIDES_JSON__',json.dumps(slides,ensure_ascii=False))

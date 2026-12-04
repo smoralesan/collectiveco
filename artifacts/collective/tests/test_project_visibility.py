@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'source/editorial'))
 from project_visibility import is_visible, visible_projects, home_order
 from collective_header import compile_home
 from bosque_content import render_bosque_gallery
-from image_assets import PROJECT_IMAGES, cloud_image_url
+from image_assets import PROJECT_IMAGES, cloud_image_url, home_image_url
 from project_metadata import project_info
 
 
@@ -27,7 +27,7 @@ class ProjectVisibilityTests(unittest.TestCase):
                 self.assertNotRegex(file.read_text(), re.compile(r'\bbosque\b', re.I))
         self.assertEqual(len(visible_projects()), 9)
         self.assertFalse(is_visible('proyectos/bosque'))
-        self.assertEqual(home_order(), ['pinares','maua','savvy'])
+        self.assertEqual(home_order(), ['pinares','tuliv-historico','maua','savvy'])
 
     def test_catalog_gallery_coordinates_and_original_assets_remain_available_for_restoration(self):
         project = project_info('proyectos/bosque')
@@ -50,11 +50,11 @@ class ProjectVisibilityTests(unittest.TestCase):
         with patch('project_visibility.HIDDEN_PROJECTS', frozenset()):
             restored = compile_home(source)
         self.assertNotIn('Conocer Bosque', hidden)
-        self.assertEqual(len(re.findall(r'data-project-image="\d+"', hidden)), 3)
+        self.assertEqual(len(re.findall(r'data-project-image="\d+"', hidden)), 4)
         self.assertIn('Conocer Bosque', restored)
         self.assertIn('data-icon="spa"', restored)
         self.assertIn('Wellness Club', restored)
-        self.assertEqual(len(re.findall(r'data-project-image="\d+"', restored)), 4)
+        self.assertEqual(len(re.findall(r'data-project-image="\d+"', restored)), 5)
         self.assertIn('Dos proyectos.', restored)
 
     def test_home_controls_and_thumbnails_use_contiguous_published_indices(self):
@@ -63,11 +63,17 @@ class ProjectVisibilityTests(unittest.TestCase):
         routes = json.loads(re.search(r'const projectRoutes=([^;]+);', inner)[1])
         slides = json.loads(re.search(r'const slides=([^;]+);', inner)[1])
         for attribute in ['data-project-image','data-select-project']:
-            self.assertEqual(re.findall(attribute+r'="(\d+)"', inner), ['0','1','2'])
+            self.assertEqual(re.findall(attribute+r'="(\d+)"', inner), ['0','1','2','3'])
         self.assertTrue(all(int(index) < len(routes) for index in re.findall(r'data-project-thumb="(\d+)"', inner)))
         self.assertEqual(len(routes), len(slides))
-        self.assertEqual([s['name'] for s in slides], ['Pinares','Maua','SAVVY'])
-        self.assertIn('01 / 03', inner)
+        self.assertEqual([s['name'] for s in slides], ['Pinares','Tuliv Histórico','Maua','SAVVY'])
+        self.assertEqual(routes[1], 'tuliv-historico')
+        self.assertEqual(slides[1]['status'], 'EN CONSTRUCCIÓN · ORIGEN MUTUM')
+        self.assertEqual(slides[1]['note'], 2)
+        self.assertEqual(slides[1]['origin'], 'Mutum')
+        image = re.search(r'<img[^>]*data-project-image="1"[^>]*>', inner)[0]
+        self.assertIn(home_image_url('tuliv-historico.jpg'), image)
+        self.assertIn('01 / 04', inner)
         self.assertIn('selected=(index+slides.length)%slides.length', inner)
         self.assertIn('selected<slides.length-1', inner)
         self.assertNotIn('selected<3', inner)
@@ -78,22 +84,28 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=fs.readFileSync(0,'utf8');
 const data=name=>JSON.parse(html.match(new RegExp('const '+name+'=([^;]+);'))[1]);
 const node=()=>({dataset:{},attrs:{},classList:{toggle(name,on){this[name]=on;}},
- setAttribute(name,value){this.attrs[name]=value;},replaceChildren(){},append(){}});
-const elements={},images=Array.from({length:3},node),markers=Array.from({length:3},(_,i)=>Object.assign(node(),{dataset:{selectProject:String(i)}}));
+ setAttribute(name,value){this.attrs[name]=value;},replaceChildren(...items){this.children=items;},append(...items){(this.children||=[]).push(...items);}});
+const total=data('slides').length;
+const elements={},images=Array.from({length:total},node),markers=Array.from({length:total},(_,i)=>Object.assign(node(),{dataset:{selectProject:String(i)}}));
 const root={dataset:{},querySelector:s=>elements[s]||=(node()),querySelectorAll:s=>s==='[data-project-image]'?images:markers};
 const context={root,document:{createTextNode:text=>text,createElement:node},scheduleSlide(){},stopMotion(){},save(){},animateProject(){},performance:{now:()=>0}};
 for(const key of ['slides','projectRoutes','projectUrls','projectMetadata','projectAreas'])context[key]=data(key);
 const source=html.match(/^function select\(index,persist=true\).*$/m)[0];
 vm.createContext(context);vm.runInContext('let selected=0,lastChange=0;'+source,context);
-for(const index of [0,1,2,3,-1,6]){
+for(const index of [0,1,2,3,4,-1,8]){
  vm.runInContext('select('+index+',false)',context);
- const expected=(index+3)%3;
+ const expected=(index+total)%total;
  assert.equal(root.dataset.projectName,context.slides[expected].name);
  assert.equal(elements['#cf-project-open'].attrs.href,context.projectUrls[context.projectRoutes[expected]]);
  assert.equal(elements['#cf-featured-meta'].textContent,context.projectMetadata[context.projectRoutes[expected]]);
  assert.equal(images.filter(image=>image.classList['cf-slide-active']).length,1);
  assert.equal(images[expected].classList['cf-slide-active'],true);
- assert.equal(elements['#cf-slide-count'].textContent,String(expected+1).padStart(2,'0')+' / 03');
+ assert.equal(elements['#cf-slide-count'].textContent,String(expected+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'));
+ if(expected===1){
+  assert.equal(elements['#cf-featured-status'].children[0],'EN CONSTRUCCIÓN · ORIGEN MUTUM');
+  assert.equal(elements['#cf-featured-status'].children[1].attrs['aria-label'],'Nota legal 2: Origen Mutum');
+  assert.match(elements['#cf-project-open'].attrs.href,/tuliv-historico-bogota-vivienda-turistica/);
+ }
 }
 """
         subprocess.run(['node', '-e', script], input=inner, cwd=ROOT,
