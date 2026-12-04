@@ -1,3 +1,4 @@
 - [App Storage SDK compatibility](app-storage-sdk.md) — preserve the working sidecar authentication when upgrading the storage SDK.
 - [Bosque positioning](bosque-positioning.md) — the user reiterated that Bosque must be presented as Wellness Club.
 - [Verificación de páginas animadas](animated-page-verification.md) — contrastar capturas tempranas con el documento y el layout asentado antes de diagnosticar contenido ausente.
+- [Native page navigation](native-page-navigation.md) — the app preview itself is framed; a parent window does not imply a legacy homepage wrapper.

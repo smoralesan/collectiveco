@@ -4,23 +4,22 @@ import html
 import json
 from project_metadata import metadata_html,compile_home_metadata
 from image_assets import home_image_url
-from project_visibility import visible_projects, home_order
+from project_visibility import visible_projects
 
 BASE = Path(__file__).resolve().parent
 
 
 def render_header(*, page='', link, logo, images, embedded=False):
-    """Render the same component for native pages and the sandboxed home.
+    """Render the shared component for internal pages and the native homepage.
 
     link(route) resolves a logical route to the current document's relative URL.
-    The home uses data-site-route to request navigation through its existing bridge.
+    embedded selects homepage-local section anchors and inline resources.
     """
     model = json.loads((BASE / 'navigation.json').read_text(encoding='utf-8'))
     model['projects'] = visible_projects()
     development = sum(p.get('group') == 'development' for p in model['projects'])
     history = len(model['projects']) - development
     model['project_count'] = f'{history:02d} desarrollados · {development:02d} en desarrollo'
-    home_images = [next(p['image'] for p in model['projects'] if p['route']=='proyectos/'+slug) for slug in home_order()]
     escape = lambda value: html.escape(str(value), quote=True)
 
     def anchor(route, label, *, fragment='', classes='', current=False, extra=''):
@@ -44,7 +43,7 @@ def render_header(*, page='', link, logo, images, embedded=False):
 
     cards = []
     for index, project in enumerate(model['projects']):
-        image = f'data-project-thumb="{home_images.index(project["image"])}"' if embedded and project["image"] in home_images else f'src="{escape(images[project["image"]])}"' if project["image"] else ""
+        image = f'src="{escape(images[project["image"]])}"' if project["image"] else ""
         thumbnail = f'<img {image} alt="" width="480" height="270">' if project['image'] else '<span class="collective-project-pending" aria-hidden="true"><svg viewBox="0 0 480 270" fill="none"><path d="M120 270V70h150v200M270 110h90v160M120 130h150M120 190h150M170 70v200M220 70v200" stroke="currentColor" stroke-width="1"/></svg></span>'
         status=project.get('menu_status',project['status'])
         badge_class='collective-project-status'+(' collective-status-'+project['group'] if project.get('group') else '')
@@ -76,7 +75,7 @@ def header_script():
 
 
 def compile_home(fragment):
-    """Inline the component markup; project image files load separately by URL."""
+    """Inline the public homepage component; project images load by URL."""
     fragment=compile_home_metadata(fragment)
     images={key:token for key,token in [('maua','__HERO_IMAGE__'),('savvy','__SAVVY_IMAGE__'),('bosque','__BOSQUE_IMAGE__'),('patio','__PATIO_IMAGE__'),('acento','__ACENTO_MENU_IMAGE__')]}
     for project in json.loads((BASE/'navigation.json').read_text())['projects']:

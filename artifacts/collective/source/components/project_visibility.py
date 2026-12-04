@@ -27,8 +27,8 @@ def filter_home(fragment):
             continue
         fragment = re.sub(r'<img\b[^>]*data-project-image="' + str(index) + r'"[^>]*>', '', fragment)
         fragment = re.sub(
-            r'<button\b(?=[^>]*(?:data-select-project|data-open-project)="' + str(index) +
-            r'")[^>]*>.*?</button>', '', fragment, flags=re.S)
+            r'<(?P<tag>button|a)\b(?=[^>]*(?:data-select-project|data-open-project)="' + str(index) +
+            r'")[^>]*>.*?</(?P=tag)>', '', fragment, flags=re.S)
     mapping = {str(HOME_ORDER.index(slug)): str(i) for i, slug in enumerate(home_order())}
     fragment = re.sub(r'(data-(?:project-image|project-thumb|select-project|open-project)=")(\d+)(")',
                       lambda m: m[1] + mapping[m[2]] + m[3], fragment)

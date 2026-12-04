@@ -11,7 +11,7 @@ DIST = ROOT / 'dist'
 class ContactPagesTests(unittest.TestCase):
     def test_home_conversation_links_open_the_matching_forms_instead_of_demo_dialogs(self):
         outer = (DIST / 'index.html').read_text()
-        inner = html.unescape(re.search(r'data-srcdoc="([^"]+)"', outer).group(1))
+        inner = outer
         section = re.search(r'<section class="cf-conversation[^"]*"[^>]*>(.*?)</section>', inner).group(1)
         expected = {
             'Tengo un terreno o activo': 'tengo-un-lote/index.html#formulario',

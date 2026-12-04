@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the latest home and its standalone sandboxed export."""
+"""Generate the public homepage as ordinary, crawlable HTML."""
 import base64
 import html
 import json
@@ -46,17 +46,16 @@ def main():
     fragment = fragment.replace('font-size:10px', 'font-size:11px').replace('font-size:9px', 'font-size:11px')
     if re.search(r'__[A-Z_]+__', fragment):
         raise ValueError('Quedan recursos sin resolver en la plantilla.')
-    inner = (base / 'documento-interno.html').read_text(encoding='utf-8')
-    inner = inner.replace('img-src blob:', 'img-src {COLLECTIVE_ASSET_ORIGIN} blob:')
     outer = (base / 'envoltura.html').read_text(encoding='utf-8')
     outer = project_links(outer)
-    # The favicon is a served brand asset, not an embedded data URL.
-    outer = outer.replace('img-src blob:', "img-src 'self' blob:")
     outer = outer.replace('__SEO_HEAD__', metadata_head(
         '', HOME_TITLE, HOME_DESCRIPTION, include_document_metadata=True))
-    if inner.count('__FRAGMENTO__') != 1 or outer.count('__DOCUMENTO_INTERNO__') != 1:
-        raise ValueError('Las envolturas de exportación no son válidas.')
-    document = outer.replace('__DOCUMENTO_INTERNO__', html.escape(inner.replace('__FRAGMENTO__', fragment), quote=True))
+    if outer.count('__FRAGMENTO__') != 1:
+        raise ValueError('El documento público debe contener un único fragmento de home.')
+    # Image URLs formerly resolved by the iframe bootstrap now resolve at build time.
+    fragment = fragment.replace('{COLLECTIVE_ASSET_BASE}../', './')
+    fragment = fragment.replace('{COLLECTIVE_ASSET_BASE}', './assets/')
+    document = outer.replace('__FRAGMENTO__', fragment)
     target = delivery
     target.mkdir(exist_ok=True)
     (target / 'index.html').write_text(document, encoding='utf-8')

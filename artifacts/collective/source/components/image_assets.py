@@ -1,4 +1,4 @@
-"""Home images are separate files, not base64 payloads inside the iframe."""
+"""Home images are separate files with build-time URL placeholders."""
 from pathlib import Path
 import hashlib
 import json
@@ -19,6 +19,6 @@ def home_image_url(filename):
     if cloud_url:
         return '{COLLECTIVE_ASSET_BASE}../' + cloud_url
     version = hashlib.sha256((RESOURCES / filename).read_bytes()).hexdigest()[:12]
-    # The parent resolves its own asset base before loading the sandboxed frame,
+    # The homepage generator resolves this placeholder to a relative asset URL,
     # so the same files work in preview and on the published domain.
     return '{COLLECTIVE_ASSET_BASE}' + filename + '?v=' + version

@@ -6,17 +6,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class HomeParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.inner = None
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == 'iframe' and 'data-srcdoc' in attrs:
-            self.inner = attrs['data-srcdoc']
-
-
 class AlliesParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -50,10 +39,7 @@ class AlliesParser(HTMLParser):
 
 class HomeAlliesTests(unittest.TestCase):
     def setUp(self):
-        outer = HomeParser()
-        outer.feed((ROOT / 'dist/index.html').read_text())
-        self.assertIsNotNone(outer.inner)
-        self.inner = outer.inner
+        self.inner = (ROOT / 'dist/index.html').read_text()
         self.allies = AlliesParser()
         self.allies.feed(self.inner)
 
@@ -76,7 +62,7 @@ class HomeAlliesTests(unittest.TestCase):
         expected = {'aliado-planb-logo.svg'}
         actual = set()
         for image in self.allies.images:
-            filename = Path(image['src'].split('?')[0].replace('{COLLECTIVE_ASSET_BASE}', '')).name
+            filename = Path(image['src'].split('?')[0]).name
             actual.add(filename)
             original = (ROOT / 'source/home-actual/recursos' / filename).read_bytes()
             served = (ROOT / 'dist/assets' / filename).read_bytes()

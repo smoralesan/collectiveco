@@ -23,7 +23,9 @@ El sitio ya viene generado dentro de dist/. Para publicar desde Replit, la confi
 - Legales: `source/editorial/legal-profile.json` y `legal-content.json`.
 - Imágenes y fuente de proyectos: `source/home-actual/recursos/`.
 
-Después de cambiar las fuentes ejecuta `pnpm --filter @workspace/collective run regenerate` (requiere Python 3); luego recarga Preview. Edita las fuentes, porque regenerar reemplaza los HTML y assets de dist/. El comando `build` comprueba el servidor sin volver a generar el diseño.
+Después de cambiar las fuentes ejecuta `pnpm --filter @workspace/collective run regenerate` (requiere Python 3); luego recarga Preview. Edita las fuentes, porque regenerar reemplaza los HTML y assets de dist/. El comando `build` también regenera el sitio y comprueba la sintaxis del servidor.
+
+Para comprobar que el home conserva contenido, enlaces e imágenes sin JavaScript: `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s artifacts/collective/tests -v` desde la raíz del workspace. Define `HOMEPAGE_TEST_URL` con la URL del servidor local para comprobar también la respuesta HTTP.
 
 ## URLs de proyectos
 
@@ -51,7 +53,7 @@ La galería de la interna de Bosque Wellness Club utiliza los cinco PNG original
 
 Los formularios mantienen la validación y confirmación local de demostración: no envían ni guardan datos. El canal comercial/CRM está pendiente de conexión. Los datos comerciales no confirmados siguen indicados como pendientes.
 
-El iframe del home y su CSP se conservan. El servidor solo publica dist/; las fuentes editables no quedan expuestas por HTTP. Este paquete no incluye credenciales, historial Git ni la configuración del proyecto de Sites.
+El home se publica como HTML normal: contenido, encabezados y enlaces están disponibles sin JavaScript. `envoltura.html` define el documento público y su CSP; `documento-interno.html` es un export antiguo del visor y no participa en la generación. JavaScript mejora el carrusel, los menús y los diálogos. El servidor solo publica dist/; las fuentes editables no quedan expuestas por HTTP. Este paquete no incluye credenciales, historial Git ni la configuración del proyecto de Sites.
 
 Documentación de Replit:
 - https://docs.replit.com/build/import-from-providers

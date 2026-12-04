@@ -33,7 +33,7 @@ class Document(HTMLParser):
         self.schema = []
         self.anchors = []
         self.images = []
-        self.embedded = None
+        self.content = content
         self.crumbs = []
         self.in_title = self.in_schema = self.in_breadcrumbs = False
         self.script_text = ''
@@ -48,8 +48,6 @@ class Document(HTMLParser):
             self.images.append(attrs)
         if tag == 'a' and attrs.get('href'):
             self.anchors.append(attrs['href'])
-        if tag == 'iframe' and attrs.get('data-srcdoc'):
-            self.embedded = attrs['data-srcdoc']
         if tag == 'meta':
             self.meta[attrs.get('name', attrs.get('property', attrs.get('http-equiv')))] = attrs.get('content')
         if tag == 'link':
@@ -128,7 +126,7 @@ class SearchMetadataTests(unittest.TestCase):
                 self.assertNotIn('turística', doc.meta['description'].lower())
                 self.assertIn('Vivienda', doc.meta['description'])
                 self.assertIn('Bogotá | Vivienda', (DIST / public / 'index.html').read_text())
-                self.assertIn('"' + slug + '": "Bogotá | Vivienda"', self.docs[''].embedded)
+                self.assertIn('"' + slug + '": "Bogotá | Vivienda"', self.docs[''].content)
                 old = '/' + route + '-bogota-vivienda-turistica'
                 for suffix in ['', '/', '/index.html']:
                     self.assertEqual(redirects[old + suffix], '/' + public + '/')
@@ -233,7 +231,7 @@ class SearchMetadataTests(unittest.TestCase):
                 slugify(project[key]) for key in ['name', 'city', 'project_type'])
             self.assertEqual(public_route(project['route']), expected)
         documents = dict(self.docs)
-        documents[''] = Document(self.docs[''].embedded)
+        documents[''] = self.docs['']
         destinations = {'/' + route + '/' for route in project_routes().values()}
         old_paths = {'/' + route for route in project_routes()}
         for route, doc in documents.items():
@@ -250,39 +248,39 @@ class SearchMetadataTests(unittest.TestCase):
                     target /= 'index.html'
                 self.assertTrue(target.is_file(), (route, anchor))
 
-    def test_home_bridge_and_carousel_use_new_routes(self):
+    def test_home_native_links_and_carousel_use_new_routes(self):
         document = (DIST / 'index.html').read_text()
-        embedded = self.docs[''].embedded
-        self.assertIsNotNone(embedded)
+        embedded = self.docs[''].content
         import re
         urls = json.loads(re.search(r'const projectUrls=(\{[^;]+\});', embedded)[1])
-        allowed = re.search(r'const allowed=new Set\(\[([^]]+)\]\)', document)[1]
+        anchors = self.docs[''].anchors
         for old, new in project_routes().items():
             if not is_visible(old):
                 self.assertNotIn(old.split('/')[-1], urls)
-                self.assertNotIn("'" + new + "/'", allowed)
+                self.assertNotIn(new + '/', anchors)
                 continue
             self.assertEqual(urls[old.split('/')[-1]], new + '/')
-            self.assertIn("'" + new + "/'", allowed)
+            self.assertIn(new + '/', anchors)
             self.assertNotIn(old + '/index.html', document)
         self.assertIn('const route=projectUrls[projectRoutes[selected]]', embedded)
         self.assertIn('navigateSite(projectUrls[projectRoutes[selected]])', embedded)
+        self.assertNotIn('data-srcdoc', document)
+        self.assertNotIn('window.parent', document)
 
     def test_home_project_images_are_separate_files(self):
         import hashlib
         import re
         home = (DIST / 'index.html').read_text()
-        embedded = self.docs[''].embedded
+        embedded = self.docs[''].content
         doc = Document(embedded)
         heroes = [image for image in doc.images if 'data-project-image' in image]
         self.assertEqual(len(heroes), len(home_order()))
         self.assertNotIn('data:image/jpeg;base64,', embedded)
-        self.assertIn('img-src {COLLECTIVE_ASSET_ORIGIN}', doc.meta['Content-Security-Policy'])
-        self.assertIn('.replaceAll("{COLLECTIVE_ASSET_BASE}", new URL("./assets/", location.href).href)', home)
-        self.assertIn('.replaceAll("{COLLECTIVE_ASSET_ORIGIN}", location.origin)', home)
-        self.assertIn('sandbox="allow-scripts"', home)
-        self.assertNotIn('allow-same-origin', home)
-        files = re.findall(r'\{COLLECTIVE_ASSET_BASE\}([a-z0-9-]+\.jpg)\?v=([a-f0-9]+)', embedded)
+        self.assertIn("img-src 'self'", doc.meta['Content-Security-Policy'])
+        self.assertNotIn('{COLLECTIVE_ASSET_BASE}', home)
+        self.assertNotIn('{COLLECTIVE_ASSET_ORIGIN}', home)
+        self.assertNotIn('<iframe', home)
+        files = re.findall(r'\./assets/([a-z0-9-]+\.jpg)\?v=([a-f0-9]+)', embedded)
         self.assertTrue(files)
         for name, version in files:
             image = (DIST / 'assets' / name).read_bytes()
@@ -295,7 +293,7 @@ class SearchMetadataTests(unittest.TestCase):
 
     def test_home_starts_with_pinares_and_rotates_every_ten_seconds(self):
         import re
-        embedded = self.docs[''].embedded
+        embedded = self.docs[''].content
         heroes = [image for image in Document(embedded).images if 'data-project-image' in image]
         self.assertIn('patio.jpg?', heroes[0]['src'])
         self.assertIn('cf-slide-active', heroes[0]['class'])
@@ -348,8 +346,8 @@ assert.equal(cancelled,scheduled);
 
     def test_pinares_home_card_includes_the_confirmed_area_range(self):
         import re
-        embedded = self.docs[''].embedded
-        card = re.search(r'<button[^>]+aria-label="Conocer Pinares,[^"]*"[^>]*>(.*?)</button>', embedded, re.S)[1]
+        embedded = self.docs[''].content
+        card = re.search(r'<a[^>]+aria-label="Conocer Pinares,[^"]*"[^>]*>(.*?)</a>', embedded, re.S)[1]
         self.assertIn('<p class="cf-project-area">' + PINARES['hero_areas'] + '</p>', card)
         self.assertIn('Lofts desde 23 m² hasta 120 m²', card)
         self.assertIn('data-project-price="pinares">Desde $322.000.000', card)
@@ -365,7 +363,7 @@ assert.equal(cancelled,scheduled);
     @unittest.skipUnless(is_visible('proyectos/bosque'), 'Bosque temporalmente oculto; originales cubiertos por pruebas de visibilidad.')
     def test_bosque_area_price_and_cash_payment_condition(self):
         import re
-        card = re.search(r'<button[^>]+aria-label="Conocer Bosque,[^"]*"[^>]*>(.*?)</button>', self.docs[''].embedded, re.S)[1]
+        card = re.search(r'<a[^>]+aria-label="Conocer Bosque,[^"]*"[^>]*>(.*?)</a>', self.docs[''].content, re.S)[1]
         icons = re.search(r'<p class="cf-project-meta cf-project-meta-icons">(.*?)</p>', card, re.S)[1]
         self.assertEqual(icons.count('<svg '), 2)
         self.assertEqual(icons.count('aria-hidden="true"'), 2)
@@ -382,7 +380,7 @@ assert.equal(cancelled,scheduled);
         self.assertIn('<p class="project-starting-price">' + price + '</p>', document)
         self.assertIn('<dt>Área</dt><dd>' + area + '</dd>', document)
         self.assertIn('<dt>Precio</dt><dd>' + price + '</dd>', document)
-        embedded = self.docs[''].embedded
+        embedded = self.docs[''].content
         self.assertIn('data-project-price="bosque">' + price, embedded)
         prices = json.loads(re.search(r'const projectPrices=(\{[^;]+\});', embedded)[1])
         areas = json.loads(re.search(r'const projectAreas=(\{[^;]+\});', embedded)[1])
@@ -402,8 +400,8 @@ assert.equal(cancelled,scheduled);
         document = (DIST / new.strip('/') / 'index.html').read_text()
         self.assertIn('Tenjo | Wellness Club', document)
         self.assertNotIn('Club residencial', document)
-        self.assertIn('Tenjo | Wellness Club', self.docs[''].embedded)
-        self.assertNotIn('Club residencial', self.docs[''].embedded)
+        self.assertIn('Tenjo | Wellness Club', self.docs[''].content)
+        self.assertNotIn('Club residencial', self.docs[''].content)
         redirects = json.loads((DIST / 'redirects.json').read_text())
         for suffix in ['', '/', '/index.html']:
             self.assertEqual(redirects[old.rstrip('/') + suffix], new)
@@ -443,7 +441,7 @@ assert.equal(cancelled,scheduled);
         self.assertEqual(doc.images[0]['src'], '../../' + image_path)
         self.assertEqual(doc.images[0]['alt'], 'Fachada · Tuliv Quinta Paredes · Bogotá')
         self.assertEqual(doc.meta['og:image'], ORIGIN + '/' + image_path)
-        self.assertIn('{COLLECTIVE_ASSET_BASE}../' + image_path, self.docs[''].embedded)
+        self.assertIn('./' + image_path, self.docs[''].content)
         self.assertTrue(any(image['src'] == '../../' + image_path for image in doc.images[1:]))
         listing = (DIST / 'proyectos/index.html').read_text()
         self.assertIn('../' + image_path, listing)

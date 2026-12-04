@@ -1,5 +1,4 @@
 """Hidden projects leave no public references, while original content is retained."""
-import html
 import json
 import re
 import subprocess
@@ -59,7 +58,7 @@ class ProjectVisibilityTests(unittest.TestCase):
 
     def test_home_controls_and_thumbnails_use_contiguous_published_indices(self):
         page = (DIST / 'index.html').read_text()
-        inner = html.unescape(re.search(r'data-srcdoc="([^"]+)"', page)[1])
+        inner = page
         routes = json.loads(re.search(r'const projectRoutes=([^;]+);', inner)[1])
         slides = json.loads(re.search(r'const slides=([^;]+);', inner)[1])
         for attribute in ['data-project-image','data-select-project']:
@@ -72,7 +71,7 @@ class ProjectVisibilityTests(unittest.TestCase):
         self.assertEqual(slides[1]['note'], 2)
         self.assertEqual(slides[1]['origin'], 'Mutum')
         image = re.search(r'<img[^>]*data-project-image="1"[^>]*>', inner)[0]
-        self.assertIn(home_image_url('tuliv-historico.jpg'), image)
+        self.assertIn(home_image_url('tuliv-historico.jpg').replace('{COLLECTIVE_ASSET_BASE}../', './').replace('{COLLECTIVE_ASSET_BASE}', './assets/'), image)
         self.assertIn('01 / 04', inner)
         self.assertIn('selected=(index+slides.length)%slides.length', inner)
         self.assertIn('selected<slides.length-1', inner)
