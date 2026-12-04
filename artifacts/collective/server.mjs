@@ -5,6 +5,7 @@ import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serveProjectImage } from './public-images.mjs';
 import { createContactHandler } from './contact-server.mjs';
+import { isHiddenProjectPath, isHiddenProjectMedia } from './project-visibility.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
 const redirects = JSON.parse(readFileSync(resolve(root, 'redirects.json'), 'utf8'));
@@ -38,6 +39,11 @@ const server = createServer(async (req, res) => {
     if (path.includes('\0') || path.includes('\\') || path.split('/').some(part => part.startsWith('.'))) {
       reply(404, 'Página no encontrada'); return;
     }
+    if (isHiddenProjectPath(path)) {
+      res.writeHead(302, { Location: '/proyectos/', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+      res.end(); return;
+    }
+    if (isHiddenProjectMedia(path)) { reply(404, 'Página no encontrada'); return; }
     if (await serveProjectImage(req, res, path)) return;
     if (Object.hasOwn(redirects, path)) {
       res.writeHead(301, { Location: redirects[path] + url.search });

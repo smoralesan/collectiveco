@@ -54,7 +54,8 @@ def _project_meta(p):
 def _atlas(projects, link):
     groups = []
     data = []
-    for city in CITIES:
+    cities = [city for city in CITIES if any(p.get('city')==city['name'] for p in projects)]
+    for city in cities:
         members = [p for p in projects if p.get('city') == city['name']]
         if not members:
             continue
@@ -84,11 +85,11 @@ def _atlas(projects, link):
             f'<ul>{"".join(items)}</ul></section>')
     filters = ''.join(
         f'<button type="button" class="cx-filter" data-city-filter="{c["id"]}" aria-pressed="false">{E(c["name"])}</button>'
-        for c in CITIES)
+        for c in cities)
     located_count=sum(p['coords'] is not None for p in data)
     location_summary=f'{located_count} ubicaciones confirmadas'
     location_summary+=f' · {len(data)-located_count} por confirmar.' if located_count<len(data) else ' · Cada punto corresponde a un proyecto.'
-    payload = json.dumps({'cities': [{'id':c['id'],'name':c['name']} for c in CITIES], 'projects': data}, ensure_ascii=False).replace('<', '\\u003c')
+    payload = json.dumps({'cities': [{'id':c['id'],'name':c['name']} for c in cities], 'projects': data}, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<section class="cx-atlas" id="mapa" aria-labelledby="cx-atlas-title">
 <header class="cx-section-head"><span class="cx-kicker">01 · Dónde estamos</span>
 <h2 id="cx-atlas-title">Nuestros proyectos, <em>en el mapa</em>.</h2>
@@ -100,7 +101,7 @@ def _atlas(projects, link):
 <div class="cx-map" data-contact-map role="region" aria-label="Ubicaciones de los proyectos de Collective" aria-describedby="cx-map-note"></div>
 <div class="cx-map-state" data-map-state aria-live="polite"><span class="cx-map-pulse" aria-hidden="true"></span><p>Cargando el mapa…</p></div>
 <p class="cx-map-note" id="cx-map-note"><span aria-hidden="true" class="cx-dot"></span>{E(location_summary)}</p>
-<p class="cx-map-selection-note" data-map-selection-note role="status" aria-live="polite">Los grupos se separan al acercar el mapa. Pinares y Bosque usan las coordenadas confirmadas.</p>
+<p class="cx-map-selection-note" data-map-selection-note role="status" aria-live="polite">Los grupos se separan al acercar el mapa. Cada punto corresponde a una ubicación confirmada.</p>
 </div>
 <div class="cx-atlas-list" data-atlas-list aria-label="Proyectos por ciudad">{"".join(groups)}</div>
 </div>

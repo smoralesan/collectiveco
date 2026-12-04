@@ -7,7 +7,7 @@ DIST = ROOT / 'dist'
 
 class LightboxPagesTests(unittest.TestCase):
     def test_gallery_pages_load_local_versioned_lightbox_assets(self):
-        for route in ['proyectos/bosque-tenjo-wellness-club', 'proyectos/pinares-pereira-vivienda-turistica', 'filosofia']:
+        for route in ['proyectos/pinares-pereira-vivienda-turistica', 'filosofia']:
             with self.subTest(route=route):
                 page = (DIST / route / 'index.html').read_text()
                 self.assertIn('<figure', page)
@@ -22,9 +22,7 @@ class LightboxPagesTests(unittest.TestCase):
             page = (DIST / route / 'index.html').read_text()
             self.assertNotIn('image-lightbox.js', page)
             self.assertNotIn('image-lightbox.css', page)
-        page = (DIST / 'proyectos/bosque-tenjo-wellness-club/index.html').read_text()
-        self.assertEqual(page.count('<figure'), 5)
-        self.assertNotIn('mobile-availability.js', page)
+        self.assertFalse((DIST / 'proyectos/bosque-tenjo-wellness-club/index.html').exists())
 
 
 if __name__ == '__main__':

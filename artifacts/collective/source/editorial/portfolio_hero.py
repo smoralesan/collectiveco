@@ -1,6 +1,7 @@
 """The portfolio hero uses existing, original project images and attributions."""
 from html import escape
 from project_metadata import project_info
+from project_visibility import is_visible
 
 SLIDES = [
     ('maua', 'Imagen de portafolio · MAUA · Equanime¹ · 2019'),
@@ -14,7 +15,8 @@ SLIDES = [
 
 def render_portfolio_hero(image_url, link):
     images, dots = [], []
-    for index, (slug, credit) in enumerate(SLIDES):
+    slides = [(slug,credit) for slug,credit in SLIDES if is_visible('proyectos/'+slug)]
+    for index, (slug, credit) in enumerate(slides):
         project = project_info('proyectos/' + slug)
         name = escape(project['name'], quote=True)
         meta = escape(project['city'] + ' · ' + project['project_type'], quote=True)
@@ -25,16 +27,16 @@ def render_portfolio_hero(image_url, link):
             f'<div class="portfolio-slide{" is-active" if index == 0 else ""}" data-portfolio-slide '
             f'data-project-name="{name}" data-project-meta="{meta}" data-project-url="{destination}" '
             f'data-credit="{escape(credit, quote=True)}" role="group" aria-roledescription="diapositiva" '
-            f'aria-label="{index + 1} de {len(SLIDES)}: {name}" aria-hidden="{"false" if index == 0 else "true"}">'
+            f'aria-label="{index + 1} de {len(slides)}: {name}" aria-hidden="{"false" if index == 0 else "true"}">'
             f'<img {source} alt="{escape(credit, quote=True)}" decoding="async"></div>')
         dots.append(f'<button type="button" data-portfolio-dot="{index}" aria-label="Mostrar {name}" '
                     f'aria-pressed="{"true" if index == 0 else "false"}"><span></span></button>')
-    first = project_info('proyectos/' + SLIDES[0][0])
+    first = project_info('proyectos/' + slides[0][0])
     controls = (
         '<div class="portfolio-controls" hidden>'
         '<div class="portfolio-buttons" role="group" aria-label="Controles de la presentación">'
         '<button type="button" data-portfolio-prev aria-label="Imagen anterior">←</button>'
-        '<span class="portfolio-count" data-portfolio-count>01 / 06</span>'
+        f'<span class="portfolio-count" data-portfolio-count>01 / {len(slides):02d}</span>'
         '<button type="button" data-portfolio-next aria-label="Imagen siguiente">→</button>'
         '<div class="portfolio-dots" role="group" aria-label="Elegir proyecto">' + ''.join(dots) + '</div>'
         '<button type="button" data-portfolio-play aria-label="Pausar presentación" aria-pressed="false">'

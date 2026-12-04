@@ -2,10 +2,13 @@
 from pathlib import Path
 import html,json,base64
 from project_metadata import project_info
+from project_visibility import is_visible
 BASE=Path(__file__).resolve().parent
 
 def render_footer(*,link,logo,embedded=False):
     model=json.loads((BASE/'footer.json').read_text(encoding='utf-8'))
+    for col in model['columns']:
+        col['links']=[(route,label) for route,label in col['links'] if is_visible(route)]
     E=lambda v:html.escape(str(v),quote=True)
     def anchor(route,label,project=False):
         url=link(route)

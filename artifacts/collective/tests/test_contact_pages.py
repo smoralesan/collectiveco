@@ -46,16 +46,16 @@ class ContactPagesTests(unittest.TestCase):
 
     def test_map_lists_all_confirmed_building_locations_with_sources(self):
         page = (DIST / 'hablemos/index.html').read_text()
-        self.assertEqual(page.count('data-project-link'), 10)
+        self.assertEqual(page.count('data-project-link'), 9)
         self.assertNotIn('Referencias de ciudad, no direcciones exactas.', page)
-        self.assertIn('10 ubicaciones confirmadas', page)
+        self.assertIn('9 ubicaciones confirmadas', page)
         self.assertIn('contact-atlas.js?v=', page)
-        self.assertEqual(page.count('data-project-focus='),10)
+        self.assertEqual(page.count('data-project-focus='),9)
         atlas=json.loads(re.search(r'data-contact-atlas>(.*?)</script>',page).group(1))
-        self.assertEqual(len(atlas['projects']),10)
+        self.assertEqual(len(atlas['projects']),9)
         by_id={p['id']:p for p in atlas['projects']}
         self.assertEqual(by_id['pinares']['coords'],[-75.68953518072179,4.80206930903466])
-        self.assertEqual(by_id['bosque']['coords'],[-74.14815758049878,4.830907945037046])
+        self.assertNotIn('bosque',by_id)
         self.assertEqual(by_id['tuliv-quinta-paredes']['coords'],[-74.0976602,4.6358308])
         self.assertEqual(by_id['savvy']['coords'],[-74.0456054,4.7018381])
         self.assertEqual(by_id['magnolio']['address'],'Calle 97 #11A-52, Bogotá')
@@ -67,7 +67,8 @@ class ContactPagesTests(unittest.TestCase):
         self.assertTrue(all('coords' not in city for city in atlas['cities']))
         self.assertIn('https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js', page)
         self.assertIn("worker-src 'self' blob:", page)
-        self.assertIn('Wellness Club', page)
+        self.assertNotIn('Bosque', page)
+        self.assertNotIn('data-city-filter="tenjo"', page)
         self.assertIn('land-page', (DIST / 'tengo-un-lote/index.html').read_text())
         for field in ['landLocation', 'landArea', 'landRelationship', 'landExpectation']:
             self.assertIn(f'name="{field}"', (DIST / 'tengo-un-lote/index.html').read_text())
@@ -115,7 +116,7 @@ class ContactPagesTests(unittest.TestCase):
             self.assertIn('se encuentra en construcción',html)
             self.assertIn('En construcción.',html)
             self.assertNotIn(f'{by_id[slug]["name"]} fue entregado en',html)
-        self.assertIn('seis entregados, dos en construcción y dos en preventas',(DIST/'proyectos/index.html').read_text())
+        self.assertIn('seis entregados, dos en construcción y uno en preventas',(DIST/'proyectos/index.html').read_text())
 
     def test_pinares_has_its_confirmed_project_location(self):
         page = (DIST / 'proyectos/pinares-pereira-vivienda-turistica/index.html').read_text()

@@ -25,10 +25,10 @@ function element(dataset = {}) {
     click() { this.events.click?.(); },
   };
 }
-function fixture({ token = 'pk.test-token', pendingBosque = false } = {}) {
+function fixture({ token = 'pk.test-token', pendingPinares = false } = {}) {
   const data = plain(atlas);
-  if (pendingBosque) data.projects.find(p => p.id === 'bosque').coords = null;
-  const filters = ['all', 'bogota', 'pereira', 'tenjo'].map(cityFilter => element({ cityFilter }));
+  if (pendingPinares) data.projects.find(p => p.id === 'pinares').coords = null;
+  const filters = ['all', ...data.cities.map(c => c.id)].map(cityFilter => element({ cityFilter }));
   const groups = data.cities.map(c => element({ cityGroup: c.id }));
   const rows = data.projects.map(p => element({ atlasProject: p.id }));
   const buttons = data.projects.filter(p => p.coords).map(p => element({ projectFocus: p.id }));
@@ -78,16 +78,17 @@ function fixture({ token = 'pk.test-token', pendingBosque = false } = {}) {
     focus: id => buttons.find(b => b.dataset.projectFocus === id).click() };
 }
 
-test('all ten building pins are rendered as GeoJSON, with clusters instead of city placeholders', async () => {
+test('all nine published building pins are rendered without the hidden project', async () => {
   const f = fixture(), map = await f.load();
-  assert.equal(map.source.data.features.length, 10);
+  assert.equal(map.source.data.features.length, 9);
   assert.equal(map.source.cluster, true);
   assert.equal(f.state.hidden, true);
   assert.equal(map.layers.length, 4);
-  const bosque = map.source.data.features.find(x => x.properties.id === 'bosque');
-  assert.deepEqual(plain(bosque.geometry.coordinates), [-74.14815758049878, 4.830907945037046]);
-  assert.equal(map.bounds.length, 10);
-  assert.match(f.note.textContent, /10 ubicaciones/);
+  assert.equal(map.source.data.features.some(x => x.properties.id === 'bosque'), false);
+  const pinares = map.source.data.features.find(x => x.properties.id === 'pinares');
+  assert.deepEqual(plain(pinares.geometry.coordinates), [-75.68953518072179, 4.80206930903466]);
+  assert.equal(map.bounds.length, 9);
+  assert.match(f.note.textContent, /9 ubicaciones/);
 });
 test('city filters selected before initialization survive loading and Ver todos restores every pin', async () => {
   const f = fixture();
@@ -98,24 +99,25 @@ test('city filters selected before initialization survive loading and Ver todos 
   assert.deepEqual(plain(map.flight.center), [-75.68953518072179, 4.80206930903466]);
   assert.equal(f.groups.find(g => g.dataset.cityGroup === 'bogota').classList.contains('is-dimmed'), true);
   f.filter('all');
-  assert.equal(map.source.data.features.length, 10);
+  assert.equal(map.source.data.features.length, 9);
   assert.equal(f.filters[0].attributes['aria-pressed'], 'true');
 });
 test('a project selected while loading opens its exact location and the correct safe links', async () => {
   const f = fixture();
-  f.focus('bosque');
+  f.focus('pinares');
   const map = await f.load(), popup = f.popups.at(-1);
-  assert.deepEqual(plain(map.flight.center), [-74.14815758049878, 4.830907945037046]);
+  assert.deepEqual(plain(map.flight.center), [-75.68953518072179, 4.80206930903466]);
   assert.equal(map.flight.zoom, 16);
   assert.equal(map.flight.duration, 0);
-  assert.match(popup.content.children[2].textContent, /Wellness Club/);
+  assert.match(popup.content.children[1].textContent, /Vivienda Turística/);
+  assert.match(popup.content.children[2].textContent, /Pinares, Pereira/);
   assert.match(popup.content.children[3].textContent, /confirmada/);
   const links = popup.content.children[4].children;
   assert.equal(links.length, 2);
-  assert.match(links[0].href, /bosque-tenjo-wellness-club/);
+  assert.match(links[0].href, /pinares-pereira-vivienda-turistica/);
   assert.equal(links[1].rel, 'noopener noreferrer');
   assert.match(links[1].href, /^https:\/\/www.google.com\/maps\//);
-  assert.equal(f.rows.find(r => r.dataset.atlasProject === 'bosque').classList.contains('is-active'), true);
+  assert.equal(f.rows.find(r => r.dataset.atlasProject === 'pinares').classList.contains('is-active'), true);
 });
 test('individual marker clicks select the building and clusters expand to their own bounds', async () => {
   const f = fixture(), map = await f.load();
@@ -130,17 +132,17 @@ test('individual marker clicks select the building and clusters expand to their 
   assert.equal(f.popups.at(-1).removed, true);
 });
 test('unconfirmed future locations never receive a fabricated city-centre marker', async () => {
-  const f = fixture({ pendingBosque: true }), map = await f.load();
-  assert.equal(map.source.data.features.length, 9);
-  f.filter('tenjo');
+  const f = fixture({ pendingPinares: true }), map = await f.load();
+  assert.equal(map.source.data.features.length, 8);
+  f.filter('pereira');
   assert.equal(map.source.data.features.length, 0);
-  assert.match(f.note.textContent, /Pendiente de confirmación: Bosque/);
+  assert.match(f.note.textContent, /Pendiente de confirmación: Pinares/);
 });
 test('an unavailable token or map load error explains the problem without removing addresses', async () => {
   const f = fixture({ token: null }); await settle();
   assert.equal(f.maps.length, 0);
   assert.match(f.state.querySelector('p').textContent, /direcciones y enlaces de Google Maps siguen disponibles/);
-  assert.equal(f.rows.length, 10);
+  assert.equal(f.rows.length, 9);
   const g = fixture(); await settle();
   g.maps[0].emit('error');
   assert.equal(g.state.classList.contains('is-error'), true);

@@ -18,6 +18,7 @@ from bosque_content import render_bosque_gallery
 from metodo_content import render_metodo_article
 from legado_content import render_legado_article
 from portfolio_hero import render_portfolio_hero
+from project_visibility import is_visible, visible_projects, HIDDEN_PROJECTS
 from philosophy import SECTIONS as PHILOSOPHY_SECTIONS, philosophy_hero, render_philosophy
 from contact_content import render_contact_article
 target=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base.parents[1]/'dist'
@@ -124,6 +125,7 @@ projects=[
     ('bosque','Bosque','PREVENTAS',None,None,None,'bosque'),
     ('pinares','Pinares','PREVENTAS',None,None,None,'patio'),
 ]
+projects=[project for project in projects if is_visible('proyectos/'+project[0])]
 projects.sort(key=lambda project:project[2]!='PREVENTAS')
 for slug,name,status,year,era,note,image in projects:
     image=project_info('proyectos/'+slug).get('image')
@@ -163,6 +165,9 @@ add('proyectos','Distintas formas<br>de <em>habitar.</em>',
  section('seleccion','Una selección del portafolio.',para('Encuentra tu próxima forma de habitar. Descubre Bosque, un Wellness Club en Tenjo, y Pinares, vivienda turística en Pereira, ambos en preventas. Conoce también los proyectos que dan origen a nuestra experiencia: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
  section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Mutum² y Movec³ forman parte de nuestros orígenes. Collective⁴ representa el presente. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestros orígenes</a>')
  ],group='Proyectos',image='maua',related=['proyectos/'+p[0] for p in projects])
+if not is_visible('proyectos/bosque'):
+    pages[-1]['intro']='Nueve proyectos: seis entregados, dos en construcción y uno en preventas. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.'
+    pages[-1]['sections'][0]['body']=pages[-1]['sections'][0]['body'].replace('Bosque, un Wellness Club en Tenjo, y Pinares, vivienda turística en Pereira, ambos en preventas.', 'Pinares, vivienda turística en Pereira, en preventas.')
 
 add('hablemos','Hablemos.<br><em>Empecemos por una idea.</em>',
     'Un proyecto, una pregunta o una posibilidad. Queremos conocerte y conversar sobre lo que podemos construir juntos.',
@@ -248,7 +253,7 @@ def build(page):
     if contact:
         article_markup=render_contact_article(
             'contact' if route=='hablemos' else 'land',
-            json.loads((base.parent/'components/navigation.json').read_text())['projects'],
+            visible_projects(),
             link)
         scope='No se realizan reservas ni se adquieren compromisos comerciales mediante estos formularios.'
     description=page.get('search_description',intro)
@@ -310,7 +315,14 @@ write_redirects(target)
 # Old project pages are never served as duplicate content. Keep small fallback
 # documents for portable static exports; the Node server issues HTTP 301 first.
 for old,new in legacy_project_routes().items():
+    if not is_visible(old) or any(public_route(route)==new for route in HIDDEN_PROJECTS):
+        continue
     destination=canonical_url(new)
     alias=target/old/'index.html'
     alias.parent.mkdir(parents=True,exist_ok=True)
     alias.write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+E(destination)+'"><meta http-equiv="refresh" content="0;url=/'+E(new)+'/"><title>Proyecto trasladado | COLLECTIVE Developers</title></head><body><a href="/'+E(new)+'/">Ver proyecto</a></body></html>',encoding='utf-8')
+# Remove stale generated pages, not source material, including historical aliases.
+hidden_targets={public_route(route) for route in HIDDEN_PROJECTS}
+hidden_paths=set(HIDDEN_PROJECTS)|hidden_targets|{old for old,new in legacy_project_routes().items() if new in hidden_targets}
+for route in hidden_paths:
+    (target/route/'index.html').unlink(missing_ok=True)

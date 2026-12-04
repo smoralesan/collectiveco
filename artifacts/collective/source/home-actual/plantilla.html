@@ -481,9 +481,9 @@ const hero=root.querySelector('.cf-hero'),menu=root.querySelector('#collective-p
 const projectMetadata=__PROJECT_METADATA_JSON__;
 const projectPrices=__PROJECT_PRICES_JSON__;
 const projectAreas=__PROJECT_AREAS_JSON__;
-const projectRoutes=['pinares','bosque','maua','savvy'];
+const projectRoutes=__HOME_PROJECT_ROUTES_JSON__;
 const projectUrls=__PROJECT_URLS_JSON__;
-const slides=[{name:'Pinares',status:'PREVENTAS',price:projectPrices.pinares,copy:'Pinares: vivienda turística con operación hotelera en Pereira, la mejor vista de Pinares, agua purificada, jacuzzis y skybar.'},{name:'Bosque',status:'PREVENTAS',price:projectPrices.bosque,copy:'Bosque es un proyecto en preventas en Tenjo. El equipo, las características y las condiciones comerciales se incorporarán con la información confirmada del proyecto.'},{name:'Maua',status:'ENTREGADO EN 2019 · ORIGEN EQUANIME',note:1,copy:'MAUA fue entregado en 2019 y tiene su origen en Equanime¹. La ubicación, el equipo de arquitectura y los demás detalles se incorporarán con la información real del proyecto.'},{name:'SAVVY',status:'ENTREGADO EN 2017 · ORIGEN EQUANIME',note:1,copy:'SAVVY fue entregado en 2017 y tiene su origen en Equanime¹. La ubicación, el equipo de arquitectura y los demás detalles se incorporarán con la información real del proyecto.'}];
+const slides=__HOME_SLIDES_JSON__;
 let selected=0,lastChange=0,wheelSum=0;
 const images=[...root.querySelectorAll('[data-project-image]')];
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');

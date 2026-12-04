@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import unicodedata
+from project_visibility import is_visible
 
 BASE = Path(__file__).resolve().parent
 
@@ -36,6 +37,8 @@ def project_links(document):
     """Resolve literal home links and the parent iframe's strict allowlist."""
     for old, new in project_routes().items():
         document = document.replace(old + '/index.html', new + '/')
+        if not is_visible(old):
+            document = document.replace("'" + new + "/',", '')
     return document
 
 
@@ -51,7 +54,10 @@ def legacy_project_routes():
 def write_redirects(target):
     redirects = {}
     aliases = legacy_project_routes()
+    published = {new for old,new in project_routes().items() if is_visible(old)}
     for old, new in aliases.items():
+        if new not in published:
+            continue
         for suffix in ('', '/', '/index.html'):
             redirects['/' + old + suffix] = '/' + new + '/'
     (target / 'redirects.json').write_text(

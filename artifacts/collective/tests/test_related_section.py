@@ -36,7 +36,7 @@ class RelatedSectionTests(unittest.TestCase):
                 self.assertIn('internal.css?v=' + version, page)
                 self.assertIn('class="related-grid"', page)
             matched += 1
-        self.assertGreaterEqual(matched, 24)
+        self.assertGreaterEqual(matched, 23)
 
 
 if __name__ == '__main__':

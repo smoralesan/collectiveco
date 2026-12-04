@@ -5,7 +5,7 @@ import { contactConfig, validateContact, emailPayload, createContactHandler } fr
 
 const submission = {
   kind: 'contact', name: 'Visitante de prueba', email: 'visitante@example.org',
-  phone: '', city: 'Bogotá', project: 'Bosque', interest: '', message: 'Me gustaría conocer el proyecto.',
+  phone: '', city: 'Bogotá', project: 'Pinares', interest: '', message: 'Me gustaría conocer el proyecto.',
   consent: true, website: '',
 };
 const enabled = { RESEND_API_KEY: 'test-only-not-a-real-key', CONTACT_FROM_EMAIL: 'website@example.org' };
@@ -30,6 +30,11 @@ test('public configuration exposes only a public map token and a delivery flag',
     { mapboxToken: 'pk.public-test', deliveryAvailable: true });
   assert.deepEqual(contactConfig({ MAPBOX_PUBLIC_TOKEN: 'sk.not-public', RESEND_API_KEY: 'test' }),
     { mapboxToken: null, deliveryAvailable: false });
+});
+
+test('a stale form cannot request a temporarily hidden project', () => {
+  assert.ok(validateContact({ ...submission, project: '  bOsQuE  ' }).fields.project);
+  assert.equal(validateContact(submission).fields.project, undefined);
 });
 test('contact and land validation requires consent, valid email, message and positive numeric area', () => {
   assert.deepEqual(validateContact(submission).fields, {});

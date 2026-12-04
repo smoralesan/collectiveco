@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { isHiddenProjectName } from './project-visibility.mjs';
 
 const EMAIL = /^[^\s<>@\r\n]+@[^\s<>@\r\n]+\.[^\s<>@\r\n]+$/;
 const RECIPIENT = 'juan.rojas@collectivedevelopers.co';
@@ -35,6 +36,7 @@ export function validateContact(input) {
   text('city', 2, 100, 'tu ciudad');
   text('interest', 0, 120, 'el motivo');
   text('project', 0, 150, 'el proyecto');
+  if (isHiddenProjectName(data.project)) fields.project = 'Selecciona un proyecto disponible.';
   text('message', 10, 5000, 'tu mensaje (entre 10 y 5.000 caracteres)');
   if (input.consent !== true) fields.consent = 'Debes autorizar el tratamiento de datos para enviar.';
   if (input.website) fields.website = 'No fue posible validar la solicitud.';

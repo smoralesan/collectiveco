@@ -4,6 +4,7 @@ import html
 import json
 from project_metadata import metadata_html,compile_home_metadata
 from image_assets import home_image_url
+from project_visibility import visible_projects, home_order
 
 BASE = Path(__file__).resolve().parent
 
@@ -15,6 +16,11 @@ def render_header(*, page='', link, logo, images, embedded=False):
     The home uses data-site-route to request navigation through its existing bridge.
     """
     model = json.loads((BASE / 'navigation.json').read_text(encoding='utf-8'))
+    model['projects'] = visible_projects()
+    development = sum(p.get('group') == 'development' for p in model['projects'])
+    history = len(model['projects']) - development
+    model['project_count'] = f'{history:02d} desarrollados · {development:02d} en desarrollo'
+    home_images = [next(p['image'] for p in model['projects'] if p['route']=='proyectos/'+slug) for slug in home_order()]
     escape = lambda value: html.escape(str(value), quote=True)
 
     def anchor(route, label, *, fragment='', classes='', current=False, extra=''):
@@ -38,7 +44,7 @@ def render_header(*, page='', link, logo, images, embedded=False):
 
     cards = []
     for index, project in enumerate(model['projects']):
-        image = f'data-project-thumb="{["patio","bosque","maua","savvy"].index(project["image"])}"' if embedded and project["image"] in ["patio","bosque","maua","savvy"] else f'src="{escape(images[project["image"]])}"' if project["image"] else ""
+        image = f'data-project-thumb="{home_images.index(project["image"])}"' if embedded and project["image"] in home_images else f'src="{escape(images[project["image"]])}"' if project["image"] else ""
         thumbnail = f'<img {image} alt="" width="480" height="270">' if project['image'] else '<span class="collective-project-pending" aria-hidden="true"><svg viewBox="0 0 480 270" fill="none"><path d="M120 270V70h150v200M270 110h90v160M120 130h150M120 190h150M170 70v200M220 70v200" stroke="currentColor" stroke-width="1"/></svg></span>'
         status=project.get('menu_status',project['status'])
         badge_class='collective-project-status'+(' collective-status-'+project['group'] if project.get('group') else '')
@@ -56,8 +62,8 @@ def render_header(*, page='', link, logo, images, embedded=False):
 <div class="collective-project-menu" id="collective-project-menu" role="region" aria-label="Proyectos" hidden>
 <div class="collective-project-menu-heading"><span>NUESTROS PROYECTOS</span><span>{escape(model['project_count'])}</span><button type="button" class="collective-project-close" aria-label="Cerrar proyectos">{close}</button></div>
 <div class="collective-project-grid">{''.join(cards)}</div>
-<div class="collective-mobile-project-groups"><section aria-labelledby="collective-development-title"><h2 id="collective-development-title">En desarrollo<span>02 proyectos</span></h2><div class="collective-mobile-project-grid" data-project-list="development"></div></section>
-<details class="collective-project-history"><summary><span>Trayectoria<small>08 proyectos</small></span>{chevron}</summary><div class="collective-mobile-project-grid" data-project-list="history"></div></details></div>{portfolio}
+<div class="collective-mobile-project-groups"><section aria-labelledby="collective-development-title"><h2 id="collective-development-title">En desarrollo<span>{development:02d} {"proyecto" if development==1 else "proyectos"}</span></h2><div class="collective-mobile-project-grid" data-project-list="development"></div></section>
+<details class="collective-project-history"><summary><span>Trayectoria<small>{history:02d} proyectos</small></span>{chevron}</summary><div class="collective-mobile-project-grid" data-project-list="history"></div></details></div>{portfolio}
 </div></div></div></header></div>'''
 
 

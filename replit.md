@@ -39,6 +39,7 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 _Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
 
 ## Product
+- Bosque está oculto temporalmente en todo el sitio a petición del usuario. Conservar sus fuentes e imágenes. La visibilidad se controla en `artifacts/collective/source/components/project-visibility.json`; no volver a publicarlo sin que el usuario lo solicite.
 
 - Aliados indicados por el usuario para el home: Plan:b Arquitectos y Ahead Operadores. El usuario pidió retirar M+Group de esta sección.
 - Equanime, Mutum y Movec se presentan como «orígenes», según lo solicitado por el usuario.

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / 'source/editorial'))
 from search_metadata import ORIGIN, canonical_url, HOME_DESCRIPTION
 from pinares_content import MODEL as PINARES
 from project_routes import public_route, project_routes, legacy_project_routes, slugify
+from project_visibility import is_visible, visible_projects, home_order
 from image_assets import PROJECT_IMAGES, cloud_image_url
 
 
@@ -207,7 +208,7 @@ class SearchMetadataTests(unittest.TestCase):
                 self.assertTrue(all(entry['@type'] == 'ListItem' for entry in entries))
 
     def test_project_summaries_use_confirmed_facts(self):
-        catalog = json.loads((ROOT / 'source/components/navigation.json').read_text())['projects']
+        catalog = visible_projects()
         for project in catalog:
             route = project['route']
             description = self.docs[public_route(route)].meta['description']
@@ -257,6 +258,10 @@ class SearchMetadataTests(unittest.TestCase):
         urls = json.loads(re.search(r'const projectUrls=(\{[^;]+\});', embedded)[1])
         allowed = re.search(r'const allowed=new Set\(\[([^]]+)\]\)', document)[1]
         for old, new in project_routes().items():
+            if not is_visible(old):
+                self.assertNotIn(old.split('/')[-1], urls)
+                self.assertNotIn("'" + new + "/'", allowed)
+                continue
             self.assertEqual(urls[old.split('/')[-1]], new + '/')
             self.assertIn("'" + new + "/'", allowed)
             self.assertNotIn(old + '/index.html', document)
@@ -270,7 +275,7 @@ class SearchMetadataTests(unittest.TestCase):
         embedded = self.docs[''].embedded
         doc = Document(embedded)
         heroes = [image for image in doc.images if 'data-project-image' in image]
-        self.assertEqual(len(heroes), 4)
+        self.assertEqual(len(heroes), len(home_order()))
         self.assertNotIn('data:image/jpeg;base64,', embedded)
         self.assertIn('img-src {COLLECTIVE_ASSET_ORIGIN}', doc.meta['Content-Security-Policy'])
         self.assertIn('.replaceAll("{COLLECTIVE_ASSET_BASE}", new URL("./assets/", location.href).href)', home)
@@ -294,7 +299,7 @@ class SearchMetadataTests(unittest.TestCase):
         heroes = [image for image in Document(embedded).images if 'data-project-image' in image]
         self.assertIn('patio.jpg?', heroes[0]['src'])
         self.assertIn('cf-slide-active', heroes[0]['class'])
-        self.assertIn("const projectRoutes=['pinares','bosque','maua','savvy'];", embedded)
+        self.assertEqual(json.loads(re.search(r'const projectRoutes=([^;]+);', embedded)[1]),home_order())
         self.assertIn('function select(index,persist=true){scheduleSlide();', embedded)
         scheduler = re.search(r'function scheduleSlide\(\)\{.*?^\}', embedded, re.M | re.S)[0]
         script = """
@@ -357,6 +362,7 @@ assert.equal(cancelled,scheduled);
         self.assertNotIn('__PROJECT_CITY_PINARES__', embedded)
         self.assertNotIn('__PROJECT_TYPE_PINARES__', embedded)
 
+    @unittest.skipUnless(is_visible('proyectos/bosque'), 'Bosque temporalmente oculto; originales cubiertos por pruebas de visibilidad.')
     def test_bosque_area_price_and_cash_payment_condition(self):
         import re
         card = re.search(r'<button[^>]+aria-label="Conocer Bosque,[^"]*"[^>]*>(.*?)</button>', self.docs[''].embedded, re.S)[1]
@@ -386,6 +392,7 @@ assert.equal(cancelled,scheduled);
         self.assertIn("name:'Bosque',status:'PREVENTAS',price:projectPrices.bosque", embedded)
         self.assertIn("area.textContent=projectAreas[projectRoutes[selected]]||'';area.hidden=!area.textContent", embedded)
 
+    @unittest.skipUnless(is_visible('proyectos/bosque'), 'Bosque temporalmente oculto; enlaces cubiertos por pruebas de visibilidad.')
     def test_bosque_is_wellness_club_with_a_permanent_redirect(self):
         old = '/proyectos/bosque-tenjo-club-residencial/'
         new = '/proyectos/bosque-tenjo-wellness-club/'
@@ -403,6 +410,7 @@ assert.equal(cancelled,scheduled);
         self.assertIn(new, (DIST / 'sitemap.xml').read_text())
         self.assertNotIn(old, (DIST / 'sitemap.xml').read_text())
 
+    @unittest.skipUnless(is_visible('proyectos/bosque'), 'Bosque temporalmente oculto; originales cubiertos por pruebas de visibilidad.')
     def test_bosque_has_all_five_original_gallery_images(self):
         keys = ['bosque-piscina', 'bosque-bar', 'bosque-exterior', 'bosque-loft', 'bosque-habitacion']
         route = public_route('proyectos/bosque')
@@ -539,7 +547,7 @@ class StaticServerTests(unittest.TestCase):
         for path, content_type in [
             ('/sitemap.xml', 'application/xml'), ('/robots.txt', 'text/plain'),
             ('/llms.txt', 'text/plain'), ('/favicon.svg', 'image/svg+xml'),
-            ('/assets/maua.jpg', 'image/jpeg'), ('/assets/bosque.jpg', 'image/jpeg'),
+            ('/assets/maua.jpg', 'image/jpeg'),
         ]:
             with self.subTest(path=path):
                 status, headers, body = self.request(path)
@@ -550,6 +558,8 @@ class StaticServerTests(unittest.TestCase):
     def test_project_legacy_urls_redirect_directly_and_preserve_query(self):
         aliases = legacy_project_routes()
         for old, new in aliases.items():
+            if new == public_route('proyectos/bosque'):
+                continue
             for suffix in ['', '/', '/index.html']:
                 for method in ['GET', 'HEAD']:
                     with self.subTest(old=old, suffix=suffix, method=method):
@@ -558,6 +568,20 @@ class StaticServerTests(unittest.TestCase):
                         self.assertEqual(headers['Location'], '/' + new + '/?utm_source=old')
                         self.assertFalse(body)
             self.assertEqual(self.request('/' + new + '/')[0], 200)
+
+    def test_hidden_project_and_its_aliases_redirect_temporarily_without_serving_content(self):
+        for route in ['bosque', 'bosque-tenjo-wellness-club', 'bosque-tenjo-club-residencial']:
+            for suffix in ['', '/', '/index.html']:
+                for method in ['GET', 'HEAD']:
+                    with self.subTest(route=route, suffix=suffix, method=method):
+                        status, headers, body = self.request('/proyectos/' + route + suffix + '?from=old', method)
+                        self.assertEqual(status, 302)
+                        self.assertEqual(headers['Location'], '/proyectos/')
+                        self.assertEqual(headers['Cache-Control'], 'no-store')
+                        self.assertEqual(headers['X-Robots-Tag'], 'noindex')
+                        self.assertFalse(body)
+        for image in ['/assets/bosque.jpg', '/media/bosque.jpg', '/media/bosque-home.jpg', '/media/bosque-piscina.jpg']:
+            self.assertEqual(self.request(image)[0], 404)
 
 
 if __name__ == '__main__':
