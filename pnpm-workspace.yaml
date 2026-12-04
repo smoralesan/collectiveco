@@ -75,6 +75,8 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # Fix both Windows injection advisories without crossing into major version 8.
+  "cross-spawn@^7": "^7.1.0"
   # Keep CommonJS support for the storage SDK; fixes GHSA-w5hq-g745-h8pq.
   "uuid@<11.1.1": "11.1.1"
   # Tailwind Typography pins 6.0.10; 6.1.5 fixes GHSA-rj75-hqrm-r3gf.
