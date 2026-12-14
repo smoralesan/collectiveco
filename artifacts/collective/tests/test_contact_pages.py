@@ -99,7 +99,8 @@ class ContactPagesTests(unittest.TestCase):
             path=(DIST/'hablemos'/by_id[slug]['href']/'index.html').resolve()
             html=path.read_text()
             self.assertIn(f'<dt>Entrega</dt><dd>{year}</dd>',html)
-            self.assertIn(f'fue entregado en {year}',html)
+            if slug != 'magnolio':
+                self.assertIn(f'fue entregado en {year}',html)
             self.assertIn(f'Entregado en {year}',html)
 
     def test_tuliv_historico_and_castellana_are_in_construction(self):

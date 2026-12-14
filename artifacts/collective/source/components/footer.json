@@ -74,30 +74,31 @@
   "eras": [
     {
       "number": 1,
-      "moment": "ORÍGENES",
+      "moment": "EXPERIENCIA PROFESIONAL",
       "name": "Equanime",
-      "text": "Identifica los proyectos con origen en Equanime. SAVVY fue entregado en 2017; MAUA y Acento, en 2019."
+      "text": "SAVVY, MAUA y Acento forman parte de la trayectoria profesional de Juan Felipe Rojas en la dirección estratégica de proyectos desarrollados por Equanime. Cada ficha describe su intervención y reconoce los créditos del proyecto."
     },
     {
       "number": 2,
-      "moment": "ORÍGENES",
-      "name": "Mutum",
-      "text": "Identifica los proyectos con origen en Mutum, como parte de esta trayectoria de experiencia: Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana."
+      "moment": "EXPERIENCIA PROFESIONAL",
+      "name": "Movec",
+      "text": "Referencias de la trayectoria profesional de Juan Felipe Rojas en la dirección estratégica de proyectos desarrollados por MOVEC S.A.S., desde la gestión del lote y la conceptualización del producto inmobiliario hasta el acompañamiento durante la construcción y la entrega."
     },
     {
       "number": 3,
-      "moment": "ORÍGENES",
-      "name": "Movec",
-      "text": "El proyecto identificado con esta nota fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable."
+      "moment": "EXPERIENCIA PROFESIONAL",
+      "name": "Mutum",
+      "text": "Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana son referencias de la dirección estratégica ejercida por Juan Felipe Rojas en proyectos de MUTUM S.A.S. Cada ficha precisa su participación y la etapa alcanzada por el proyecto."
     },
     {
       "number": 4,
-      "moment": "EL PRESENTE",
+      "moment": "PROYECTOS COLLECTIVE",
       "name": "Collective",
-      "text": "Identifica los proyectos desarrollados por Collective, la visión que seguimos construyendo."
+      "text": "Los proyectos de Collective Developers expresan nuestra visión actual de desarrollo inmobiliario. Cada ficha describe nuestra intervención, el estado del proyecto y la participación de los equipos y colaboradores."
     }
   ],
-  "evolution_note": "* Equanime, Mutum y Movec forman parte de nuestros orígenes. Collective representa el presente. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito.",
+  "evolution_note_label": "Nota general",
+  "evolution_note": "Los proyectos asociados a Equanime, MUTUM S.A.S. y MOVEC S.A.S. se presentan como referencias de la experiencia profesional de Juan Felipe Rojas, no como desarrollos propios de Collective Developers. Cada referencia conserva sus créditos empresariales y profesionales.",
   "copyright": "© 2026 COLLECTIVE CONSTRUCCIONES SAS",
   "disclaimer": "",
   "powered_by": {

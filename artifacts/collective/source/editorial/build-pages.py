@@ -17,6 +17,7 @@ from image_assets import cloud_image_url
 from bosque_content import render_bosque_gallery
 from metodo_content import render_metodo_article
 from legado_content import render_legado_article
+from ceo_content import render_ceo_profile
 from portfolio_hero import render_portfolio_hero
 from project_visibility import is_visible, visible_projects, HIDDEN_PROJECTS
 from philosophy import SECTIONS as PHILOSOPHY_SECTIONS, philosophy_hero, render_philosophy
@@ -33,7 +34,7 @@ def copy_asset(source,destination):
     shutil.copy2(source,destination)
 for p in (home/'recursos').iterdir():
     if p.is_file():copy_asset(p,assets/p.name)
-for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js','contact.css','contact.js','contact-atlas.js','project-map.js','image-lightbox.css','image-lightbox.js','legado.css']:copy_asset(base/name,assets/name)
+for name in ['internal.css','internal.js','pinares.css','bosque.css','metodo.css','metodo.js','contact.css','contact.js','contact-atlas.js','project-map.js','image-lightbox.css','image-lightbox.js','legado.css','ceo-profile.css']:copy_asset(base/name,assets/name)
 for name in ['portfolio-hero.css','portfolio-hero.js','portfolio-cards.css']:copy_asset(base/name,assets/name)
 (assets/'philosophy').mkdir(exist_ok=True)
 philosophy_assets=['philosophy.css','philosophy.js','gsap.min.js','ScrollTrigger.min.js','tuliv-quinta-paredes.jpg']
@@ -46,6 +47,7 @@ asset_versions['project-map.js']=hashlib.sha256((assets/'project-map.js').read_b
 asset_versions['contact-atlas.js']=hashlib.sha256((assets/'contact-atlas.js').read_bytes()).hexdigest()[:12]
 asset_versions.update({name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['image-lightbox.css','image-lightbox.js']})
 asset_versions['legado.css']=hashlib.sha256((assets/'legado.css').read_bytes()).hexdigest()[:12]
+asset_versions['ceo-profile.css']=hashlib.sha256((assets/'ceo-profile.css').read_bytes()).hexdigest()[:12]
 asset_versions.update({name:hashlib.sha256((assets/name).read_bytes()).hexdigest()[:12] for name in ['portfolio-hero.css','portfolio-hero.js','portfolio-cards.css']})
 image_versions={p.stem:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in assets.glob('*.jpg')}
 E=lambda value:html.escape(str(value),quote=True)
@@ -81,6 +83,7 @@ add('metodo','Una visión.<br>Muchas decisiones<br>de <em>cuidado.</em>',
 
 add('experiencia','Hacer perceptible<br><em>el mundo.</em>',
     'Luz, lluvia, viento, sonido y materia ocurren en el tiempo. La arquitectura puede recibirlos, revelarlos, filtrarlos y convertirlos en posibilidades de habitar.',[
+ section('perfil-ceo','Perfil del CEO',render_ceo_profile()),
  section('presencia','Estar presentes.',parts(model['depth']['perceive']['items'][:1])+para('El diseño puede reducir interferencias y permitir que una persona note lo que sucede a su alrededor. La experiencia pertenece a cada habitante; el método propone condiciones espaciales y no resultados emocionales o terapéuticos.')),
  section('fenomenos','Relaciones que se sienten juntas.',parts(model['depth']['perceive']['items'][1:2])+para('Estas relaciones se coordinan con confort, seguridad y operación. Las posibilidades se seleccionan según el lugar y el programa; el método no prescribe una misma amenidad para todos los proyectos.')),
  section('hallazgo','El hallazgo habitable.',parts(model['depth']['perceive']['items'][2:])+q('perceive')),
@@ -117,11 +120,11 @@ projects=[
     ('maua','Maua','Entregado en 2019 · Origen Equanime','2019','Equanime',1,'maua'),
     ('savvy','SAVVY','Entregado en 2017 · Origen Equanime','2017','Equanime',1,'savvy'),
     ('acento','Acento','Entregado en 2019 · Origen Equanime','2019','Equanime',1,'acento'),
-    ('tuliv-el-polo','Tuliv el Polo','Entregado en 2024 · Origen Movec','2024','Movec',3,None),
-    ('magnolio','Magnolio','Entregado en 2023 · Origen Movec','2023','Movec',3,None),
-    ('tuliv-quinta-paredes','Tuliv Quinta Paredes','Entregado en 2025 · Origen Mutum','2025','Mutum',2,None),
-    ('tuliv-historico','Tuliv Histórico','En construcción · Origen Mutum',None,'Mutum',2,None),
-    ('tuliv-castellana','Tuliv Castellana','En construcción · Origen Mutum',None,'Mutum',2,None),
+    ('tuliv-el-polo','Tuliv el Polo','Entregado en 2024 · Origen Movec','2024','Movec',2,None),
+    ('magnolio','Magnolio','TRAYECTORIA PROFESIONAL · MOVEC S.A.S.','2023','Movec',2,None),
+    ('tuliv-quinta-paredes','Tuliv Quinta Paredes','Entregado en 2025 · Origen Mutum','2025','Mutum',3,None),
+    ('tuliv-historico','Tuliv Histórico','En construcción · Origen Mutum',None,'Mutum',3,None),
+    ('tuliv-castellana','Tuliv Castellana','En construcción · Origen Mutum',None,'Mutum',3,None),
     ('bosque','Bosque','PREVENTAS',None,None,None,'bosque'),
     ('pinares','Pinares','PREVENTAS',None,None,None,'patio'),
 ]
@@ -130,12 +133,24 @@ projects.sort(key=lambda project:project[2]!='PREVENTAS')
 for slug,name,status,year,era,note,image in projects:
     image=project_info('proyectos/'+slug).get('image')
     construction=status.startswith('En construcción')
-    if note:
+    if slug=='magnolio':
+        sections=[
+            section('proyecto','Visión estratégica, del lote a la entrega',
+                para('Magnolio es un proyecto residencial desarrollado por MOVEC S.A.S. en Bogotá.','lead')
+                +f'<dl class="project-meta"><div><dt>Proyecto</dt><dd>Magnolio</dd></div><div><dt>Entrega</dt><dd>2023</dd></div><div><dt>Trayectoria</dt><dd>MOVEC S.A.S.<sup>{note}</sup></dd></div></dl>'
+                +para('Juan Felipe Rojas estuvo a cargo de la dirección estratégica del proyecto. Su intervención comprendió la identificación y gestión del lote, la conceptualización del producto inmobiliario y el acompañamiento estratégico a lo largo de su desarrollo, construcción y entrega.')
+                +para('Esta experiencia integra la visión inicial del proyecto con el seguimiento de su materialización, reconociendo el trabajo de los equipos y profesionales que participaron en cada etapa.')),
+            section('credito','Créditos del proyecto',
+                '<dl class="project-meta"><div><dt>Desarrollo</dt><dd>MOVEC S.A.S.</dd></div><div><dt>Dirección estratégica del proyecto</dt><dd>Juan Felipe Rojas</dd></div></dl>'
+                +para('Magnolio se presenta como referencia de la trayectoria profesional de Juan Felipe Rojas. Su inclusión en este sitio no atribuye a Collective Developers el desarrollo o la ejecución del proyecto.')
+                +f'<a class="read-link" href="#era-{note}">Leer crédito {era}<sup>{note}</sup></a>')
+        ]
+    elif note:
         origin=f'{name} fue entregado en {year} y tiene su origen en {era}.' if year else f'{name} tiene su origen en {era}.'
         if construction:
             origin=f'{name} se encuentra en construcción y tiene su origen en {era}.'
         project_fact='<div><dt>Estado</dt><dd>En construcción</dd></div>' if construction else f'<div><dt>Entrega</dt><dd>{year or "Por confirmar"}</dd></div>'
-        credit=f'El proyecto {name} fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable.' if note==3 else f'Este proyecto tiene su origen en {era}. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito de trayectoria.'
+        credit=f'El proyecto {name} fue desarrollado por la compañía Movec SAS, de la cual Juan Felipe Rojas fue socio activo. El crédito aquí descrito se sitúa dentro de su experiencia certificable.' if era=='Movec' else f'Este proyecto tiene su origen en {era}. Cada proyecto conserva la atribución y el alcance de participación descritos en su crédito de trayectoria.'
         sections=[section('proyecto','Un proyecto en construcción.' if construction else 'Un proyecto de nuestra trayectoria.',para(origin+' La atribución se conserva en su crédito de trayectoria.','lead')+f'<dl class="project-meta"><div><dt>Proyecto</dt><dd>{E(name)}</dd></div>{project_fact}<div><dt>Origen</dt><dd>{era}<sup>{note}</sup></dd></div></dl>'+para('El equipo de arquitectura, las áreas y los demás datos se incorporarán con la ficha confirmada del proyecto.')),
                   section('credito','La experiencia conserva su origen.',para(credit)+f'<a class="read-link" href="#era-{note}">Leer crédito {era}<sup>{note}</sup></a>')]
     elif slug=='pinares':
@@ -163,7 +178,7 @@ for slug,name,status,year,era,note,image in projects:
 add('proyectos','Distintas formas<br>de <em>habitar.</em>',
     'Diez proyectos: seis entregados, dos en construcción y dos en preventas. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.',[
  section('seleccion','Una selección del portafolio.',para('Encuentra tu próxima forma de habitar. Descubre Bosque, un Wellness Club en Tenjo, y Pinares, vivienda turística en Pereira, ambos en preventas. Conoce también los proyectos que dan origen a nuestra experiencia: MAUA, SAVVY, Acento, Tuliv el Polo, Magnolio, Tuliv Quinta Paredes, Tuliv Histórico y Tuliv Castellana.','lead')+para('Las imágenes, fechas y datos técnicos pendientes se incorporarán a cada ficha cuando estén confirmados.')),
- section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Mutum² y Movec³ forman parte de nuestros orígenes. Collective⁴ representa el presente. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestros orígenes</a>')
+ section('trayectoria','Cada proyecto conserva su crédito.',para('Equanime¹, Movec² y Mutum³ forman parte de nuestros orígenes. Collective⁴ representa el presente. La atribución específica y el alcance de participación acompañan a cada proyecto.')+'<a class="read-link" href="#era-1">Conocer nuestros orígenes</a>')
  ],group='Proyectos',image='maua',related=['proyectos/'+p[0] for p in projects])
 if not is_visible('proyectos/bosque'):
     pages[-1]['intro']='Nueve proyectos: seis entregados, dos en construcción y uno en preventas. Una trayectoria de lugares, ciudades y autores que construyen experiencia colectiva.'
@@ -202,7 +217,10 @@ def build(page):
         credits='Versión 1.0 · 29 de noviembre de 2026'
     intro=page['intro'];title=page['title'] if not project else E(page['title'])
     note=f'<a href="#era-{project["note"]}" aria-label="Crédito de origen: {project["era"]}"><sup>{project["note"]}</sup></a>' if project and project['note'] else ''
-    hero_copy=f'<div class="hero-copy"><span class="eyebrow">{E(intro if project else "COLLECTIVE / "+page["group"])}{note}</span><h1'+(' class="project-name'+(' project-name-long' if len(page['title'])>8 else ' project-name-medium' if len(page['title'])>7 else '')+'"' if project else '')+'>'+title+'</h1>'+(metadata_html(route) if project else '')+(para(intro,'hero-intro') if not project else '')+(para(credits,'image-credit') if not credits.startswith('Imagen conceptual') else '')+'</div>'
+    hero_meta=metadata_html(route) if project else ''
+    if route=='proyectos/magnolio':
+        hero_meta=hero_meta.replace('</p>',' | Entregado en 2023</p>',1)
+    hero_copy=f'<div class="hero-copy"><span class="eyebrow">{E(intro if project else "COLLECTIVE / "+page["group"])}{note}</span><h1'+(' class="project-name'+(' project-name-long' if len(page['title'])>8 else ' project-name-medium' if len(page['title'])>7 else '')+'"' if project else '')+'>'+title+'</h1>'+hero_meta+(para(intro,'hero-intro') if not project else '')+(para(credits,'image-credit') if not credits.startswith('Imagen conceptual') else '')+'</div>'
     if route=='proyectos/pinares':
         hero_copy=hero_copy.removesuffix('</div>')+pinares_hero()+'</div>'
     elif project and project_info(route).get('price_label'):
@@ -260,6 +278,7 @@ def build(page):
     project_styles=f'<link rel="stylesheet" href="{E(asset_url("pinares.css"))}">' if route=='proyectos/pinares' else ''
     if route=='proyectos/bosque':project_styles=f'<link rel="stylesheet" href="{E(asset_url("bosque.css"))}">'
     if route=='legado':project_styles=f'<link rel="stylesheet" href="{E(asset_url("legado.css"))}">'
+    if route=='experiencia':project_styles=f'<link rel="stylesheet" href="{E(asset_url("ceo-profile.css"))}">'
     page_scripts=''
     if route=='proyectos':
         project_styles=''.join(f'<link rel="stylesheet" href="{E(asset_url(name))}">' for name in ['portfolio-hero.css','portfolio-cards.css'])

@@ -41,9 +41,10 @@ def render_footer(*,link,logo,embedded=False):
     disclaimer=f'<span>{E(model["disclaimer"])}</span>' if model['disclaimer'] else ''
     icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
     legal_links=anchor('legal/terminos-y-condiciones','Términos y condiciones')+anchor('legal/politica-de-privacidad','Política de privacidad')
+    note_label=f'<strong>{E(model["evolution_note_label"])}:</strong> ' if model.get('evolution_note_label') else ''
     return f'''<footer class="collective-site-footer" data-component="SiteFooter">
 <div class="collective-footer-top">{identity}{columns}<div><span>INFORMACIÓN</span>{legal_links}{anchor('hablemos','Contacto')}{anchor('tengo-un-lote','Tengo un lote y quiero desarrollar')}</div></div>
-<details class="collective-footer-evolution" id="{evolution}"><summary><span>Orígenes<sup>*</sup></span><span class="collective-footer-summary-note">Orígenes y créditos</span>{icon}</summary><ol class="collective-footer-eras" aria-label="Orígenes: Equanime, Mutum y Movec. Presente: Collective">{items}</ol><p class="collective-footer-era-note">{E(model['evolution_note'])}</p></details>
+<details class="collective-footer-evolution" id="{evolution}"><summary><span>Trayectoria y créditos<sup>*</sup></span><span class="collective-footer-summary-note">Equanime · Movec · Mutum · Collective</span>{icon}</summary><ol class="collective-footer-eras" aria-label="Trayectoria y créditos: Equanime, Movec, Mutum y Collective">{items}</ol><p class="collective-footer-era-note">{note_label}{E(model['evolution_note'])}</p></details>
 <div class="collective-footer-bottom"><span>{E(model['copyright'])}</span>{disclaimer}{powered}</div>
 </footer>'''
 

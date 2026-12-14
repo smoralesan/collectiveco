@@ -16,6 +16,7 @@ def render_header(*, page='', link, logo, images, embedded=False):
     embedded selects homepage-local section anchors and inline resources.
     """
     model = json.loads((BASE / 'navigation.json').read_text(encoding='utf-8'))
+    eras = {era['number']: era['name'] for era in json.loads((BASE / 'footer.json').read_text(encoding='utf-8'))['eras']}
     model['projects'] = visible_projects()
     development = sum(p.get('group') == 'development' for p in model['projects'])
     history = len(model['projects']) - development
@@ -47,7 +48,10 @@ def render_header(*, page='', link, logo, images, embedded=False):
         thumbnail = f'<img {image} alt="" width="480" height="270">' if project['image'] else '<span class="collective-project-pending" aria-hidden="true"><svg viewBox="0 0 480 270" fill="none"><path d="M120 270V70h150v200M270 110h90v160M120 130h150M120 190h150M170 70v200M220 70v200" stroke="currentColor" stroke-width="1"/></svg></span>'
         status=project.get('menu_status',project['status'])
         badge_class='collective-project-status'+(' collective-status-'+project['group'] if project.get('group') else '')
-        body = f'{thumbnail}<span class="collective-header-project-name">{escape(project["name"])}</span>{metadata_html(project["route"],"collective-header-project-meta","span")}<small class="{badge_class}">{escape(status)}</small>'
+        era_number=project.get('era_number')
+        stage_name=eras.get(era_number,'')
+        stage_badge=f'<span class="collective-project-stage">{escape(stage_name)}<sup>{era_number}</sup></span>' if stage_name else ''
+        body = f'{thumbnail}<span class="collective-header-project-name">{escape(project["name"])}</span>{metadata_html(project["route"],"collective-header-project-meta","span")}<span class="collective-project-footer"><small class="{badge_class}">{escape(status)}</small>{stage_badge}</span>'
         cards.append(anchor(project['route'], body, classes='collective-project-card', current=page == project['route'], extra=f' aria-label="Ver proyecto {escape(project["name"])}" data-desktop-order="{index}" data-mobile-order="{project.get("mobile_priority", index + 2)}" data-project-group="{project.get("group", "history")}"'))
 
     brand = anchor('', f'<img class="collective-header-logo" src="{escape(logo)}" alt="Collective Developer" width="185" height="53">', fragment='cf-home', classes='collective-header-brand')

@@ -68,7 +68,7 @@ class ProjectVisibilityTests(unittest.TestCase):
         self.assertEqual([s['name'] for s in slides], ['Pinares','Tuliv Histórico','Maua','SAVVY'])
         self.assertEqual(routes[1], 'tuliv-historico')
         self.assertEqual(slides[1]['status'], 'EN CONSTRUCCIÓN · ORIGEN MUTUM')
-        self.assertEqual(slides[1]['note'], 2)
+        self.assertEqual(slides[1]['note'], 3)
         self.assertEqual(slides[1]['origin'], 'Mutum')
         image = re.search(r'<img[^>]*data-project-image="1"[^>]*>', inner)[0]
         self.assertIn(home_image_url('tuliv-historico.jpg').replace('{COLLECTIVE_ASSET_BASE}../', './').replace('{COLLECTIVE_ASSET_BASE}', './assets/'), image)
@@ -102,7 +102,7 @@ for(const index of [0,1,2,3,4,-1,8]){
  assert.equal(elements['#cf-slide-count'].textContent,String(expected+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'));
  if(expected===1){
   assert.equal(elements['#cf-featured-status'].children[0],'EN CONSTRUCCIÓN · ORIGEN MUTUM');
-  assert.equal(elements['#cf-featured-status'].children[1].attrs['aria-label'],'Nota legal 2: Origen Mutum');
+  assert.equal(elements['#cf-featured-status'].children[1].attrs['aria-label'],'Nota legal 3: Origen Mutum');
   assert.match(elements['#cf-project-open'].attrs.href,/tuliv-historico-bogota-vivienda-turistica/);
  }
 }

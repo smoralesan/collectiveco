@@ -102,57 +102,57 @@
       "name": "Tuliv el Polo",
       "image": "tuliv-el-polo",
       "route": "proyectos/tuliv-el-polo",
-      "status": "Entregado · 2024 · Movec³",
+      "status": "Entregado · 2024 · Movec²",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
       "menu_status": "Entregado · 2024",
-      "era_number": 3
+      "era_number": 2
     },
     {
       "name": "Magnolio",
       "image": "magnolio",
       "route": "proyectos/magnolio",
       "legacy_routes": ["proyectos/magnolio-bogota-vivienda-turistica"],
-      "status": "Entregado · 2023 · Movec³",
+      "status": "Entregado · 2023 · Movec²",
       "city": "Bogotá",
       "project_type": "Residencial",
       "group": "history",
       "menu_status": "Entregado · 2023",
-      "era_number": 3
+      "era_number": 2
     },
     {
       "name": "Tuliv Quinta Paredes",
       "image": "tuliv-quinta-paredes",
       "route": "proyectos/tuliv-quinta-paredes",
-      "status": "Entregado · 2025 · Mutum²",
+      "status": "Entregado · 2025 · Mutum³",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
       "menu_status": "Entregado · 2025",
-      "era_number": 2
+      "era_number": 3
     },
     {
       "name": "Tuliv Histórico",
       "image": "tuliv-historico",
       "route": "proyectos/tuliv-historico",
-      "status": "En construcción · Mutum²",
+      "status": "En construcción · Mutum³",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
       "menu_status": "En construcción",
-      "era_number": 2
+      "era_number": 3
     },
     {
       "name": "Tuliv Castellana",
       "image": "tuliv-castellana",
       "route": "proyectos/tuliv-castellana",
-      "status": "En construcción · Mutum²",
+      "status": "En construcción · Mutum³",
       "city": "Bogotá",
       "project_type": "Vivienda Turística",
       "group": "history",
       "menu_status": "En construcción",
-      "era_number": 2
+      "era_number": 3
     }
   ]
 }

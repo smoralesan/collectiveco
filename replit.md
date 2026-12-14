@@ -42,7 +42,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 - Bosque está oculto temporalmente en todo el sitio a petición del usuario. Conservar sus fuentes e imágenes. La visibilidad se controla en `artifacts/collective/source/components/project-visibility.json`; no volver a publicarlo sin que el usuario lo solicite.
 
 - Aliados indicados por el usuario para el home: Plan:b Arquitectos y Ahead Operadores. El usuario pidió retirar M+Group de esta sección.
-- Equanime, Mutum y Movec se presentan como «orígenes», según lo solicitado por el usuario.
+- Equanime, Mutum y Movec se presentan como «orígenes» en fichas/hero, y en el bloque desplegable del pie de página como «Trayectoria y créditos» (EXPERIENCIA PROFESIONAL de Juan Felipe Rojas para Equanime, MUTUM S.A.S. y MOVEC S.A.S., y PROYECTOS COLLECTIVE para Collective Developers), con su Nota general correspondiente.
 - Magnolio es residencial, no turístico. Esta clasificación fue confirmada por el usuario y debe mantenerse en contenido, filtros y SEO.
 - Fechas de entrega confirmadas por el usuario: Tuliv el Polo en 2024, Magnolio en 2023 y Tuliv Quinta Paredes en 2025.
 - Tuliv Histórico y Tuliv Castellana están en construcción, según lo confirmado por el usuario; no presentarlos como entregados.
